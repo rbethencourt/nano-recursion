@@ -10,6 +10,8 @@
   <img src="assets/wavefront_demo.gif" alt="Real MLX activations: 2.5M Looped modded-nanogpt solving an unseen Len-25 OOD maze loop-by-loop and abstaining on a 1-wall-blocked impossible maze, while 21.3M Flat fails and hallucinates" width="760"/>
 </p>
 
+> **Why is Flat 21.3M frozen while Looped 2.5M moves?** A standard flat Transformer gets **one fixed forward pass (`K = 1`)** through its 12 layers and cannot keep thinking—so its single final guess stays frozen on the left. The **2.5M Looped** model on the right feeds its hidden state back through its weight-tied core block **`K = 1 → 48` times**, letting you watch it prune dead ends in real time until the exact shortest path locks in (or collapses to empty to abstain on an impossible maze).
+
 > **Live Interactive Visualizer:** Open [`playground/maze_visualizer.html`](playground/maze_visualizer.html) (or the [live GitHub Pages demo](https://rbethencourt.github.io/nano-recursion/playground/maze_visualizer.html)) to step through real loop-by-loop activations (`K = 1 → 48`) from our trained checkpoints on your phone or desktop.
 
 ---
