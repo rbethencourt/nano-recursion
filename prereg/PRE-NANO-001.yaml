@@ -1,0 +1,46 @@
+id: PRE-NANO-001
+hypothesis: H-NANO-001
+risk_class: routine
+risk_class_rationale: >-
+  Bounded offline small-model experiments (3M-30M params) on deterministic
+  synthetic 15x15 2D mazes executed locally on a single laptop (Apple M5 Max, MLX).
+  Zero external network calls, zero autonomous self-modification.
+design: >-
+  Generate deterministic 15x15 spanning-tree mazes (unique simple path per solvable
+  pair). Train exclusively on solvable mazes with path length L in [6, 16] (12,000
+  mazes, seed=1001). Compare paired fixed-seed models sharing identical modded-nanogpt
+  primitives (2D-RoPE, QK-Norm, ReLU^2, RMSNorm, Muon 2D orthogonalized optimizer):
+  (A) Flat modded-nanogpt (~22M params, 10 unique layers, d=384, 1 pass);
+  (B) Prelude-Core-Coda Looped modded-nanogpt (~3.2M params, 1 prelude + 2 weight-tied
+      core layers + 1 coda, d=256, input injection, trained with randomized loop warmup
+      and supervision on final 2 loops).
+  Evaluate zero-shot (no retraining) on unseen splits:
+  - ID (L in [6, 16], n=500, seed=2001)
+  - OOD-Medium (L in [18, 28], n=500, seed=2002)
+  - OOD-Hard (L in [30, 50], n=500, seed=2003)
+  - Mixed-Difficulty Speed (70% L in [4,10], 30% L in [20,42], n=500, seed=2004)
+  - Impossible 1-Wall-Blocked Control (500 blocked mazes, seed=2005)
+metrics:
+  - Exact solved-maze accuracy (100% exact match to BFS shortest path; zero wall violations)
+  - Cell-level F1 and exact-path accuracy across test-time loops K in {4, 8, 12, 16, 24, 32}
+  - Wall-clock latency (ms/maze) and mean loops for fixed K vs adaptive early-exit halting
+  - Zero-shot AUROC and selective error-rate reduction on 1-wall-blocked impossible mazes
+  - Total runs attempted vs completed (including any diverged/NaN runs in denominator)
+analysis_plan: >-
+  All three milestones must clear pre-committed bars on fixed unseen test seeds before
+  publishing v1:
+  (1) Looped (~3.2M) beats Flat (~22M) by >= +25 pp exact-maze accuracy on OOD-Medium
+      or OOD-Hard, with monotonic gain across K = 4 -> 8 -> 16 -> 32.
+  (2) Adaptive halting reduces wall-clock latency by >= 2.0x on Mixed-Difficulty vs
+      fixed K=32 while keeping >= 95% of fixed-loop exact accuracy.
+  (3) Zero-shot impossible-maze detection achieves AUROC >= 0.80 and >= 2x lower error
+      rate under <= 25% abstention.
+  Report all negative/tradeoff results honestly (including ID wall-clock comparison).
+stop_conditions:
+  - Record any NaN/diverged or timed-out run in the denominator; never drop failed trials.
+  - Do not push v1 to GitHub until all three milestone gates are verified locally.
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-27"
+  hardware: "Apple M5 Max (48 GB Unified Memory, MLX 0.32.5)"

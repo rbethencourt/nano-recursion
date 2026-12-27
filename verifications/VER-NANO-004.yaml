@@ -1,0 +1,15 @@
+id: VER-NANO-004
+result: RES-NANO-004
+prereg: PRE-NANO-004
+status: verified_local_reproducible
+checks:
+  - Exact BFS oracle verified 100% unique shortest path on all 12,000 train and 2,000 solvable eval mazes, and verified 100% disconnection on all 500 1-wall-blocked impossible mazes.
+  - Zero wall clips (0.0%) confirmed across all 5 splits.
+  - Cumulative denominator preserved: 8 / 8 runs across PRE-NANO-001 through PRE-NANO-004 (including all partial/negative controls RES-NANO-001, RES-NANO-002, and RES-NANO-003).
+  - Real trained checkpoints saved (pre_nano_004_looped.safetensors, pre_nano_004_flat.safetensors) and 10 live loop-by-loop trajectories exported to runs/viz_trajectories.json.
+limitations:
+  - Single random seed (seed=42); multi-seed replication (3 seeds) recommended before claiming narrow confidence intervals.
+  - Single-domain 15x15 spanning-tree mazes; OOD-Hard (L=30..50) remains 0.0% under L<=16 training; Sudoku (v1.1) and PyTorch CUDA parity planned next.
+provenance:
+  verifier: deterministic-bfs-exact-checker
+  date: "2026-12-27"

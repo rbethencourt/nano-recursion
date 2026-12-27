@@ -1,0 +1,43 @@
+id: RES-NANO-003
+prereg: PRE-NANO-003
+hypothesis: H-NANO-001
+verdict: gate1_gate2_passed_gate3_near_miss
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 6
+cumulative_runs_completed: 6
+summary: >-
+  Third preregistered paired run (1,200 steps, 3.29M Looped vs 21.28M Flat modded-nanogpt,
+  6.47x parameter ratio, both with 5x5 local window + 3x3 depthwise mix).
+  Gate 1 PASSED by a wide margin: 3.29M Looped hit 100.0% ID at every K=4..64 (zero drift!)
+  and scaled monotonically on OOD-Med from 30.4% (K=4) -> 60.2% (K=8) -> 68.2% (K=16) ->
+  69.2% (K=32) -> 70.2% (K=64), beating 6.47x larger Flat (25.0%) by +45.2 pp.
+  Gate 2 PASSED cleanly: bs=1 adaptive latent halting hit 3.63x speedup (3.67 vs 13.32 ms/maze,
+  mean_K=6.5) with 100.6% accuracy retention (80.0% exact / 101.3% retention at 2.62x speedup).
+  Gate 3 cleared AUROC (0.8322 on empty_wavefront vs Flat 0.6281) and 0.0% wall clips,
+  falling slightly short of 2.0x error reduction (1.70x on OOD-Med 80/20 mix) because
+  n_core=2 with 5x5 window solved L<=16 in <=4 loops, leaving OOD-Hard (L=30..50) at 0.0%.
+metrics:
+  flat_params: 21277069
+  looped_params: 3287297
+  param_ratio: 6.47
+  flat_id_exact: 1.000
+  flat_ood_med_exact: 0.250
+  flat_ood_hard_exact: 0.000
+  looped_k4_ood_med_exact: 0.304
+  looped_k8_ood_med_exact: 0.602
+  looped_k16_ood_med_exact: 0.682
+  looped_k32_ood_med_exact: 0.692
+  looped_k64_ood_med_exact: 0.702
+  looped_k64_id_exact: 1.000
+  ood_med_gain_pp: 45.2
+  adaptive_bs1_speedup_vs_k32: 3.63
+  adaptive_bs1_accuracy_retention: 1.0063
+  zero_shot_auroc_empty_wavefront: 0.8322
+  zero_shot_auroc_flat_empty: 0.6281
+  zero_shot_error_reduction_25pct_abstain: 1.70
+diagnoses:
+  - n_core=2 with 5x5 window has radius 4 per loop, so L<=16 training mazes already solved at K=4 (100% ID at K=4), preventing exposure to unmet wavefronts at higher K needed for OOD-Hard (L=30..50).
+provenance:
+  date: "2026-12-27"
+  artifact: runs/pre_nano_003_results.json

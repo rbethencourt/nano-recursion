@@ -1,0 +1,36 @@
+id: PRE-NANO-004
+hypothesis: H-NANO-001
+supersedes: PRE-NANO-003
+risk_class: routine
+risk_class_rationale: >-
+  Bounded offline small-model iteration (2.4M Looped vs 21.3M Flat modded-nanogpt, ~8.6x
+  smaller) testing a 1-block 3x3-window recurrent core (1-hop per loop) so training mazes
+  require 8-16 loops to meet, unlocking deep OOD-Hard (L=30..50) extrapolation and clean
+  zero-shot abstention on 1-wall-blocked impossible mazes.
+design: >-
+  Identical deterministic 15x15 spanning-tree maze splits as PRE-NANO-001..003 (train L in [6,16]).
+  Single surgical architectural change from RES-NANO-003:
+  - Set n_core=1, window_radius=1 (3x3 local 2D-RoPE attention + 3x3 conv = exact 1-hop per loop!)
+    in Looped (~2.50M params — 8.5x smaller than 21.28M Flat!).
+  - Train with randomized warmup_loops in [4, 18] + 5 supervised loops (forcing the core to
+    propagate unmet wavefronts stably across 20+ loops without decaying).
+  - Also train a matched window_radius=1 21.28M Flat baseline (12 layers) for complete parity
+    alongside the recorded PRE-NANO-002 (Global Flat) and PRE-NANO-003 (5x5 Flat) baselines.
+  - Evaluate zero-shot epistemic abstention using the single preregistered `empty_wavefront`
+    signal (1 - top5_open_prob) + `entropy` across BOTH ID+Impossible and OOD-Med+Impossible.
+metrics:
+  - Exact BFS solved-maze accuracy across K in {4, 8, 12, 16, 24, 32, 48, 64}
+  - Identical-batch (bs=1) adaptive halting speedup & retention vs fixed K=32 and K=48
+  - Zero-shot AUROC & selective error reduction on 1-wall-blocked impossible mazes (0 impossible in train)
+analysis_plan: >-
+  All three pre-committed gates must pass cleanly on unseen splits:
+  Gate 1: >= +25 pp OOD exact gain over 8.5x larger Flat + monotonic K scaling (target strong OOD-Hard > 0%!).
+  Gate 2: >= 2.0x adaptive speedup with >= 95% accuracy retention.
+  Gate 3: Zero-shot AUROC >= 0.80 and >= 2.0x selective error reduction at <= 25% abstention.
+stop_conditions:
+  - Preserve full cumulative run denominator (RES-NANO-001..004).
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-27"
+  hardware: "Apple M5 Max (48 GB Unified Memory, MLX 0.32.5)"

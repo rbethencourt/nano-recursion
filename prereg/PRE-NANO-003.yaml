@@ -1,0 +1,38 @@
+id: PRE-NANO-003
+hypothesis: H-NANO-001
+supersedes: PRE-NANO-002
+risk_class: routine
+risk_class_rationale: >-
+  Bounded offline small-model iteration on 15x15 spanning-tree mazes testing bounded
+  fixed-point Recall-Injection (per-loop RMSNorm + local 5x5 windowed 2D attention
+  in the recurrent core) against the recorded 21.28M Flat modded-nanogpt baseline.
+design: >-
+  Identical deterministic 15x15 maze splits as PRE-NANO-001/002 (train L in [6,16]).
+  Fix the two exact causes of K>24 drift isolated in RES-NANO-002:
+  (1) Strictly bounded fixed-point state: at every loop step t, normalize h <- rms_norm(h),
+      combine with Recall anchor x_in via gated projection, and apply the recurrent core
+      with a bounded residual update so ||h_t|| stays strictly O(1) across K=4..64 loops.
+  (2) Local-window 2D attention (5x5 spatial neighborhood mask) + 3x3 depthwise mix inside
+      the recurrent core blocks so the model learns a genuine translation-invariant iterative
+      wavefront / dead-end pruning algorithm rather than memorizing global L<=16 shortcuts.
+  (3) Explicit fixed-point contraction loss on the final two loops (+0.05 * MSE(rms_norm(h_K),
+      rms_norm(h_{K-1}))) with randomized warmup depth in [0, 16] + 6 supervised loops.
+  Compare directly against BOTH the PRE-NANO-002 21.28M global Flat baseline (OOD-Med 53.4%,
+  OOD-Hard 0.2%) AND a fresh local-window 21.28M Flat baseline on the identical splits.
+metrics:
+  - Exact BFS solved-maze accuracy across K in {4, 8, 12, 16, 24, 32, 48, 64}
+  - Identical-batch (bs=1) adaptive halting speedup & retention vs fixed K=32 / K=48
+  - Zero-shot AUROC & selective error reduction on 1-wall-blocked impossible mazes
+    (measuring late_dh, entropy, and predicted-wavefront emptiness / path confidence)
+analysis_plan: >-
+  Require all three pre-committed gates from H-NANO-001 to pass on unseen test seeds:
+  Gate 1 (>= +25 pp OOD exact accuracy gain over 6.6x larger Flat with monotonic loop scaling),
+  Gate 2 (>= 2.0x adaptive speedup with >= 95% accuracy retention),
+  Gate 3 (zero-shot AUROC >= 0.80 and >= 2.0x selective error reduction at <= 25% abstention).
+stop_conditions:
+  - Preserve full cumulative run denominator (including RES-NANO-001 and RES-NANO-002).
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-27"
+  hardware: "Apple M5 Max (48 GB Unified Memory, MLX 0.32.5)"

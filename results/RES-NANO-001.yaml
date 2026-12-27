@@ -1,0 +1,33 @@
+id: RES-NANO-001
+prereg: PRE-NANO-001
+hypothesis: H-NANO-001
+verdict: partial_negative_control
+runs_attempted: 2
+runs_completed: 2
+summary: >-
+  First preregistered paired run (700 steps, 3.3M Looped vs 21.2M Flat modded-nanogpt,
+  6.48x parameter ratio). Looped beat 6.48x larger Flat on ID (88.6% vs 84.2%) and
+  exhibited clean monotonic zero-shot test-time loop scaling on OOD-Med (0.4% at K=4 ->
+  23.4% at K=32 vs Flat 6.0%, +17.4 pp), but fell short of all three pre-committed gates
+  (OOD +25 pp, 2x adaptive wall-clock speedup, 0.80 zero-shot AUROC). Preserved honestly
+  as negative/partial control; three surgical causes isolated for PRE-NANO-002.
+metrics:
+  flat_params: 21235597
+  looped_params: 3278081
+  param_ratio: 6.48
+  flat_id_exact: 0.842
+  flat_ood_med_exact: 0.060
+  flat_ood_hard_exact: 0.000
+  looped_k4_ood_med_exact: 0.004
+  looped_k16_ood_med_exact: 0.170
+  looped_k32_ood_med_exact: 0.234
+  looped_k32_id_exact: 0.886
+  adaptive_speedup_vs_k32: 0.50
+  zero_shot_auroc_combined: 0.5868
+diagnoses:
+  - Input injection overwrote h instead of residual addition, weakening long-horizon state preservation.
+  - Training stopped at 700 steps right after the step-450 phase transition (still undertrained).
+  - Adaptive halting ran the full Coda block every single loop at mismatched batch size (8 vs 64).
+provenance:
+  date: "2026-12-27"
+  artifact: runs/pre_nano_001_results.json

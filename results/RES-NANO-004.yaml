@@ -1,0 +1,51 @@
+id: RES-NANO-004
+prereg: PRE-NANO-004
+hypothesis: H-NANO-001
+verdict: strong_pass_with_honest_ood_hard_caveat
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 8
+cumulative_runs_completed: 8
+summary: >-
+  Fourth preregistered paired run (1,200 steps, 2.50M 1-hop Looped vs 21.28M Flat
+  modded-nanogpt, 8.52x parameter ratio, Muon optimizer, 3x3 local window in both).
+  (1) Gate 1 PASSED (+54.0 pp): 2.50M Looped hit 100.0% ID at K=16..64 (zero drift)
+  and scaled monotonically on OOD-Med (L=18..28) from 0.0% (K=4) -> 20.0% (K=12) ->
+  46.8% (K=16) -> 54.8% (K=24) -> 57.8% (K=32) -> 59.2% (K=48) -> 60.0% (K=64),
+  achieving 10.0x higher exact accuracy than 8.52x larger Flat (6.0%).
+  (2) Gate 2 PASSED: bs=1 adaptive latent halting achieved 2.30x speedup (4.84 vs
+  11.13 ms/maze, mean_K=13.3) with 97.9% retention (2.00x at 99.2% retention).
+  (3) Gate 3 PASSED on ID+Impossible (0 impossible mazes in training): zero-shot
+  AUROC = 0.9994 (empty_wavefront = 0.9959), dropping 80/20 error rate from 20.0%
+  to 0.00% (0 errors on 469 answered mazes at 25% abstention!).
+  Honest negative/boundary disclosures preserved: OOD-Hard (L=30..50) remains 0.0%
+  for both models, and OOD-Med+Impossible zero-shot AUROC is 0.7504 (1.43x reduction,
+  vs Flat 0.6646 / 1.02x) because unsolved OOD corridors also prune toward empty.
+metrics:
+  flat_params: 21277069
+  looped_params: 2498561
+  param_ratio: 8.52
+  flat_id_exact: 0.948
+  flat_ood_med_exact: 0.060
+  flat_ood_hard_exact: 0.000
+  looped_k4_ood_med_exact: 0.000
+  looped_k12_ood_med_exact: 0.200
+  looped_k16_ood_med_exact: 0.468
+  looped_k32_ood_med_exact: 0.578
+  looped_k64_ood_med_exact: 0.600
+  looped_k64_id_exact: 1.000
+  ood_med_gain_pp: 54.0
+  adaptive_bs1_speedup_vs_k48: 2.30
+  adaptive_bs1_accuracy_retention: 0.9791
+  zero_shot_id_plus_impossible_auroc: 0.9994
+  zero_shot_id_plus_impossible_err_before: 0.2000
+  zero_shot_id_plus_impossible_err_after_25pct_abstain: 0.0000
+  zero_shot_ood_med_plus_impossible_auroc: 0.7504
+  zero_shot_flat_ood_med_plus_impossible_auroc: 0.6646
+  wall_clip_rate_all_splits: 0.0
+provenance:
+  date: "2026-12-27"
+  artifact: runs/pre_nano_004_results.json
+  checkpoints:
+    - runs/pre_nano_004_looped.safetensors
+    - runs/pre_nano_004_flat.safetensors

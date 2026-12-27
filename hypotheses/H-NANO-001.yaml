@@ -1,0 +1,26 @@
+id: H-NANO-001
+title: >-
+  Muon-trained Prelude-Core-Coda Looped modded-nanogpt achieves 5x-10x parameter
+  efficiency, monotonic zero-shot test-time loop extrapolation, adaptive halting
+  speedup, and zero-shot epistemic abstention on impossible 2D mazes
+status: open
+domain: neural-recursion
+statement: >-
+  On 15x15 spanning-tree 2D maze shortest-path prediction trained exclusively on
+  solvable mazes of path length L <= 16:
+  (1) A ~3M-5M parameter Prelude-Core-Coda Looped modded-nanogpt trained with Muon
+  outperforms a 5x-10x larger (~20M-30M) Flat modded-nanogpt by >= +25 percentage
+  points in exact solved-maze accuracy on out-of-distribution long corridors
+  (L in [18, 28] and [30, 50]) when test-time recursion loops scale from K=4 to 32
+  without retraining.
+  (2) Adaptive early-exit halting based on per-loop distribution convergence
+  (delta-KL / max-delta-p) cuts mean inference loops and wall-clock latency by >= 2x
+  on mixed-difficulty mazes while retaining >= 95% of fixed-loop accuracy.
+  (3) On 1-wall-blocked impossible mazes (zero-shot, never seen in training),
+  internal loop non-convergence and confidence metrics detect unsolvability with
+  AUROC >= 0.80 and cut error rate by >= 2x under abstention.
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-27"
+  notes: Preregistered locally before running Experiment 1 on Apple M5 Max (MLX).

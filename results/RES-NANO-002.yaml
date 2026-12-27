@@ -1,0 +1,40 @@
+id: RES-NANO-002
+prereg: PRE-NANO-002
+hypothesis: H-NANO-001
+verdict: gate2_passed_gate1_gate3_failed
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 4
+cumulative_runs_completed: 4
+summary: >-
+  Second preregistered paired run (1,400 steps, 3.22M Looped vs 21.28M Flat modded-nanogpt,
+  6.60x parameter ratio, both with 3x3 local grid mixing). Gate 2 PASSED cleanly: latent-state
+  adaptive halting achieved 2.79x interactive wall-clock speedup (6.09 vs 16.97 ms/maze,
+  mean_K=8.2) with 101.9% accuracy retention vs fixed K=32 (104.8% retention at dh<0.04).
+  However, Gate 1 and Gate 3 FAILED: unbounded additive injection h = h + x_anchor caused
+  norm drift beyond K=24 (ID dropped 99.0%->95.0%, OOD-Med peaked at 29.8% at K=24 then fell
+  to 17.2% at K=48; OOD-Hard remained 0.0% vs Flat 0.2%). Preserved honestly; bounded
+  fixed-point state normalization isolated for PRE-NANO-003.
+metrics:
+  flat_params: 21277069
+  looped_params: 3221762
+  param_ratio: 6.60
+  flat_id_exact: 0.998
+  flat_ood_med_exact: 0.534
+  flat_ood_hard_exact: 0.002
+  looped_k4_id_exact: 0.588
+  looped_k16_id_exact: 0.990
+  looped_k24_ood_med_exact: 0.298
+  looped_k48_ood_med_exact: 0.172
+  looped_k48_ood_hard_exact: 0.000
+  adaptive_bs1_speedup_vs_k32: 2.79
+  adaptive_bs1_accuracy_retention: 1.0191
+  adaptive_bs1_mean_loops: 8.2
+  zero_shot_auroc_combined: 0.5294
+  zero_shot_auroc_entropy: 0.5854
+diagnoses:
+  - Additive h = h + x_anchor without per-loop RMS normalization caused O(K) hidden norm blowup past K=24.
+  - Global attention + 2D-RoPE on 15x15 shortcuts short-path patterns instead of learning a scale-invariant local dead-end pruning fixed point.
+provenance:
+  date: "2026-12-27"
+  artifact: runs/pre_nano_002_results.json

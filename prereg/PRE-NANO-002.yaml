@@ -1,0 +1,34 @@
+id: PRE-NANO-002
+hypothesis: H-NANO-001
+supersedes: PRE-NANO-001
+risk_class: routine
+risk_class_rationale: >-
+  Bounded offline small-model iteration (3.3M vs 21.2M params, 15x15 mazes, MLX on
+  single Apple M5 Max) following the three isolated diagnoses from RES-NANO-001.
+design: >-
+  Identical deterministic 15x15 spanning-tree maze splits as PRE-NANO-001 (train L in [6,16],
+  unseen ID, OOD-Med L in [18,28], OOD-Hard L in [30,50], Mixed, and 1-wall-blocked Impossible).
+  Three surgical upgrades applied fairly across both Flat (~21.3M) and Looped (~3.3M):
+  (1) Residual input injection h = h + gate * x_in (preserving recurrent state cleanly across 32-48 loops)
+      + lightweight 3x3 depthwise local grid mixing inside every ModdedBlock (in BOTH Flat and Looped!);
+  (2) 1,400 Muon training steps (past the step-450 grokking transition) with fixed-point supervision
+      across the final 2 loops after randomized no-grad warmup loops in [2, 12];
+  (3) Fast latent-state adaptive halting (checking max |rms_norm(h_t) - rms_norm(h_{t-2})| every 2 loops
+      WITHOUT running Coda every step), benchmarked at identical batch sizes (bs=1 and bs=16) vs fixed K=32.
+metrics:
+  - Exact solved-maze accuracy (BFS exact match) across K in {4, 8, 12, 16, 24, 32, 48}
+  - Identical-batch wall-clock latency (bs=1 and bs=16) for fixed K=32 vs adaptive halting
+  - Zero-shot AUROC & selective error-rate reduction on 1-wall-blocked impossible mazes (0 impossible in train)
+  - Full run denominator (including RES-NANO-001 in cumulative experiment count)
+analysis_plan: >-
+  All three pre-committed gates from H-NANO-001 must clear on unseen test splits before
+  publishing v1: Gate 1 (>= +25 pp OOD exact gain, monotonic K=4->32), Gate 2 (>= 2.0x
+  adaptive speedup vs fixed K=32 at identical batch size with >= 95% accuracy retention),
+  Gate 3 (zero-shot AUROC >= 0.80 and >= 2.0x selective error reduction at <= 25% abstention).
+stop_conditions:
+  - Record all runs (including any diverged/negative results) in the cumulative ledger.
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-27"
+  hardware: "Apple M5 Max (48 GB Unified Memory, MLX 0.32.5)"
