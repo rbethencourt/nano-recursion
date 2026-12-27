@@ -1,0 +1,46 @@
+id: PRE-NANO-005
+hypothesis: H-NANO-002
+version: v1.1
+risk_class: routine
+task: 9x9_sudoku_constraint_crystallization
+protocol:
+  models:
+    flat_baseline:
+      arch: flat_modded_nanogpt
+      d_model: 384
+      n_heads: 8
+      n_layers: 12
+      peer_mask: sudoku_row_col_box_21_peers
+      params_target: ~21.3M
+    looped_model:
+      arch: looped_modded_nanogpt_bounded_recall
+      d_model: 256
+      n_heads: 8
+      n_prelude: 1
+      n_core: 1
+      n_coda: 1
+      peer_mask: sudoku_row_col_box_21_peers
+      recall_injection: bounded_rmsnorm_fixed_point
+      fp_contraction_weight: 0.05
+      params_target: ~2.5M
+  optimizer:
+    hidden_2d: Muon (lr=0.02, momentum=0.95, 5-step Newton-Schulz, wd=0.01)
+    embeddings_and_heads: AdamW (lr=1.5e-3, betas=(0.9, 0.95), wd=0.01)
+    steps: 2000
+    batch_size: 64
+    seed: 42
+  data:
+    train: 24000 solvable unique-solution 9x9 Sudokus (32-44 clues, 0 impossible)
+    eval_id: 500 disjoint unseen solvable Sudokus (32-42 clues)
+    eval_ood_hard: 500 disjoint unseen hard Sudokus (22-28 clues)
+    eval_mixed: 500 disjoint mixed Sudokus (60% ID + 40% OOD-Hard)
+    eval_impossible_hidden: 500 disjoint locally-legal but globally-unsolvable Sudokus (0 solutions verified by exact solver)
+  gates:
+    gate1_ood_gain_pp: ">= +25.0 pp exact solved-board accuracy on OOD-Hard (22-28 clues) over 21.3M Flat, monotonic with K"
+    gate2_adaptive_speedup: ">= 2.0x wall-clock speedup (bs=1) vs fixed K=48 at >= 95% exact-board retention"
+    gate3_epistemic_abstention: "Zero-shot hidden-contradiction AUROC >= 0.85 and >= 2.0x error reduction at 25% abstain"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-27"
+  notes: Locked prior to running v1.1 Sudoku training on Apple M5 Max (MLX).

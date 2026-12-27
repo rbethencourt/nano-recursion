@@ -1,0 +1,15 @@
+id: VER-NANO-005
+result: RES-NANO-005
+prereg: PRE-NANO-005
+status: verified_local_reproducible
+checks:
+  - Exact bitmask MRV solver verified 100% unique solution on all 1,500 base train, 500 ID, 500 OOD-Hard, and 500 Mixed puzzles, and verified 0 global solutions (with 0 local row/col/box clue conflicts) on all 1,000 hidden-contradiction impossible puzzles.
+  - Exact constraint verifier confirmed every reported solved board satisfies all 9 rows, 9 columns, 9 3x3 boxes, and 100% clue preservation with 0 violations.
+  - Cumulative denominator preserved: 10 / 10 runs across PRE-NANO-001 through PRE-NANO-005.
+  - Real trained checkpoints saved (pre_nano_005_sudoku_looped.safetensors, pre_nano_005_sudoku_flat.safetensors) and 10 real loop-by-loop trajectories exported to runs/viz_sudoku_trajectories.json.
+limitations:
+  - Single random seed (seed=42); multi-seed replication recommended.
+  - Gate 2 adaptive speedup (1.41x at 98.6% retention) fell below the preregistered 2.0x bar on mixed Sudokus; OOD-Hard+Impossible AUROC remains 0.5904.
+provenance:
+  verifier: deterministic-sudoku-exact-checker
+  date: "2026-12-27"

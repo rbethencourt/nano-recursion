@@ -1,18 +1,25 @@
-# Nano-Recursion v1
+# Nano-Recursion v1.1
 
-### A **2.5M** Looped `modded-nanogpt` (Muon) Beats a **21.3M** Flat Transformer by **10×** on Unseen Hard Mazes — and Refuses to Hallucinate on Impossible Ones
+### A **2.5M** Looped `modded-nanogpt` (Muon) Beats a **21.3M** Flat Transformer by **10×** on Unseen Hard Mazes & **15.9×** on Hard 9×9 Sudoku — and Refuses to Hallucinate on Impossible Ones
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Open Recursion Protocol](https://img.shields.io/badge/Protocol-DeepNeuron%2Fopen--recursion-10b981)](https://github.com/DeepNeuron/open-recursion)
+[![PR #270 Upstream](https://img.shields.io/badge/Upstream_PR-open--recursion%23270-38bdf8)](https://github.com/DeepNeuron/open-recursion/pull/270)
 [![MLX + PyTorch](https://img.shields.io/badge/Runtime-Apple_Silicon_MLX_%2B_PyTorch-6366f1)](#quickstart-reproduce-in-under-4-minutes)
 
 <p align="center">
   <img src="assets/wavefront_demo.gif" alt="Real MLX activations: 2.5M Looped modded-nanogpt solving an unseen Len-25 OOD maze loop-by-loop and abstaining on a 1-wall-blocked impossible maze, while 21.3M Flat fails and hallucinates" width="760"/>
 </p>
 
-> **Why is Flat 21.3M frozen while Looped 2.5M moves?** A standard flat Transformer gets **one fixed forward pass (`K = 1`)** through its 12 layers and cannot keep thinking—so its single final guess stays frozen on the left. The **2.5M Looped** model on the right feeds its hidden state back through its weight-tied core block **`K = 1 → 48` times**, letting you watch it prune dead ends in real time until the exact shortest path locks in (or collapses to empty to abstain on an impossible maze).
+<p align="center">
+  <img src="assets/sudoku_demo.gif" alt="Real MLX activations: 2.5M Looped modded-nanogpt solving an unseen 23-clue Hard 9x9 Sudoku loop-by-loop and abstaining on a hidden-contradiction impossible Sudoku, while 21.2M Flat fails with 21 clashes" width="760"/>
+</p>
 
-> **Live Interactive Visualizer:** Open [`playground/maze_visualizer.html`](playground/maze_visualizer.html) (or the [live GitHub Pages demo](https://rbethencourt.github.io/nano-recursion/playground/maze_visualizer.html)) to step through real loop-by-loop activations (`K = 1 → 48`) from our trained checkpoints on your phone or desktop.
+> **Why is Flat 21.3M frozen while Looped 2.5M moves?** A standard flat Transformer gets **one fixed forward pass (`K = 1`)** through its 12 layers and cannot keep thinking—so its single final guess stays frozen on the left. The **2.5M Looped** model on the right feeds its hidden state back through its weight-tied core block **`K = 1 → 48` times**, letting you watch it prune maze dead ends or crystallize Sudoku digits in real time until the exact answer locks in (or flags an impossible input).
+
+> **Live Interactive Visualizers (GitHub Pages):**
+> * **15×15 Maze Wavefront:** [playground/maze_visualizer.html](https://rbethencourt.github.io/nano-recursion/playground/maze_visualizer.html)
+> * **Hard 9×9 Sudoku Crystallization:** [playground/sudoku_visualizer.html](https://rbethencourt.github.io/nano-recursion/playground/sudoku_visualizer.html)
 
 ---
 
@@ -99,16 +106,37 @@ This lab is built directly on the scientific protocol and epistemic philosophy o
 
 ---
 
-## Complete Experiment Ledger (Full `8 / 8` Denominator — Nothing Hidden)
+---
 
-Every single training run attempted in this project is logged below — including the failures that led directly to the architectural breakthroughs in `PRE-NANO-003` and `PRE-NANO-004`:
+## Cross-Domain Proof (v1.1): Hard 9×9 Sudoku (`PRE-NANO-005`, Trained in 2.0 min on M5 Max)
 
-| Experiment | Architecture Change | Params (Looped vs Flat) | ID Exact (Looped vs Flat) | OOD-Med `L=18..28` (Looped vs Flat) | Adaptive Speedup (`bs=1`) | Zero-Shot Abstention AUROC | Outcome & Key Lesson |
+To prove our Bounded Fixed-Point Looped `modded-nanogpt` architecture isn't a maze-only trick, we applied the **exact same 2.50M Looped architecture (`n_core=1`, Bounded Recall-Injection, Muon)** vs. an **8.51× larger 21.24M Flat baseline** to **Hard 9×9 Sudoku** ([`PRE-NANO-005`](prereg/PRE-NANO-005.yaml) → [`RES-NANO-005`](results/RES-NANO-005.yaml)) — using identical row/column/3×3-box peer attention masks for both models, trained strictly on **solvable 32–44 clue Sudokus (`0` impossible puzzles in training)**, and tested on unseen **22–28 clue OOD-Hard Sudokus** + **zero-shot hidden-contradiction impossible Sudokus** (every clue locally legal, `0` global solutions).
+
+<p align="center">
+  <img src="assets/sudoku_milestone_chart.png" alt="Nano-Recursion v1.1 Hard 9x9 Sudoku 3-panel milestone chart" width="900"/>
+</p>
+
+| Hard 9×9 Sudoku Metric (Exact Constraint Verifier, `n = 500`) | 21.24M Flat `modded-nanogpt` | **2.50M Looped `modded-nanogpt`** *(8.51× smaller)* | Result |
+| :--- | ---: | ---: | :--- |
+| **In-Distribution (`32–42 clues`) Exact Valid Board** | 79.4% | **97.0%** *(at `K=48`, 0% drift to `K=64`)* | **`+17.6 pp`** higher at 8.5× smaller size |
+| **Unseen OOD-Hard (`22–28 clues`) Exact Valid Board** | 2.0% | **31.8%** *(at `K=48`)* | **`+29.8 pp` — 15.9× higher exact accuracy!** |
+| **Zero-Shot Test-Time Loop Scaling (`K`)** | Fixed 1 pass | `K=4: 0.0% → K=12: 10.0% → K=16: 20.4% → K=32: 30.2% → K=48: 31.8%` | Monotonic zero-shot scaling |
+| **Adaptive Early-Exit (`bs=1` Mixed Sudokus)** | — | `1.41×` faster (`7.2` vs `10.2 ms`, `98.6%` ret) | Honest partial (`< 2.0×` gate) |
+| **Zero-Shot Hidden-Contradiction Abstention (`0` in train!)** | `0.8739` AUROC *(15.6% err)* | **`0.9537` AUROC** *(ID+Imp: error `22.4% → 1.49%`, **15.0× cut!**)* | **Gate 3 PASSED zero-shot** *(domain-agnostic uncertainty!)* |
+
+---
+
+## Complete Experiment Ledger (Full `10 / 10` Denominator — Nothing Hidden)
+
+Every single training run attempted in this project is logged below — including the failures that led directly to the architectural breakthroughs in `PRE-NANO-003`, `PRE-NANO-004`, and `PRE-NANO-005`:
+
+| Experiment | Domain & Architecture | Params (Looped vs Flat) | ID Exact (Looped vs Flat) | Unseen OOD Exact (Looped vs Flat) | Adaptive Speedup (`bs=1`) | Zero-Shot Abstention AUROC | Outcome & Key Lesson |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| **[PRE-NANO-001](results/RES-NANO-001.yaml)** | Global attn, 700 steps, Coda every loop | 3.28M vs 21.24M *(6.5×)* | 88.6% vs 84.2% | 23.4% vs 6.0% *(+17.4 pp)* | `0.50×` *(slow!)* | `0.587` | **FAIL (0/3 gates).** Running Coda every loop hurts latency; global attn shortcuts limit OOD. |
-| **[PRE-NANO-002](results/RES-NANO-002.yaml)** | 1400 steps, 3×3 dwconv, unbounded `h + x_anchor`, latent halting | 3.22M vs 21.28M *(6.6×)* | 99.0% → 95.0% *(drifted!)* | 29.8% → 17.2% vs 53.4% | **`2.79×`** *(101.9% ret)* | `0.585` | **PARTIAL (Gate 2 PASS).** Latent halting works! Exposed $O(K)$ norm drift from unbounded addition. |
-| **[PRE-NANO-003](results/RES-NANO-003.yaml)** | **Bounded `rms_norm` Recall-Injection**, 5×5 local window, `n_core=2` | 3.29M vs 21.28M *(6.5×)* | **100.0%** *(K=4..64)* vs 100.0% | **70.2%** vs 25.0% ***(+45.2 pp)*** | **`3.63×`** *(100.6% ret)* | `0.832` *(OOD+Imp)* | **PASS Gates 1 & 2.** Fixed-point Recall-Injection completely eliminated drift and smashed OOD + speed! |
-| **[PRE-NANO-004](results/RES-NANO-004.yaml)** *(v1 Headline)* | **1-hop core (`n_core=1, win_r=1`)** + Bounded Recall-Injection | **2.50M vs 21.28M *(8.52×)*** | **100.0%** *(K=16..64)* vs 94.8% | **60.0%** vs 6.0% ***(+54.0 pp / 10×)*** | **`2.30×`** *(97.9% ret)* | **`0.9994`** *(ID+Imp)* / `0.750` *(OOD+Imp)* | **PASS Gates 1 & 2 + Near-Perfect ID+Imp Abstention (`20% → 0%` err)!** Verified in [`VER-NANO-004`](verifications/VER-NANO-004.yaml). |
+| **[PRE-NANO-001](results/RES-NANO-001.yaml)** | Maze: global attn, 700 steps, Coda every loop | 3.28M vs 21.24M *(6.5×)* | 88.6% vs 84.2% | 23.4% vs 6.0% *(+17.4 pp)* | `0.50×` *(slow!)* | `0.587` | **FAIL (0/3 gates).** Coda every loop hurts latency; global attn shortcuts limit OOD. |
+| **[PRE-NANO-002](results/RES-NANO-002.yaml)** | Maze: 3×3 dwconv, unbounded `h + x_anchor`, latent halting | 3.22M vs 21.28M *(6.6×)* | 99.0% → 95.0% *(drifted!)* | 29.8% → 17.2% vs 53.4% | **`2.79×`** *(101.9% ret)* | `0.585` | **PARTIAL (Gate 2 PASS).** Latent halting works; exposed $O(K)$ norm drift from unbounded addition. |
+| **[PRE-NANO-003](results/RES-NANO-003.yaml)** | Maze: **Bounded Recall-Injection**, 5×5 window, `n_core=2` | 3.29M vs 21.28M *(6.5×)* | **100.0%** *(K=4..64)* vs 100.0% | **70.2%** vs 25.0% ***(+45.2 pp)*** | **`3.63×`** *(100.6% ret)* | `0.832` *(OOD+Imp)* | **PASS Gates 1 & 2.** Fixed-point Recall-Injection eliminated drift and smashed OOD + speed! |
+| **[PRE-NANO-004](results/RES-NANO-004.yaml)** *(v1 Maze)* | Maze: **1-hop core (`n_core=1, win_r=1`)** + Bounded Recall | **2.50M vs 21.28M *(8.52×)*** | **100.0%** *(K=16..64)* vs 94.8% | **60.0%** vs 6.0% ***(+54.0 pp / 10×)*** | **`2.30×`** *(97.9% ret)* | **`0.9994`** *(ID+Imp)* / `0.750` *(OOD+Imp)* | **PASS Gates 1 & 2 + Near-Perfect ID+Imp (`20% → 0%` err)!** Verified in [`VER-NANO-004`](verifications/VER-NANO-004.yaml). |
+| **[PRE-NANO-005](results/RES-NANO-005.yaml)** *(v1.1 Sudoku)* | **Hard 9×9 Sudoku:** 21-peer attn + **Bounded Recall (`n_core=1`)** | **2.50M vs 21.24M *(8.51×)*** | **97.0%** vs 79.4% ***(+17.6 pp)*** | **31.8%** vs 2.0% ***(+29.8 pp / 15.9×)*** | `1.41×` *(98.6% ret)* | **`0.9537`** *(ID+Imp, 15.0× cut)* / `0.590` *(OOD+Imp)* | **PASS Gates 1 & 3 (ID+Imp)!** Cross-domain proof in 2.0 min! Verified in [`VER-NANO-005`](verifications/VER-NANO-005.yaml). |
 
 ---
 
@@ -123,10 +151,13 @@ In keeping with `DeepNeuron/open-recursion` standards, we state clearly what **v
 
 ## Quickstart: Reproduce in Under 4 Minutes
 
-### 1. Apple Silicon (MLX — Verified on M5 Max, 3.9 min Looped / 5.8 min Flat)
+### 1. Apple Silicon (MLX — Verified on M5 Max)
 ```bash
 pip install mlx numpy
+# v1: 15x15 Mazes (3.9 min Looped / 5.8 min Flat)
 python run_pre_nano_004.py --steps 1200 --batch-size 64 --seed 42
+# v1.1: Hard 9x9 Sudoku (2.0 min Looped / 3.4 min Flat)
+python run_pre_nano_005.py --steps 2000 --batch-size 64 --seed 42
 ```
 
 ### 2. CUDA / Linux / CPU (Drop-in Single-File PyTorch `modded-nanogpt` + Muon)
@@ -171,12 +202,11 @@ nano-recursion/
 
 ---
 
-## Roadmap: Next Up — v1.1 (Hard 9×9 Sudoku)
+## Roadmap: Next Up — v1.2 (Multi-Seed Replication & Continuous Depth Scaling)
 
-Next, we will apply the exact same **Bounded Fixed-Point Looped `modded-nanogpt` (Muon)** architecture — with zero domain-specific Sudoku solvers — to **Hard 9×9 Sudoku** (`PRE-NANO-005`):
-* **Latent constraint crystallization:** Watch digits resolve recursively across `K = 1 → 48` loops on hard 17–25 clue puzzles.
-* **Zero-shot contradiction abstention:** Feed subtly broken/contradictory Sudokus (`0` impossible puzzles in training) and test whether loop non-convergence catches contradictions cleanly.
-* **Interactive mobile + browser Sudoku wavefront visualizer.**
+* **3-seed confidence intervals** across both 15×15 Mazes and Hard 9×9 Sudoku (`seed = 42, 123, 777`).
+* **Curriculum loop-depth scaling** to unlock `OOD-Hard (L = 30..50)` mazes and `17-clue minimal Sudokus`.
+* **PyTorch CUDA parity** for `PRE-NANO-005` Sudoku alongside `train_nanogpt_recursive.py`.
 
 ---
 

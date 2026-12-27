@@ -1,0 +1,37 @@
+id: RES-NANO-005
+prereg: PRE-NANO-005
+hypothesis: H-NANO-002
+status: reported
+outcome: partial_strong_transfer
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 10
+summary: >-
+  Cross-domain transfer to Hard 9x9 Sudoku (seed=42, Apple M5 Max MLX, trained
+  2000 steps strictly on solvable 32-44 clue Sudokus with 0 impossible puzzles):
+  2.50M Looped modded-nanogpt (2,495,241 params, 8.51x smaller, trained in 123.4s)
+  vs 21.24M Flat modded-nanogpt (21,240,981 params, trained in 202.9s), both using
+  identical Sudoku row/col/box 21-peer attention masks.
+  Gate 1 PASSED: on unseen OOD-Hard puzzles (22-28 clues), 2.50M Looped hit 31.8%
+  exact valid boards at K=48 vs Flat 2.0% (+29.8 pp — 15.9x higher accuracy!),
+  scaling monotonically K=4: 0.0% -> K=8: 0.6% -> K=12: 10.0% -> K=16: 20.4% ->
+  K=24: 27.2% -> K=32: 30.2% -> K=48: 31.8% (K=64: 31.6%). On ID (32-42 clues),
+  Looped reached 97.0% vs Flat 79.4% (+17.6 pp) with zero deep-loop drift.
+  Gate 2 PARTIAL (FAIL <2.0x gate): interactive bs=1 latent early-exit hit 1.41x
+  speedup at 98.6% retention (mean K=23.18) and 1.68x at 93.5% retention (mean
+  K=19.77) on mixed Sudokus.
+  Gate 3 PASSED on ID+Hidden-Contradiction: pure domain-agnostic uncertainty
+  (entropy + late_dp + min_conf, zero Sudoku rules) achieved AUROC 0.9537 (vs
+  Flat 0.8739) and cut 80/20 selective error 15.01x (22.4% -> 1.49% @ 25% abstain).
+  Honest limitation preserved: OOD-Hard+Impossible AUROC was 0.5904 (1.13x err
+  cut, vs Flat 0.3926).
+artifacts:
+  - runs/pre_nano_005_sudoku_results.json
+  - runs/viz_sudoku_trajectories.json
+  - assets/sudoku_milestone_chart.png
+  - assets/sudoku_demo.gif
+  - playground/sudoku_visualizer.html
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-27"

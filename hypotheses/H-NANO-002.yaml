@@ -1,0 +1,31 @@
+id: H-NANO-002
+title: >-
+  Bounded Fixed-Point Looped modded-nanogpt (Muon) transfers to Hard 9x9 Sudoku:
+  beats an 8.5x larger Flat model on unseen fewer-clue puzzles, scales
+  monotonically with test-time loops, exits early on easy puzzles, and detects
+  hidden-contradiction impossible Sudokus zero-shot
+status: open
+domain: neural-recursion
+statement: >-
+  Using the exact same Bounded Fixed-Point Recall-Injection Prelude-Core-Coda
+  Looped modded-nanogpt (Muon) architecture from v1 (PRE-NANO-004, ~2.5M params)
+  vs an ~8.5x larger Flat 12-layer modded-nanogpt (~21.3M params), trained
+  exclusively on solvable unique-solution 9x9 Sudokus with 32-44 clues (zero
+  impossible puzzles in training):
+  (1) On unseen OOD-Hard Sudokus (22-28 clues, strictly harder than training),
+  the ~2.5M Looped model beats the ~21.3M Flat model by >= +25 percentage points
+  in exact valid-board accuracy and improves monotonically as test-time loops
+  scale from K=4 to 64 with zero retraining and zero ID drift.
+  (2) Latent-state adaptive early-exit halting cuts interactive (bs=1) latency
+  by >= 2.0x on mixed-difficulty Sudokus while retaining >= 95% of fixed-loop
+  exact accuracy.
+  (3) On zero-shot hidden-contradiction impossible Sudokus (every clue locally
+  legal in its row/col/box, yet 0 global solutions, never seen in training),
+  internal loop non-convergence + digit entropy separates impossible from
+  solvable puzzles with AUROC >= 0.85 and >= 2x selective error reduction at
+  25% abstention.
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-27"
+  notes: Preregistered locally before generating data or running v1.1 training.
