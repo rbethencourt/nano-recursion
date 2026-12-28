@@ -1,0 +1,25 @@
+id: PRE-NANO-006
+hypothesis: H-NANO-003
+experiment: exp_b_surgical_wsp_on_frozen_checkpoint
+risk_class: routine
+protocol:
+  target_checkpoint: runs/pre_nano_004_looped.safetensors (2.50M params, frozen)
+  retraining_steps: 0
+  diagnostics:
+    - Measure loop-by-loop (K=1..96) activation norms, per-head attention entropy,
+      predicted path mass on OOD-Hard (L=30..50) vs ID (L<=16), and SVD spectra of
+      recall_proj, core.0.qkv, core.0.proj, and core.0.fc2.
+  surgical_edits_tested:
+    - Attention Q/K temperature sharpening (LoopedWSP-inspired sharp softmax, 0 new params)
+    - Split recall_proj gain (h_norm carry gain vs x_in_norm anchor gain)
+    - Residual core output scale (core.0.proj & fc2 gain)
+    - Top-k SVD rank-1/rank-2 spectral boost on core.0.proj / core.0.fc2 (MIT WSP style)
+    - Individual head amplification/pruning across all 8 heads of core.0
+  eval_splits:
+    - ID (L<=16, n=500), OOD-Med (L=18..28, n=500), OOD-Hard (L=30..50, n=500)
+    - Matched 129-wall twin control (500 pairs ID + 500 pairs OOD-Med, wall_auroc=0.500)
+  success_gate: ">= +5.0 pp OOD-Med or > 0% OOD-Hard gain with >= 99.0% ID accuracy and 0 retraining"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

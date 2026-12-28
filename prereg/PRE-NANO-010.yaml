@@ -1,0 +1,30 @@
+id: PRE-NANO-010
+hypothesis: H-NANO-004
+experiment: gated_bypass_wsp_arloop_hybrid
+risk_class: routine
+protocol:
+  architecture:
+    name: GatedBypassWSP_ARLoop (~2.6M params)
+    wsp_lane: "Frozen 6-channel exact linear-conv/ReLU local BFS + dead-end pruning"
+    semantic_lane: "LoopedNanoGPTv2 (ARLoop W=4 + MUDD Gated Value Embeddings + Sparse Head Gates + PolarExpressANVIL)"
+    readout_fix: >-
+      Calibrated confidence-gated residual bypass: logit = alpha_wsp * (2 * path_sig - 1) + gate_sem * sem_logit,
+      trained with Semantic-Lane Dropout (p=0.35 on clean batches) so the learned semantic lane enhances
+      noisy/FOG cells without ever overriding exact long-horizon connectivity on clean OOD-Hard (L=30..50)!
+  training:
+    steps: 1400
+    batch_size: 64
+    seed: 42
+    data: "Strictly L<=16 solvable mazes (50% clean / 50% 12%-FOG)"
+  eval_splits:
+    - Clean: ID (L<=16), OOD-Med (L=18..28), OOD-Hard (L=30..50) at K=8..96
+    - Noisy-Sensor (12%-FOG): ID, OOD-Med, OOD-Hard at K=8..96
+    - Matched 129-Wall Twins: 500 ID + 500 OOD-Med + 500 OOD-Hard (wall_auroc=0.500)
+  success_gates:
+    clean_ood_hard: ">= 95.0% exact valid path (up from 0.6% in PRE-NANO-008!)"
+    fog_ood_med: ">= 60.0% (vs Pure-WSP 7.2% — >8x higher!)"
+    matched_twins_all_splits: ">= 0.990 primary AUROC on ID, OOD-Med, AND OOD-Hard"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

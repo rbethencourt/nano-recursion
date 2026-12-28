@@ -1,0 +1,38 @@
+id: RES-NANO-008
+prereg: PRE-NANO-008
+hypothesis: H-NANO-003
+status: reported
+outcome: partial_strong_noisy_and_ood_med_win
+runs_attempted: 1
+runs_completed: 1
+cumulative_runs_attempted: 63
+summary: >-
+  WSP-Seeded + Muon-Trained Looped modded-nanogpt Hybrid (2,500,102 params —
+  matched to our 2.50M PRE-NANO-004 budget; trained 1200 steps in 263.8s on M5 Max
+  strictly on L<=16 solvable mazes with 50% clean / 50% 12%-FOG batches).
+  Couples a frozen 6-channel exact linear-conv/ReLU WSP local-BFS + dead-end-pruning
+  lane with a 256d Muon-trained semantic denoiser, core, and coda.
+  Preregistered gate result: PARTIAL (composite gate_pass=false: smashed the +25 pp
+  noisy-sensor gate by nearly 2x, but Clean OOD-Hard pre-surgery stayed at 0.6% vs
+  the >=90% threshold because Muon gave the 256d semantic lane L2=0.7087 vs only
+  0.2644 on the WSP path_sig readout weight, overriding path_sig on L=30..50).
+  Headline verified numbers (K=96, exact BFS verifier):
+  1) Clean OOD-Med (L=18..28): 96.8% exact (up from 60.0% Pure Muon PRE-NANO-004
+     and 6.0% 21.3M Flat — scaling monotonically K=8: 0.2% -> K=16: 48.0% ->
+     K=32: 79.0% -> K=64: 94.6% -> K=96: 96.8%; ID=100.0%).
+  2) 12%-FOG Noisy-Sensor Mazes (where rigid Pure-WSP shatters!):
+     - ID: Hybrid 96.8% vs Pure-WSP 31.2% (+65.6 pp!)
+     - OOD-Med: Hybrid 52.0% vs Pure-WSP 7.2% (+44.8 pp — 7.2x higher!)
+  3) @DeepNeuron's 1,500-pair Matched-129-Wall Twin Control (wall_auroc=0.500):
+     - ID: 100.0% conn acc, 1.0000 AUROC (100.0% pair wins)
+     - OOD-Med: 97.0% conn acc, 0.9987 AUROC (99.8% pair wins, vs 78.0% PRE-NANO-004!)
+     - OOD-Hard: 0.9584 primary AUROC (98.2% pair wins!), 0.9958 empty_wf AUROC
+       (proving the frozen WSP lane DID transmit exact connectivity across L=30..50!).
+artifacts:
+  - runs/pre_nano_008_wsp_hybrid_results.json
+  - runs/pre_nano_008_wsp_hybrid.safetensors
+  - run_pre_nano_008_wsp_hybrid.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

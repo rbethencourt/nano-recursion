@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "2026-12-28T14:54:31.203229+00:00",
+  "prereg_id": "PRE-NANO-011",
+  "elapsed_sec": 54.76,
+  "maze": {
+    "checkpoint": "runs/pre_nano_004_looped.safetensors",
+    "baseline": {
+      "id": 1.0,
+      "probe100_ood_med": 0.57,
+      "held400_ood_med": 0.6075,
+      "ood_hard": 0.0
+    },
+    "patches": {
+      "best_1head": {
+        "patch": {
+          "core.0.head_3": 0.0
+        },
+        "pct_params_touched": 0.3279,
+        "id_exact": 0.99,
+        "held400_ood_med_exact": 0.8025,
+        "held400_delta_pp": 19.5,
+        "ood_hard_exact": 0.066,
+        "ood_hard_delta_pp": 6.6
+      },
+      "best_2head": {
+        "patch": {
+          "core.0.head_3": 0.0,
+          "core.0.head_0": 0.0
+        },
+        "pct_params_touched": 0.6557,
+        "id_exact": 0.96,
+        "held400_ood_med_exact": 0.975,
+        "held400_delta_pp": 36.75,
+        "ood_hard_exact": 0.746,
+        "ood_hard_delta_pp": 74.6
+      }
+    }
+  },
+  "sudoku": {
+    "checkpoint": "runs/pre_nano_005_sudoku_looped.safetensors",
+    "baseline": {
+      "id": 0.97,
+      "probe100_ood_hard": 0.38,
+      "held400_ood_hard": 0.3025
+    },
+    "patches": {
+      "best_1head": {
+        "patch": {
+          "core.0.head_2": 1.15
+        },
+        "pct_params_touched": 0.3283,
+        "id_exact": 0.97,
+        "held400_ood_hard_exact": 0.355,
+        "held400_delta_pp": 5.25
+      },
+      "best_2head": {
+        "patch": {
+          "core.0.head_2": 1.15,
+          "core.0.head_1": 1.15
+        },
+        "pct_params_touched": 0.6566,
+        "id_exact": 0.976,
+        "held400_ood_hard_exact": 0.38,
+        "held400_delta_pp": 7.75
+      }
+    }
+  },
+  "gates": {
+    "maze_held400_best_delta_pp": 36.75,
+    "sudoku_held400_best_delta_pp": 7.75,
+    "gate_pass": true
+  }
+}

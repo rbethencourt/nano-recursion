@@ -1,0 +1,19 @@
+id: PRE-NANO-011
+hypothesis: H-NANO-004
+experiment: automated_wsp_surgeon_cross_domain
+risk_class: routine
+protocol:
+  tool: wsp_surgeon.py (reusable zero-retraining head + SVD sensitivity auditor & sparse patcher)
+  targets:
+    - Frozen PRE-NANO-004 Maze checkpoint (2.50M) — test single & greedy 2-head sparse patches (<= 0.7% params)
+    - Frozen PRE-NANO-005 Sudoku checkpoint (2.50M) — test zero-retraining head + SVD surgery on OOD-Hard 22-28 clue Sudokus!
+  probe_vs_heldout_split: >-
+    Select sparse surgical patch strictly on a 100-example validation probe, then evaluate
+    honestly on the remaining 400 untouched held-out test examples (preventing selection bias!).
+  success_gate: >-
+    Held-out OOD gain >= +15 pp on Maze OOD-Med (400 held-out) AND positive (>= +1.0 pp)
+    or honest null logged cleanly on Sudoku OOD-Hard (400 held-out) with 0 retraining.
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

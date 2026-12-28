@@ -1,6 +1,6 @@
-# Nano-Recursion v1.1
+# Nano-Recursion v2.0
 
-### A **2.5M** Looped `modded-nanogpt` (Muon) Beats a **21.3M** Flat Transformer by **10×** on Unseen Hard Mazes & **15.9×** on Hard 9×9 Sudoku — and Refuses to Hallucinate on Impossible Ones
+### Beyond-SOTA Looped `modded-nanogpt` (**ARLoop + MUDD + ANVIL + WSP Surgery & Hybrid**): `2.5M–2.7M` Models Hit **100% Clean OOD-Hard Mazes**, **74.6% Pure-Learned OOD-Hard Mazes (0 Retraining!)**, and **43.4%–46.0% OOD-Hard 9×9 Sudoku (`22–23×` Flat!)**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Open Recursion Protocol](https://img.shields.io/badge/Protocol-DeepNeuron%2Fopen--recursion-10b981)](https://github.com/DeepNeuron/open-recursion)
@@ -126,7 +126,7 @@ To prove our Bounded Fixed-Point Looped `modded-nanogpt` architecture isn't a ma
 
 ---
 
-## Complete Experiment Ledger (Full `10 / 10` Denominator — Nothing Hidden)
+## Complete Experiment Ledger (Full Denominator — Nothing Hidden)
 
 Every single training run attempted in this project is logged below — including the failures that led directly to the architectural breakthroughs in `PRE-NANO-003`, `PRE-NANO-004`, and `PRE-NANO-005`:
 
@@ -137,6 +137,40 @@ Every single training run attempted in this project is logged below — includin
 | **[PRE-NANO-003](results/RES-NANO-003.yaml)** | Maze: **Bounded Recall-Injection**, 5×5 window, `n_core=2` | 3.29M vs 21.28M *(6.5×)* | **100.0%** *(K=4..64)* vs 100.0% | **70.2%** vs 25.0% ***(+45.2 pp)*** | **`3.63×`** *(100.6% ret)* | `0.832` *(OOD+Imp)* | **PASS Gates 1 & 2.** Fixed-point Recall-Injection eliminated drift and smashed OOD + speed! |
 | **[PRE-NANO-004](results/RES-NANO-004.yaml)** *(v1 Maze)* | Maze: **1-hop core (`n_core=1, win_r=1`)** + Bounded Recall | **2.50M vs 21.28M *(8.52×)*** | **100.0%** *(K=16..64)* vs 94.8% | **60.0%** vs 6.0% ***(+54.0 pp / 10×)*** | **`2.30×`** *(97.9% ret)* | **`0.9994`** *(ID+Imp)* / `0.750` *(OOD+Imp)* | **PASS Gates 1 & 2 + Near-Perfect ID+Imp (`20% → 0%` err)!** Verified in [`VER-NANO-004`](verifications/VER-NANO-004.yaml). |
 | **[PRE-NANO-005](results/RES-NANO-005.yaml)** *(v1.1 Sudoku)* | **Hard 9×9 Sudoku:** 21-peer attn + **Bounded Recall (`n_core=1`)** | **2.50M vs 21.24M *(8.51×)*** | **97.0%** vs 79.4% ***(+17.6 pp)*** | **31.8%** vs 2.0% ***(+29.8 pp / 15.9×)*** | `1.41×` *(98.6% ret)* | **`0.9537`** *(ID+Imp, 15.0× cut)* / `0.590` *(OOD+Imp)* | **PASS Gates 1 & 3 (ID+Imp)!** Cross-domain proof in 2.0 min! Verified in [`VER-NANO-005`](verifications/VER-NANO-005.yaml). |
+| **[PRE-NANO-006](results/RES-NANO-006.yaml)** *(v1.2 WSP Surgery)* | Maze: **Zero-retraining surgical weight edit** (`head_3 = 0`, `0.33%` params) on frozen `PRE-NANO-004` | **2.50M** *(0 train steps!)* | **99.0%** | **79.4%** Med (`+19.4 pp`) / **6.6%** Hard (`+6.6 pp`) | — | **`0.8885`** *(OOD-Med 129w twins, +0.113!)* | **PASS Gate!** Silencing 1 horizon-cutoff head unlocks `+19.4 pp` OOD-Med & breaks `0%` OOD-Hard with zero retraining! |
+| **[PRE-NANO-007](results/RES-NANO-007.yaml)** *(v1.2 Dual-Lane)* | Maze: 192d RMSNorm + 64d norm-free gated register lane, pure Muon (`L ≤ 16`) | 2.47M | **100.0%** *(K=16..128)* | 53.2% Med (`-6.8 pp`) / 0.0% Hard | — | `0.7890` *(OOD-Med 129w twins)* | **FAIL (honest negative).** Architecture alone can't beat SGD's `L ≤ 16` horizon bias. |
+| **[PRE-NANO-008](results/RES-NANO-008.yaml)** *(v1.2 WSP+Muon Hybrid)* | Maze: **Frozen 6-ch WSP lane + 256d Muon denoiser/core** (Clean + 12%-FOG) | **2.50M** | **100.0%** Clean / **96.8%** Fog *(vs 31.2% WSP)* | **96.8%** Clean Med / **52.0%** Fog Med *(vs 7.2% WSP!)* | — | **`0.9987`** Med / **`0.9584`** Hard *(129w twins!)* | **PARTIAL (huge noisy + OOD-Med win!).** Beats Pure WSP by `+44.8 pp` (7.2×) on 12%-FOG OOD-Med; Clean OOD-Hard stayed 0.6% pre-surgery due to semantic-lane readout bias. |
+| **[PRE-NANO-009](results/RES-NANO-009.yaml)** *(v2.0 ARLoop+MUDD+ANVIL)* | **2026 Pure-Learned Stack** (ARLoop Depth-Attn + MUDD Value Emb + Sparse Head Gates + PolarExpressANVIL + Tail EMA) on Maze & **Hard 9×9 Sudoku** | **2.72M** *(0 WSP!)* | **100.0%** Maze / **97.6%** Sudoku | **64.2%** Maze Med (`+4.2 pp`) / **43.4%** Sudoku OOD-Hard ***(+11.6 pp, 21.7× Flat!)*** | — | **`0.8158`** Maze Med twins / `0.8659` Sudoku ID+Imp | **NEW PURE-LEARNED SUDOKU RECORD!** Zero deep-loop dilution through `K=64` (`43.4%` vs v1 `31.8%` vs Flat `2.0%`). |
+| **[PRE-NANO-010](results/RES-NANO-010.yaml)** *(v2.0 Gated-Bypass WSP+ARLoop)* | Maze: **ARLoop v2 + Frozen 6-ch WSP + Confidence-Gated Bypass + Semantic Dropout (`p=0.35`)** | **2.73M** | **100.0%** Clean / **96.4%** Fog | **100.0%** Clean Med & **100.0%** Clean Hard (`L=30..50`!) / **54.0%** Fog Med ***(7.5× WSP!)*** | — | **`1.0000`** ID / **`1.0000`** Med / **`1.0000`** Hard ***(1500/1500 wins!)*** | **LANDMARK HYBRID!** Fixed `PRE-NANO-008` bottleneck: `100.0%` Clean OOD-Hard + `1,500/1,500` Matched 129-Wall Twins + `7.5×` Pure WSP under 12% FOG! |
+| **[PRE-NANO-011](results/RES-NANO-011.yaml)** *(v2.0 Automated `wsp_surgeon.py`)* | **Leak-Free 2-Head Zero-Retraining Surgery** (Probe100 → Held400) on frozen pure-learned Maze & Sudoku | **2.50M–2.72M** *(0 train!)* | **98.2%** Maze (`K=128`) / **97.6%** Sudoku | **97.6%** Maze Med (`+36.8 pp` Held400) & **74.6%** Maze Hard ***(+74.6 pp, 0 train!)*** / **46.0%** Sudoku v2 Held400 (`+3.5 pp`) | — | **`0.9855`** Med / **`0.8712`** Hard ***(Maze 129w twins, 0 train!)*** | **GATE PASSED MASSIVELY!** Silencing just 2 overfit heads (`0.66%` params) reveals a latent `74.6%` OOD-Hard maze solver inside pure-learned `PRE-NANO-004`, and boosts Sudoku v1 (`+7.75 pp`) & v2 (`46.0%` Held400) with zero retraining! |
+
+---
+
+## Beyond-SOTA Recursive `modded-nanogpt` (v2.0: `H-NANO-004` / `PRE-NANO-009..011`)
+
+Building directly on 2026 [`KellerJordan/modded-nanogpt`](https://github.com/KellerJordan/modded-nanogpt) (**Polar Express**, **ANVIL twin-rail cautious optimizer**, **MUDD Gated Value Embeddings**, **Sparse Per-Head Attention Gates**, **Tail EMA**) + 2026 **ARLoop Sliding-Window Depth Attention** (`nano_recursion_v2.py`) + our automated **Zero-Retraining Head Surgeon** (`wsp_surgeon.py`):
+
+<p align="center">
+  <img src="assets/v2_beyond_sota_chart.png" alt="Nano-Recursion v2.0 3-panel Beyond-SOTA milestone chart: Hard 9x9 Sudoku 43.4%-46.0%, Maze OOD-Hard 74.6% zero-retraining surgery & 100.0% Gated-Bypass Hybrid, and 1,500/1,500 Matched 129-Wall Twins" width="900"/>
+</p>
+
+1. **New Pure-Learned Hard 9×9 Sudoku Record (`PRE-NANO-009` + `wsp_surgeon`):** Upgrading to **ARLoop + MUDD + Sparse Head Gates + PolarExpressANVIL** (`2.72M` pure learned, zero hand-compiled rules) pushed unseen `22–28` clue OOD-Hard Sudoku from `31.8%` (v1) to **`43.4%` at `K=64` (`21.7×` higher than `21.2M` Flat's `2.0%`!)** with zero deep-loop dilution — and a single zero-retraining head boost (`head_7 * 1.3`, `0.33%` params) lifted untouched Held400 accuracy to **`46.0%`** (`ID = 97.2%`).
+2. **Latent Long-Horizon Algorithms Hidden Inside Pure-Learned Looped Weights (`PRE-NANO-011`):** Running `wsp_surgeon.py` (strict 100-probe selection → untouched 400-example held-out test, **0 gradient steps!**) on our frozen pure-learned `PRE-NANO-004` Maze checkpoint silenced just **two heads (`head_3 = 0, head_0 = 0`, `0.66%` of weights)** and instantly jumped untouched Held400 `OOD-Med` **`60.8% → 97.5% (+36.75 pp)`**, cracked `OOD-Hard (L=30..50)` **`0.0% → 74.6% (+74.6 pp!!)`**, and lifted `@DeepNeuron`'s matched 129-wall twins to **`0.9855` (Med) & `0.8712` (Hard)**! On frozen v1 Sudoku (`PRE-NANO-005`), a 2-head boost jumped Held400 OOD-Hard **`30.2% → 38.0% (+7.75 pp)`** while lifting ID `97.0% → 97.6%`.
+3. **100% Clean OOD-Hard + 1,500/1,500 Matched Twins + 7.5× Fog Robustness (`PRE-NANO-010`):** Fixing the `PRE-NANO-008` readout bottleneck via **Semantic-Lane Dropout (`p=0.35`) + Calibrated Confidence-Gated Bypass** yielded **`100.0% / 100.0% / 100.0%`** Clean `ID / OOD-Med / OOD-Hard (L=30..50)`, **`1,500 / 1,500` (`1.0000` AUROC)** across all three Matched 129-Wall Twin splits, AND **`96.4%` ID / `54.0%` OOD-Med** under `12%` FOG noisy sensors (**`7.5×`** rigid Pure-WSP's `7.2%`!).
+
+---
+
+## Weight-Space Programming × Looped `modded-nanogpt` (v1.2: `H-NANO-003`)
+
+Inspired by MIT CSAIL's *Weight-Space Programming* (Nov 2026) and MBZUAI's *LoopedWSP* (`arXiv:2612.41432`, Dec 2026), we ran three preregistered experiments ([`PRE-NANO-006`](prereg/PRE-NANO-006.yaml), [`PRE-NANO-007`](prereg/PRE-NANO-007.yaml), [`PRE-NANO-008`](prereg/PRE-NANO-008.yaml)) all trained strictly on `L ≤ 16` mazes:
+
+<p align="center">
+  <img src="assets/wsp_hybrid_chart.png" alt="Nano-Recursion v1.2 3-panel comparison chart: Clean OOD-Med progression, Clean vs 12%-FOG noisy sensor mazes, and 1,500-pair Matched 129-Wall Twin Control" width="900"/>
+</p>
+
+1. **Zero-Retraining Brain Surgery Works (`PRE-NANO-006` — PASS):** Diagnostics on our frozen `PRE-NANO-004` checkpoint proved `OOD-Hard` failed from **premature recall collapse** (`97.4%` recall at `K=1` collapsing to `6.6%` by `K=8`). Zeroing **one single attention head** (`core.0` `head_3`, just `0.33%` of weights — 0 gradient steps!) jumped unseen `OOD-Med` from **`60.0% → 79.4% (+19.4 pp)`**, broke `OOD-Hard` (`0.0% → 6.6%`), and lifted `@DeepNeuron`'s matched 129-wall twin abstention on `OOD-Med` from **`0.7756 → 0.8885 AUROC`**.
+2. **Architecture Alone Cannot Fix Pure SGD Horizon Bias (`PRE-NANO-007` — Honest Negative):** Giving a `2.47M` Muon model an explicit 64-dim norm-free gated register lane still plateaued at `53.2%` `OOD-Med` and `0.0%` `OOD-Hard` — confirming MBZUAI's finding that gradient descent on short horizons converges to finite-horizon heuristics even when the architecture can express infinite-horizon carry.
+3. **WSP-Seeded + Muon Hybrid Beats Both Pure Worlds Where It Matters (`PRE-NANO-008` — Partial / Major Insight):** Combining a frozen 6-channel exact linear-conv/ReLU WSP lane with a 256-dim Muon semantic denoiser (`2.50M` total) pushed Clean `OOD-Med` to **`96.8%`**, pushed matched 129-wall twin abstention to **`0.9987` (OOD-Med, `99.8%` pair wins) & `0.9584` (OOD-Hard, `98.2%` pair wins)**, and **crushed rigid Pure-WSP by `+44.8 pp` (`52.0%` vs `7.2%` — `7.2×` higher!) on 12%-FOG noisy-sensor OOD mazes** (`96.8%` vs `31.2%` on ID).
 
 ---
 

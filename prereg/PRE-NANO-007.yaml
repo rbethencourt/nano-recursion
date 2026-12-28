@@ -1,0 +1,22 @@
+id: PRE-NANO-007
+hypothesis: H-NANO-003
+experiment: exp_a_dual_lane_modded_nanogpt
+risk_class: routine
+protocol:
+  architecture:
+    base: Looped modded-nanogpt (n_prelude=1, n_core=1, n_coda=1, window_radius=1)
+    d_model: 256 (192d RMSNorm-bounded semantic lane + 64d norm-free gated register lane)
+    register_update: "r_next = (1 - g) * r + g * tanh(delta_r), where g = sigmoid(gate_proj([u, r, x_reg]))"
+    params_target: ~2.6M (~8x smaller than 21.3M Flat)
+  training:
+    data: 12,000 solvable L<=16 mazes (exact same maze_splits_v1.npz, 0 OOD, 0 impossible)
+    optimizer: Muon (lr=0.02) + AdamW (lr=1.5e-3), 1600 steps, bs=64, seed=42
+    warmup_loops: "Uniform(4, 28) detached + 6 supervised grad loops"
+  eval_splits:
+    - ID (L<=16), OOD-Med (L=18..28), OOD-Hard (L=30..50), Mixed at K=4..128
+    - Matched 129-wall twin control (500 ID + 500 OOD-Med + 500 OOD-Hard, wall_auroc=0.500)
+  success_gate: "Beat PRE-NANO-004 (60.0% OOD-Med, 0.0% OOD-Hard) by >= +15 pp on OOD-Med OR >= +15 pp on OOD-Hard with >= 99% ID"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

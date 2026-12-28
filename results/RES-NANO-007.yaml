@@ -1,0 +1,33 @@
+id: RES-NANO-007
+prereg: PRE-NANO-007
+hypothesis: H-NANO-003
+status: reported
+outcome: failed_gate_honest_negative
+runs_attempted: 1
+runs_completed: 1
+cumulative_runs_attempted: 62
+summary: >-
+  Dual-Lane Looped modded-nanogpt + Muon v2 (2,465,921 params: 192d RMSNorm semantic
+  lane + 64d norm-free gated register lane, trained 1600 steps in 411.1s on M5 Max
+  strictly on L<=16 solvable mazes with extended warmup_loops in [4, 28]).
+  GATE FAILED (honest negative result): despite reaching 0.00001 train loss and
+  100.0% ID exact accuracy with zero drift across K=16..128, giving Muon a norm-free
+  register lane from random initialization did NOT beat PRE-NANO-004 on OOD length
+  extrapolation: OOD-Med peaked at 53.2% (K=96..128, -6.8 pp vs PRE-NANO-004 60.0%)
+  and OOD-Hard remained 0.0% (F1=0.1593).
+  On @DeepNeuron's 1,500-pair Matched-129-Wall Twin Control (wall_auroc=0.500),
+  Dual-Lane matched ID perfectly (100.0% conn acc, 1.0000 AUROC, 100.0% pair wins)
+  and slightly edged PRE-NANO-004 on OOD-Med abstention (0.7890 AUROC / 80.0% wins
+  vs 0.7756 / 78.0%), while OOD-Hard stayed at chance (0.5251 AUROC).
+  Scientific takeaway: directly corroborates MBZUAI LoopedWSP — even when the
+  architecture contains an explicit norm-free register lane capable of long-horizon
+  carry, pure gradient descent trained on L<=16 still converges to a finite-horizon
+  eraser heuristic rather than infinite-horizon BFS.
+artifacts:
+  - runs/pre_nano_007_dual_lane_results.json
+  - runs/pre_nano_007_dual_lane.safetensors
+  - run_pre_nano_007_dual_lane.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

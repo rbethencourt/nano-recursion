@@ -1,0 +1,29 @@
+id: H-NANO-003
+title: >-
+  Combining Weight-Space Programming (MIT WSP / MBZUAI LoopedWSP) with Muon-trained
+  Looped modded-nanogpt breaks the OOD-Hard (L=30..50) ceiling while preserving
+  matched-129-wall epistemic abstention and robustness to noisy inputs
+status: open
+domain: neural-recursion
+statement: >-
+  Three preregistered experiments built directly on nano-recursion v1 (PRE-NANO-004,
+  2.50M Looped modded-nanogpt, 100% ID / 60.0% OOD-Med / 0.0% OOD-Hard):
+  (PRE-NANO-006 / Exp B — Zero-Retraining Weight-Space Surgery): Diagnosing loop-decay
+  and applying surgical (<1% weight) spectral/head/gain edits to the frozen PRE-NANO-004
+  2.50M checkpoint tests whether OOD-Med or OOD-Hard accuracy can be improved without
+  gradient updates while maintaining >=99% ID and matched-129-wall twin AUROC.
+  (PRE-NANO-007 / Exp A — Dual-Lane Architecture): Splitting the Looped Core into an
+  RMSNorm-bounded semantic lane (192d) plus a norm-free gated register lane (64d,
+  inspired by LoopedWSP) and training purely with Muon on L<=16 mazes breaks the 0.0%
+  OOD-Hard (L=30..50) ceiling (>= +15 pp on OOD-Hard or >= +15 pp on OOD-Med over
+  PRE-NANO-004's 60.0%) while keeping matched-129-wall twin AUROC high.
+  (PRE-NANO-008 / Exp C — WSP-Seeded + Muon Hybrid): Compiling a tiny 16-dim local
+  wavefront/pruning WSP register seed directly into a standard 2.5M Looped modded-nanogpt
+  and training the remaining 240d semantic channels with Muon beats pure random-init Muon
+  on OOD-Hard (L=30..50) (>= +50 pp!) AND beats pure brittle WSP on noisy-observation
+  mazes (where 5% of open/wall cells have corrupted/ambiguous sensor tokens).
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"
+  notes: Preregistered strictly prior to executing PRE-NANO-006, PRE-NANO-007, and PRE-NANO-008.

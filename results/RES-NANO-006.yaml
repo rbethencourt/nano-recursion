@@ -1,0 +1,35 @@
+id: RES-NANO-006
+prereg: PRE-NANO-006
+hypothesis: H-NANO-003
+status: reported
+outcome: passed_zero_retraining_surgery
+runs_attempted: 51
+runs_completed: 51
+cumulative_runs_attempted: 61
+summary: >-
+  Zero-retraining Weight-Space Diagnostics & Surgical Patching (MIT CSAIL WSP style)
+  on our frozen 2.50M PRE-NANO-004 Looped modded-nanogpt Maze checkpoint
+  (runs/pre_nano_004_looped.safetensors; 0 gradient steps, 51 surgical edits tested
+  and logged in full).
+  Root-cause diagnostic on OOD-Hard (L=30..50): the model starts at K=1 with
+  path_recall=0.9738 (lighting up open cells like a dead-end pruner), then rapidly
+  over-erases the true path by K=8 (path_recall=0.0657, prec=0.794) and stalls at
+  K=16..96 (path_recall=0.037..0.039, prec=0.775..0.809) — a premature horizon-cutoff
+  collapse rather than noise explosion.
+  SUCCESS GATE PASSED (>= +5.0 pp OOD-Med or > 0% OOD-Hard with >= 99.0% ID, 0 retraining):
+  Silencing a single attention head — core.0 head_3_scale(0.00), touching only 0.3279%
+  of parameters (8,192 / 2,498,561 weights) — jumped OOD-Med (L=18..28) from 60.0% to
+  79.4% (+19.4 pp!) and broke OOD-Hard (L=30..50) from 0.0% to 6.6% (+6.6 pp!) while
+  preserving ID=99.0% (valid=99.0%, F1=0.9971) at K=64 with zero retraining.
+  Secondary surgical findings (all 51 edits preserved): core.0 head_2_scale(1.25) gave
+  +4.6 pp OOD-Med (64.6%, ID=100.0%); rank-2 SVD damping svd(core.0.proj,r=2,x=0.85)
+  (0.041% params) gave +3.8 pp OOD-Med (63.8%, ID=99.2%); recall_proj rank-1 boost
+  gave +2.4 pp (62.4%, ID=99.8%); head_4_scale(0.00) collapsed exact accuracy to 0.0%
+  while spiking OOD-Hard token F1 from 0.162 to 0.552 (dead-end pruning head).
+artifacts:
+  - runs/pre_nano_006_wsp_surgery_results.json
+  - run_pre_nano_006_wsp_surgery.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

@@ -1,0 +1,246 @@
+{
+  "timestamp_utc": "2026-12-28T14:53:19.251795+00:00",
+  "prereg_id": "PRE-NANO-009",
+  "maze": {
+    "params": 2723889,
+    "steps": 1600,
+    "train_sec": 470.27,
+    "final_loss": 1.3e-05,
+    "loop_eval": {
+      "id": {
+        "8": {
+          "n": 500,
+          "exact_maze_acc": 0.696,
+          "valid_path_acc": 0.892,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.9707592483357209
+        },
+        "16": {
+          "n": 500,
+          "exact_maze_acc": 1.0,
+          "valid_path_acc": 1.0,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 1.0
+        },
+        "32": {
+          "n": 500,
+          "exact_maze_acc": 1.0,
+          "valid_path_acc": 1.0,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 1.0
+        },
+        "64": {
+          "n": 500,
+          "exact_maze_acc": 1.0,
+          "valid_path_acc": 1.0,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 1.0
+        },
+        "96": {
+          "n": 500,
+          "exact_maze_acc": 1.0,
+          "valid_path_acc": 1.0,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 1.0
+        }
+      },
+      "ood_med": {
+        "8": {
+          "n": 500,
+          "exact_maze_acc": 0.004,
+          "valid_path_acc": 0.004,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.44184299486665835
+        },
+        "16": {
+          "n": 500,
+          "exact_maze_acc": 0.468,
+          "valid_path_acc": 0.472,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.7080170139449738
+        },
+        "32": {
+          "n": 500,
+          "exact_maze_acc": 0.614,
+          "valid_path_acc": 0.616,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.768755788823711
+        },
+        "64": {
+          "n": 500,
+          "exact_maze_acc": 0.636,
+          "valid_path_acc": 0.636,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.7837672904800651
+        },
+        "96": {
+          "n": 500,
+          "exact_maze_acc": 0.642,
+          "valid_path_acc": 0.642,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.7856598791448738
+        }
+      },
+      "ood_hard": {
+        "8": {
+          "n": 500,
+          "exact_maze_acc": 0.0,
+          "valid_path_acc": 0.0,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.22366869075182386
+        },
+        "16": {
+          "n": 500,
+          "exact_maze_acc": 0.0,
+          "valid_path_acc": 0.0,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.16861890493053663
+        },
+        "32": {
+          "n": 500,
+          "exact_maze_acc": 0.0,
+          "valid_path_acc": 0.0,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.16993701001495445
+        },
+        "64": {
+          "n": 500,
+          "exact_maze_acc": 0.0,
+          "valid_path_acc": 0.0,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.16988312041315576
+        },
+        "96": {
+          "n": 500,
+          "exact_maze_acc": 0.0,
+          "valid_path_acc": 0.0,
+          "wall_clip_rate": 0.0,
+          "cell_f1": 0.1699660249150623
+        }
+      }
+    },
+    "matched_129w_twins": {
+      "id": {
+        "wall_auroc": 0.5,
+        "connected_129w_exact": 1.0,
+        "primary_auroc": 1.0,
+        "pair_win_rate": 1.0
+      },
+      "ood_med": {
+        "wall_auroc": 0.5,
+        "connected_129w_exact": 0.634,
+        "primary_auroc": 0.8158,
+        "pair_win_rate": 0.828
+      },
+      "ood_hard": {
+        "wall_auroc": 0.5,
+        "connected_129w_exact": 0.0,
+        "primary_auroc": 0.5108,
+        "pair_win_rate": 0.51
+      }
+    },
+    "best_ood_med": 0.642,
+    "best_ood_hard": 0.0,
+    "gate_pass": false
+  },
+  "sudoku": {
+    "params": 2720569,
+    "steps": 2000,
+    "train_sec": 183.43,
+    "final_loss": 0.055895,
+    "loop_eval": {
+      "id": {
+        "8": {
+          "n": 500,
+          "exact_board_acc": 0.774,
+          "valid_board_acc": 0.774,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9665,
+          "mean_violations": 1.474
+        },
+        "16": {
+          "n": 500,
+          "exact_board_acc": 0.96,
+          "valid_board_acc": 0.96,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9878,
+          "mean_violations": 0.296
+        },
+        "32": {
+          "n": 500,
+          "exact_board_acc": 0.972,
+          "valid_board_acc": 0.972,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.99,
+          "mean_violations": 0.156
+        },
+        "48": {
+          "n": 500,
+          "exact_board_acc": 0.976,
+          "valid_board_acc": 0.976,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9906,
+          "mean_violations": 0.118
+        },
+        "64": {
+          "n": 500,
+          "exact_board_acc": 0.972,
+          "valid_board_acc": 0.972,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9904,
+          "mean_violations": 0.15
+        }
+      },
+      "ood_hard": {
+        "8": {
+          "n": 500,
+          "exact_board_acc": 0.01,
+          "valid_board_acc": 0.01,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.7103,
+          "mean_violations": 16.998
+        },
+        "16": {
+          "n": 500,
+          "exact_board_acc": 0.232,
+          "valid_board_acc": 0.232,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.7837,
+          "mean_violations": 9.884
+        },
+        "32": {
+          "n": 500,
+          "exact_board_acc": 0.396,
+          "valid_board_acc": 0.396,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.8083,
+          "mean_violations": 7.762
+        },
+        "48": {
+          "n": 500,
+          "exact_board_acc": 0.414,
+          "valid_board_acc": 0.414,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.8111,
+          "mean_violations": 7.208
+        },
+        "64": {
+          "n": 500,
+          "exact_board_acc": 0.434,
+          "valid_board_acc": 0.434,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.8122,
+          "mean_violations": 7.012
+        }
+      }
+    },
+    "id_hidden_contradiction_auroc": 0.8659,
+    "best_ood_hard": 0.434,
+    "gate_pass": true
+  },
+  "gates": {
+    "maze_gate_pass": false,
+    "sudoku_gate_pass": true,
+    "both_pass": false
+  }
+}

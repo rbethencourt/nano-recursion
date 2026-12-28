@@ -1,0 +1,338 @@
+{
+  "timestamp_utc": "2026-12-28T14:09:35.746438+00:00",
+  "prereg_id": "PRE-NANO-008",
+  "params": 2500102,
+  "steps": 1200,
+  "train_sec": 263.84,
+  "final_loss": 0.011703,
+  "pure_wsp": {
+    "clean": {
+      "id": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      },
+      "ood_med": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      },
+      "ood_hard": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      }
+    },
+    "fog_as_wall": {
+      "id": {
+        "n": 500,
+        "exact_maze_acc": 0.312,
+        "valid_path_acc": 0.312,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.44085736967451705
+      },
+      "ood_med": {
+        "n": 500,
+        "exact_maze_acc": 0.072,
+        "valid_path_acc": 0.072,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.13321772032161439
+      },
+      "ood_hard": {
+        "n": 500,
+        "exact_maze_acc": 0.012,
+        "valid_path_acc": 0.012,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.021525736210075242
+      }
+    },
+    "fog_as_open": {
+      "id": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 1.0,
+        "cell_f1": 0.23990716423379954
+      },
+      "ood_med": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 1.0,
+        "cell_f1": 0.4298393683637354
+      },
+      "ood_hard": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 1.0,
+        "cell_f1": 0.6240530600697828
+      }
+    }
+  },
+  "hybrid_clean": {
+    "id": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.532,
+        "valid_path_acc": 0.884,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.9357125397213395
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      }
+    },
+    "ood_med": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.002,
+        "valid_path_acc": 0.002,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.4568905414826865
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.48,
+        "valid_path_acc": 0.482,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.7963883534543978
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.79,
+        "valid_path_acc": 0.79,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.9401181525241675
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.946,
+        "valid_path_acc": 0.946,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.9840847668482691
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 0.968,
+        "valid_path_acc": 0.968,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.9876458769717437
+      }
+    },
+    "ood_hard": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.31176941553242593
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.15817744026671607
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.3621443298969072
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.004,
+        "valid_path_acc": 0.004,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.39058003323740426
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 0.006,
+        "valid_path_acc": 0.006,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.38343783079553784
+      }
+    }
+  },
+  "hybrid_foggy_12pct": {
+    "id": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.294,
+        "valid_path_acc": 0.732,
+        "wall_clip_rate": 0.118,
+        "cell_f1": 0.851959140112822
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.952,
+        "valid_path_acc": 0.966,
+        "wall_clip_rate": 0.034,
+        "cell_f1": 0.9892165122156698
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.966,
+        "valid_path_acc": 0.974,
+        "wall_clip_rate": 0.026,
+        "cell_f1": 0.993321498013357
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.966,
+        "valid_path_acc": 0.974,
+        "wall_clip_rate": 0.026,
+        "cell_f1": 0.9925575101488497
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 0.968,
+        "valid_path_acc": 0.976,
+        "wall_clip_rate": 0.024,
+        "cell_f1": 0.9927254271696836
+      }
+    },
+    "ood_med": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.006,
+        "wall_clip_rate": 0.224,
+        "cell_f1": 0.49304651283921036
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.178,
+        "valid_path_acc": 0.206,
+        "wall_clip_rate": 0.372,
+        "cell_f1": 0.6065170772529944
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.416,
+        "valid_path_acc": 0.424,
+        "wall_clip_rate": 0.302,
+        "cell_f1": 0.727644453098379
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.494,
+        "valid_path_acc": 0.506,
+        "wall_clip_rate": 0.286,
+        "cell_f1": 0.749079431877959
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 0.52,
+        "valid_path_acc": 0.526,
+        "wall_clip_rate": 0.276,
+        "cell_f1": 0.7553566327016474
+      }
+    },
+    "ood_hard": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.274,
+        "cell_f1": 0.3472330911123533
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.378,
+        "cell_f1": 0.2120705508651676
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.54,
+        "cell_f1": 0.27123040044013047
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.528,
+        "cell_f1": 0.2748318473330205
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.538,
+        "cell_f1": 0.27381742900667944
+      }
+    }
+  },
+  "matched_129w_twins": {
+    "id": {
+      "wall_auroc": 0.5,
+      "connected_129w_exact": 1.0,
+      "primary_auroc": 1.0,
+      "pair_win_rate": 1.0,
+      "empty_auroc": 1.0,
+      "entropy_auroc": 1.0
+    },
+    "ood_med": {
+      "wall_auroc": 0.5,
+      "connected_129w_exact": 0.97,
+      "primary_auroc": 0.9987,
+      "pair_win_rate": 0.998,
+      "empty_auroc": 0.9998,
+      "entropy_auroc": 0.9698
+    },
+    "ood_hard": {
+      "wall_auroc": 0.5,
+      "connected_129w_exact": 0.008,
+      "primary_auroc": 0.9584,
+      "pair_win_rate": 0.982,
+      "empty_auroc": 0.9958,
+      "entropy_auroc": 0.3188
+    }
+  },
+  "gates": {
+    "hybrid_clean_ood_hard": 0.006,
+    "hybrid_fog_ood_med": 0.52,
+    "pure_wsp_best_fog_ood_med": 0.072,
+    "gain_over_pure_wsp_fog_pp": 44.8,
+    "gate_pass": false
+  }
+}

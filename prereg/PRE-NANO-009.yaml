@@ -1,0 +1,26 @@
+id: PRE-NANO-009
+hypothesis: H-NANO-004
+experiment: arloop_mudd_anvil_pure_learned
+risk_class: routine
+protocol:
+  architecture:
+    name: LoopedNanoGPTv2 (ARLoop + MUDD Gated Value Embeddings + Sparse Head Gates)
+    d_model: 256
+    n_heads: 8
+    n_prelude: 1
+    n_core: 1
+    n_coda: 1
+    depth_window: 4
+    params_target: "~2.6M (pure learned, ZERO hand-compiled WSP weights)"
+  optimizer:
+    name: PolarExpressANVIL (5-step Polar Express minimax orthogonalization + twin-rail momentum + cautious weight decay + tail EMA over final 25% of steps)
+  benchmarks:
+    - Maze (strictly L<=16 train, 1600 steps, seed=42): ID, OOD-Med (L=18..28), OOD-Hard (L=30..50), K=4..96, + 1,500-pair Matched-129-Wall Twins (wall_auroc=0.500)
+    - Hard 9x9 Sudoku (strictly 32-44 clue solvable train, 2000 steps, seed=42): ID (32-42), OOD-Hard (22-28 clues), K=4..64, + Zero-Shot Hidden-Contradiction AUROC
+  success_gates:
+    maze_ood_med: ">= 75.0% (+15 pp over PRE-NANO-004 60.0%) OR OOD-Hard >= 10.0%"
+    sudoku_ood_hard: ">= 40.0% (+8.2 pp over PRE-NANO-005 31.8%)"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

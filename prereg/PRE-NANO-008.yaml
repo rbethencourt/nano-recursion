@@ -1,0 +1,28 @@
+id: PRE-NANO-008
+hypothesis: H-NANO-003
+experiment: exp_c_wsp_seeded_muon_hybrid
+risk_class: routine
+protocol:
+  architecture:
+    base: Looped modded-nanogpt (d_model=256, n_core=1, window_radius=1, ~2.5M params)
+    wsp_seed_lane: >-
+      16-dim explicitly weight-space-programmed local message-passing lane (exact
+      4-neighbor dead-end pruning / bidirectional wavefront propagation encoded directly
+      as fixed linear weights inside the Transformer core's spatial conv + ReLU MLP —
+      zero external Python solver!) coupled into a 240-dim randomly initialized
+      Muon-trainable modded-nanogpt semantic lane.
+  comparisons:
+    - Pure WSP-only (frozen 16-dim WSP lane, no learned semantic lane)
+    - Pure Muon-trained (PRE-NANO-004 baseline)
+    - Hybrid WSP-Seeded + Muon-Trained (trained 1200 steps on clean + optional noisy-sensor split)
+  eval_splits:
+    - Clean: ID (L<=16), OOD-Med (L=18..28), OOD-Hard (L=30..50) at K=4..96
+    - Matched 129-wall twin control (500 ID + 500 OOD-Med + 500 OOD-Hard, wall_auroc=0.500)
+    - Noisy-Sensor OOD Mazes: 5% of non-endpoint cells receive a noisy/ambiguous sensor token
+      (token=4 'UNCERTAIN_WALL' or 5 'UNCERTAIN_OPEN' or flipped local hint where pure brittle
+      WSP fails, testing whether the Muon semantic lane rescues exact path solving!)
+  success_gate: "Hybrid achieves >= 90% on Clean OOD-Hard (L=30..50) AND beats pure WSP by >= +25 pp on Noisy-Sensor OOD mazes"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

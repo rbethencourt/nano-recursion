@@ -1,0 +1,38 @@
+id: RES-NANO-009
+prereg: PRE-NANO-009
+hypothesis: H-NANO-004
+status: reported
+outcome: partial_new_sudoku_record_and_clean_maze_gain
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 66
+summary: >-
+  2026 Beyond-SOTA Pure-Learned Looped modded-nanogpt v2 (~2.72M params, ZERO
+  hand-compiled WSP: ARLoop W=4 sliding-window depth attention + MUDD gated value
+  embeddings + sparse per-head attention gates + PolarExpressANVIL twin-rail
+  cautious optimizer + Tail EMA) benchmarked head-to-head on BOTH Mazes and Hard
+  9x9 Sudoku (seed=42, Apple M5 Max MLX).
+  1) Hard 9x9 Sudoku (GATE PASSED >= 40.0% — MASSIVE NEW RECORD!):
+     Trained 2000 steps in 183.0s strictly on 32-44 clue solvable puzzles:
+     - Unseen OOD-Hard (22-28 clues): jumped from 31.8% (v1 PRE-NANO-005) to 43.4%
+       at K=64 (+11.6 pp over v1 — 21.7x higher than 21.24M Flat's 2.0%!) with zero
+       PreNorm dilution (K=8: 1.0% -> K=16: 23.2% -> K=32: 39.6% -> K=48: 41.4% -> K=64: 43.4%!).
+     - ID (32-42 clues): 97.6% (up from v1 97.0% and Flat 79.4%).
+     - Zero-shot ID+Hidden-Contradiction AUROC: 0.8659 (honest note: slightly lower
+       than v1's 0.9537 because v2 is more confident on hard blanks).
+  2) 15x15 Mazes (clean gain across every metric, below +15 pp stretch gate):
+     Trained 1600 steps in 470.0s strictly on L<=16 solvable mazes:
+     - ID=100.0% (K=16..96, zero drift), OOD-Med=64.2% at K=96 (+4.2 pp over v1 60.0%,
+       10.7x higher than 21.3M Flat 6.0%), OOD-Hard=0.0% (F1=0.1700 vs v1 0.1622).
+     - Matched 129-Wall Twins (wall_auroc=0.500): ID=1.0000 (100% wins),
+       OOD-Med=0.8158 (82.8% wins, up +0.040 AUROC / +4.8 pp wins over v1 0.7756 / 78.0%).
+artifacts:
+  - runs/pre_nano_009_arloop_v2_results.json
+  - runs/pre_nano_009_maze_arloop_v2.safetensors
+  - runs/pre_nano_009_sudoku_arloop_v2.safetensors
+  - nano_recursion_v2.py
+  - run_pre_nano_009_arloop_v2.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

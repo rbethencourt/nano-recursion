@@ -1,0 +1,21 @@
+id: H-NANO-004
+title: >-
+  Beyond-SOTA Looped modded-nanogpt (2026): Combining ARLoop Depth-Attention,
+  MUDD Gated Value Embeddings, Sparse Head Gates, and Polar-Express ANVIL Optimizer
+  with Gated-Bypass WSP and Automated Surgical Head Auditing
+status: preregistered
+claim: >-
+  Integrating 2026 modded-nanogpt speedrun & recursive Transformer SOTA (ARLoop
+  sliding-window depth attention, MUDD gated value embeddings, sparse per-head
+  attention gates, Polar-Express ANVIL twin-rail cautious optimizer + tail EMA)
+  into our ~2.5M Looped architecture will: (1) significantly improve pure-learned
+  OOD length extrapolation on Mazes and Hard 9x9 Sudoku (PRE-NANO-009),
+  (2) unlock simultaneous near-100% Clean OOD-Hard (L=30..50) AND strong 12%-FOG
+  noisy-sensor OOD accuracy + >=0.99 matched 129-wall twin AUROC via Semantic-Lane
+  Dropout + Confidence-Gated Bypass WSP (PRE-NANO-010), and (3) generalize our
+  PRE-NANO-006 zero-retraining head surgery into a reusable wsp_surgeon.py tool
+  that improves frozen looped checkpoints across both Mazes and Sudoku (PRE-NANO-011).
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

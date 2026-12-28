@@ -1,0 +1,264 @@
+{
+  "timestamp_utc": "2026-12-28T14:41:05.657048+00:00",
+  "prereg_id": "PRE-NANO-010",
+  "params": 2725693,
+  "steps": 1400,
+  "train_sec": 385.88,
+  "final_loss": 0.133843,
+  "clean_eval": {
+    "id": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.058,
+        "valid_path_acc": 0.278,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.6156552330694811
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.052,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.7491417673235855
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.064,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.6240864315220845
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.914,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.9834752128192289
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      }
+    },
+    "ood_med": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.0
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.6020539152759948
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.29,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.8950789931211732
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.994,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.9996201089021147
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      }
+    },
+    "ood_hard": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.0
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.017970348924274945
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.13,
+        "valid_path_acc": 0.188,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 0.7876525223092333
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 1.0,
+        "valid_path_acc": 1.0,
+        "wall_clip_rate": 0.0,
+        "cell_f1": 1.0
+      }
+    }
+  },
+  "foggy_12pct_eval": {
+    "id": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.416,
+        "valid_path_acc": 0.678,
+        "wall_clip_rate": 0.054,
+        "cell_f1": 0.8914285714285715
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.944,
+        "valid_path_acc": 0.972,
+        "wall_clip_rate": 0.028,
+        "cell_f1": 0.9898156720814746
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.964,
+        "valid_path_acc": 0.972,
+        "wall_clip_rate": 0.026,
+        "cell_f1": 0.9893581081081081
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.966,
+        "valid_path_acc": 0.972,
+        "wall_clip_rate": 0.024,
+        "cell_f1": 0.9875063312510552
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 0.964,
+        "valid_path_acc": 0.97,
+        "wall_clip_rate": 0.028,
+        "cell_f1": 0.9875063312510552
+      }
+    },
+    "ood_med": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.112,
+        "cell_f1": 0.3458253664754621
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.138,
+        "valid_path_acc": 0.172,
+        "wall_clip_rate": 0.374,
+        "cell_f1": 0.5609561752988048
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.424,
+        "valid_path_acc": 0.434,
+        "wall_clip_rate": 0.312,
+        "cell_f1": 0.7026051322080203
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.52,
+        "valid_path_acc": 0.52,
+        "wall_clip_rate": 0.296,
+        "cell_f1": 0.7356486113096089
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 0.54,
+        "valid_path_acc": 0.54,
+        "wall_clip_rate": 0.286,
+        "cell_f1": 0.7429168050875611
+      }
+    },
+    "ood_hard": {
+      "8": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.11,
+        "cell_f1": 0.22571732199787461
+      },
+      "16": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.392,
+        "cell_f1": 0.23140090697389387
+      },
+      "32": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.516,
+        "cell_f1": 0.2882508935777701
+      },
+      "64": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.5,
+        "cell_f1": 0.29138361159086545
+      },
+      "96": {
+        "n": 500,
+        "exact_maze_acc": 0.0,
+        "valid_path_acc": 0.0,
+        "wall_clip_rate": 0.492,
+        "cell_f1": 0.2899496908483429
+      }
+    }
+  },
+  "matched_129w_twins": {
+    "id": {
+      "wall_auroc": 0.5,
+      "connected_129w_exact": 1.0,
+      "primary_auroc": 1.0,
+      "pair_win_rate": 1.0,
+      "empty_auroc": 1.0
+    },
+    "ood_med": {
+      "wall_auroc": 0.5,
+      "connected_129w_exact": 1.0,
+      "primary_auroc": 1.0,
+      "pair_win_rate": 1.0,
+      "empty_auroc": 1.0
+    },
+    "ood_hard": {
+      "wall_auroc": 0.5,
+      "connected_129w_exact": 1.0,
+      "primary_auroc": 1.0,
+      "pair_win_rate": 1.0,
+      "empty_auroc": 1.0
+    }
+  },
+  "gates": {
+    "clean_ood_hard": 1.0,
+    "fog_ood_med": 0.54,
+    "fog_ood_hard": 0.0,
+    "min_twin_auroc": 1.0,
+    "gate_pass": false
+  }
+}
