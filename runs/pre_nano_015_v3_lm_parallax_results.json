@@ -1,0 +1,175 @@
+{
+  "timestamp_utc": "2026-12-28T16:47:20.934534+00:00",
+  "prereg_id": "PRE-NANO-015",
+  "flat_train": {
+    "arch": "flat",
+    "params": 21605844,
+    "steps": 1600,
+    "train_sec": 143.05,
+    "final_loss": 0.61097
+  },
+  "v3_train": {
+    "arch": "looped",
+    "params": 8350128,
+    "steps": 1600,
+    "train_sec": 120.06,
+    "final_loss": 0.61098
+  },
+  "param_ratio": 2.59,
+  "flat_eval": {
+    "val_bpb": 2.1508,
+    "logic": {
+      "id": 1.0,
+      "ood_med": 0.992,
+      "ood_hard": 0.896
+    },
+    "text_parallax_id": {
+      "n_pairs": 300,
+      "consistent_exact_acc": 0.9867,
+      "primary_win_rate": 0.83,
+      "primary_auroc": 0.8108,
+      "entropy_win_rate": 0.83,
+      "entropy_auroc": 0.8108
+    },
+    "text_parallax_ood": {
+      "n_pairs": 300,
+      "consistent_exact_acc": 0.8367,
+      "primary_win_rate": 0.5467,
+      "primary_auroc": 0.5238,
+      "entropy_win_rate": 0.5467,
+      "entropy_auroc": 0.5238
+    }
+  },
+  "v3_eval": {
+    "val_bpb": {
+      "4": 2.1968,
+      "8": 2.1958,
+      "12": 2.1958,
+      "16": 2.1958,
+      "24": 2.1958
+    },
+    "logic": {
+      "id": {
+        "4": 1.0,
+        "8": 1.0,
+        "12": 1.0,
+        "16": 1.0,
+        "24": 1.0
+      },
+      "ood_med": {
+        "4": 0.946,
+        "8": 0.946,
+        "12": 0.946,
+        "16": 0.946,
+        "24": 0.946
+      },
+      "ood_hard": {
+        "4": 0.826,
+        "8": 0.832,
+        "12": 0.834,
+        "16": 0.834,
+        "24": 0.834
+      }
+    },
+    "text_parallax_id": {
+      "4": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 1.0,
+        "primary_win_rate": 0.6367,
+        "primary_auroc": 0.5725,
+        "entropy_win_rate": 0.6367,
+        "entropy_auroc": 0.5716
+      },
+      "8": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 1.0,
+        "primary_win_rate": 0.63,
+        "primary_auroc": 0.5674,
+        "entropy_win_rate": 0.6233,
+        "entropy_auroc": 0.5627
+      },
+      "12": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 1.0,
+        "primary_win_rate": 0.6233,
+        "primary_auroc": 0.5636,
+        "entropy_win_rate": 0.6233,
+        "entropy_auroc": 0.5627
+      },
+      "16": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 1.0,
+        "primary_win_rate": 0.6233,
+        "primary_auroc": 0.5648,
+        "entropy_win_rate": 0.6233,
+        "entropy_auroc": 0.5635
+      },
+      "24": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 1.0,
+        "primary_win_rate": 0.6233,
+        "primary_auroc": 0.5674,
+        "entropy_win_rate": 0.6233,
+        "entropy_auroc": 0.5641
+      }
+    },
+    "text_parallax_ood": {
+      "4": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 0.9367,
+        "primary_win_rate": 0.5367,
+        "primary_auroc": 0.3773,
+        "entropy_win_rate": 0.5367,
+        "entropy_auroc": 0.3773
+      },
+      "8": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 0.9367,
+        "primary_win_rate": 0.5167,
+        "primary_auroc": 0.3684,
+        "entropy_win_rate": 0.52,
+        "entropy_auroc": 0.3672
+      },
+      "12": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 0.9367,
+        "primary_win_rate": 0.51,
+        "primary_auroc": 0.3672,
+        "entropy_win_rate": 0.52,
+        "entropy_auroc": 0.3668
+      },
+      "16": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 0.9367,
+        "primary_win_rate": 0.5167,
+        "primary_auroc": 0.37,
+        "entropy_win_rate": 0.52,
+        "entropy_auroc": 0.3665
+      },
+      "24": {
+        "n_pairs": 300,
+        "consistent_exact_acc": 0.9367,
+        "primary_win_rate": 0.4933,
+        "primary_auroc": 0.3645,
+        "entropy_win_rate": 0.5167,
+        "entropy_auroc": 0.3625
+      }
+    }
+  },
+  "wsp_surgeon": {
+    "base_held400": 0.9525,
+    "base_hard": 0.834,
+    "best_edit": null,
+    "held400_delta_pp": 0.0
+  },
+  "gates": {
+    "v3_best_id": 1.0,
+    "gain_ood_med_pp": -4.6,
+    "gain_ood_hard_pp": -6.2,
+    "best_text_parallax_win": 0.6367,
+    "bpb_delta_v3_minus_flat": 0.045,
+    "gate1_logic_pass": false,
+    "gate2_text_parallax_pass": false,
+    "gate3_bpb_pass": true
+  }
+}

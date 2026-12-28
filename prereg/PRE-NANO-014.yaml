@@ -1,0 +1,29 @@
+id: PRE-NANO-014
+hypothesis: H-NANO-004
+experiment: parallax_both_stalled_pre_solve_probes
+risk_class: routine
+protocol:
+  target_checkpoints:
+    - Frozen 2.72M LoopedNanoGPTv2 (PRE-NANO-009, 0 impossible puzzles in training)
+    - Frozen 2.72M LoopedNanoGPTv2 + 1-Head Surgery (head_7 * 1.3, 0 retraining)
+  retraining_steps: 0
+  evaluation_focus: >-
+    @DeepNeuron's exact 218 unresolved hard OOD Sudoku pairs (clue_auroc=0.500,
+    identical positions) AND specifically the BOTH_STALLED subset where single-pass
+    v2 fails to solve the solvable twin (n=94 for v2, n=86 for v2+Surgery, where
+    single-pass entropy/min_conf was at chance 48.9% / 47.7%).
+  domain_agnostic_probes_tested:
+    - Signal A (PARALLAX Top-2 Pivot Bifurcation): pick highest-entropy blank cell
+      at K=24, branch on model's own top-2 softmax digits (0 Sudoku rules), unroll
+      K=48, score min(unc_branch1, unc_branch2) + check bonus best-of-2 solve rate!
+    - Signal B (Multi-Seed Latent Noise Bifurcation): M=4 tiny perturbations (eps=0.04)
+      on initial h_0, score min_branch_unc and cross-branch disagreement.
+    - Signal C (Loop-Oscillation / Second-Difference Chatter): mean ||h_k - 2h_{k-1} + h_{k-2}||
+      across K=16..48 distinguishing frustrated limit cycles from monotonic convergence.
+  success_gate: >-
+    Lift BOTH_STALLED pairwise win rate from ~48% chance to >= 62.0% (and AUROC >= 0.62)
+    with 0 retraining and 0 impossible puzzles in training!
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

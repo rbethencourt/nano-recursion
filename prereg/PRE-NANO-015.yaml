@@ -1,0 +1,32 @@
+id: PRE-NANO-015
+hypothesis: H-NANO-005
+experiment: v3_looped_nano_lm_and_text_parallax
+risk_class: routine
+protocol:
+  architecture:
+    v3_looped: >-
+      v3 LoopedNanoLM (~7.8M params: d_model=384, n_heads=6, RLT-style 2-layer
+      Prelude + 1-layer ARLoop(W=4)+MUDD+Sparse-Head-Gate+Head-Dropout(p=0.125)
+      Core + 1-layer Coda, scaled Gaussian residual init, Smear, PolarExpressANVIL
+      + WSD schedule + Tail EMA).
+    flat_baseline: >-
+      FlatNanoLM (~21.6M params, ~2.8x larger: 12 unique layers, U-Net skips,
+      Smear, scaled Gaussian residual init, identical PolarExpressANVIL + WSD + EMA).
+  tracks:
+    - Track 1 (Real English Language): TinyShakespeare held-out validation BPB
+    - Track 2 (1D Causal Multi-Hop Transitive Logic, No CoT):
+      Trained strictly on 2..5 hop consistent DAG chains (`Facts: ...; Q: A>K?` -> Y/N);
+      evaluated zero-shot on ID (2..5 hops), OOD-Med (6..9 hops), OOD-Hard (10..14 hops)
+      across test-time loops K in [4, 8, 12, 16, 24].
+    - Track 3 (Text-PARALLAX Matched-Token Global-Cycle Contradictions, 0 in train!):
+      Exact same token count & 0 local pairwise clashes (consistent chain vs global cycle);
+      evaluate zero-shot uncertainty ranking (entropy + late_dp) across K=4..24 + wsp_surgeon!
+  training: "1600 steps, bs=32, seq_len=128, seed=42 (25% prose + 75% 2..5 hop logic)"
+  success_gates:
+    gate1_id_and_ood_logic: "v3 Looped (~7.8M) reaches >= 90% ID AND beats ~2.8x larger Flat (~21.6M) by >= +15.0 pp on OOD-Med (6..9 hops) or OOD-Hard (10..14 hops)"
+    gate2_text_parallax: "Zero-shot Text-PARALLAX global-cycle pairwise win rate >= 70.0% (vs chance 50%) with 0 contradictions in training"
+    gate3_language_parity: "Real-text Val BPB within <= +0.08 BPB of ~2.8x larger Flat (or better!)"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

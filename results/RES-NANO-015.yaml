@@ -1,0 +1,34 @@
+id: RES-NANO-015
+prereg: PRE-NANO-015
+hypothesis: H-NANO-005
+status: reported
+outcome: partial_language_parity_and_degree_shortcut_diagnostic
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 80
+summary: >-
+  v3 LoopedNanoLM (8.35M params: RLT 2-layer Prelude + 1-layer ARLoop(W=4) +
+  MUDD + Sparse Head Gates + Training Head-Dropout p=0.125 + Smear +
+  PolarExpressANVIL + WSD + Tail EMA, trained 1600 steps in 120.1s — 16% faster
+  than 21.61M Flat's 143.0s at 2.59x fewer weights!) vs 21.61M Flat 12-layer LM
+  on TinyShakespeare prose + 2..5 hop transitive logic + Text-PARALLAX:
+  - Gate 3 PASSED (Language Parity): v3 Looped 8.35M hit 2.1958 Val BPB vs Flat
+    21.61M 2.1508 (+0.0450 BPB <= 0.08 gate) with zero drift across K=8..24!
+  - Training Head-Dropout (p=0.125) worked as intended: v3 LM Surgeon found no
+    single-head ablation beating baseline on Probe100 (no overfit cutoff heads).
+  - Self-caught benchmark shortcut diagnostic (Gates 1 & 2 FAILED): both models
+    reached 100.0% ID and high OOD (Flat 99.2% Med / 89.6% Hard vs v3 Looped
+    94.6% Med / 83.4% Hard, scaling K=4: 82.6% -> K=8: 83.2% -> K=12..24: 83.4%)
+    because single-chain endpoint queries (n0 > nk?) expose an exact 1-hop degree
+    shortcut (in_deg(n0)=0, out_deg(nk)=0), allowing 12-layer Flat to solve
+    14-hop chains in 1 hop and detect cycle edges on ID Text-PARALLAX (83.0% vs
+    v3 63.7%) without multi-hop traversal. Logged honestly; fix requires
+    degree-matched interior-node queries across parallel chains (in_deg=out_deg=1
+    for all queried nodes).
+artifacts:
+  - runs/pre_nano_015_v3_lm_parallax_results.json
+  - run_pre_nano_015_v3_lm_parallax.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"
