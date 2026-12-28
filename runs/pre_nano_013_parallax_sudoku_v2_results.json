@@ -1,0 +1,1366 @@
+{
+  "propagation_check": {
+    "imp_id": {
+      "n": 500,
+      "before_blanks_r0": 310,
+      "cumulative_after_forced": 489,
+      "still_unresolved": 11
+    },
+    "imp_ood": {
+      "n": 500,
+      "before_blanks_r0": 127,
+      "cumulative_after_forced": 282,
+      "still_unresolved": 218
+    }
+  },
+  "bucket_sizes": {
+    "all_500": 500,
+    "round_0": 127,
+    "round_1_2": 66,
+    "round_3_plus": 89,
+    "unresolved_stalled": 218
+  },
+  "models": {
+    "flat_21m": {
+      "1": {
+        "solvable_twin_exact_acc": 0.076,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.57,
+            "primary_auroc": 0.5276,
+            "entropy_win_rate": 0.572,
+            "entropy_auroc": 0.5262,
+            "min_conf_win_rate": 0.538,
+            "late_dp_win_rate": 0.5
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.6142,
+            "primary_auroc": 0.5595,
+            "entropy_win_rate": 0.6063,
+            "entropy_auroc": 0.5575,
+            "min_conf_win_rate": 0.5591,
+            "late_dp_win_rate": 0.5
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.5455,
+            "primary_auroc": 0.5349,
+            "entropy_win_rate": 0.5455,
+            "entropy_auroc": 0.5326,
+            "min_conf_win_rate": 0.5303,
+            "late_dp_win_rate": 0.5
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.5506,
+            "primary_auroc": 0.5102,
+            "entropy_win_rate": 0.5393,
+            "entropy_auroc": 0.5179,
+            "min_conf_win_rate": 0.5169,
+            "late_dp_win_rate": 0.5
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.5688,
+            "primary_auroc": 0.5235,
+            "entropy_win_rate": 0.5734,
+            "entropy_auroc": 0.5187,
+            "min_conf_win_rate": 0.5367,
+            "late_dp_win_rate": 0.5
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 10,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 0.8,
+            "entropy_win_rate": 1.0,
+            "entropy_auroc": 0.74,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.5
+          },
+          "both_stalled": {
+            "n": 208,
+            "primary_win_rate": 0.5337,
+            "primary_auroc": 0.5206,
+            "entropy_win_rate": 0.5529,
+            "entropy_auroc": 0.5158,
+            "min_conf_win_rate": 0.5144,
+            "late_dp_win_rate": 0.5
+          }
+        }
+      }
+    },
+    "looped_v1_2.5m": {
+      "8": {
+        "solvable_twin_exact_acc": 0.012,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.594,
+            "primary_auroc": 0.5357,
+            "entropy_win_rate": 0.622,
+            "entropy_auroc": 0.5493,
+            "min_conf_win_rate": 0.566,
+            "late_dp_win_rate": 0.482
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.748,
+            "primary_auroc": 0.5989,
+            "entropy_win_rate": 0.7244,
+            "entropy_auroc": 0.6122,
+            "min_conf_win_rate": 0.6378,
+            "late_dp_win_rate": 0.5591
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.5909,
+            "primary_auroc": 0.5682,
+            "entropy_win_rate": 0.6818,
+            "entropy_auroc": 0.5852,
+            "min_conf_win_rate": 0.5909,
+            "late_dp_win_rate": 0.4242
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.5169,
+            "primary_auroc": 0.4901,
+            "entropy_win_rate": 0.5056,
+            "entropy_auroc": 0.4999,
+            "min_conf_win_rate": 0.5169,
+            "late_dp_win_rate": 0.4607
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.5413,
+            "primary_auroc": 0.52,
+            "entropy_win_rate": 0.5917,
+            "entropy_auroc": 0.5349,
+            "min_conf_win_rate": 0.5367,
+            "late_dp_win_rate": 0.4633
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 1,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 1.0,
+            "entropy_win_rate": 1.0,
+            "entropy_auroc": 1.0,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.0
+          },
+          "both_stalled": {
+            "n": 217,
+            "primary_win_rate": 0.5392,
+            "primary_auroc": 0.5206,
+            "entropy_win_rate": 0.5899,
+            "entropy_auroc": 0.5351,
+            "min_conf_win_rate": 0.5346,
+            "late_dp_win_rate": 0.4654
+          }
+        }
+      },
+      "16": {
+        "solvable_twin_exact_acc": 0.362,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.764,
+            "primary_auroc": 0.6638,
+            "entropy_win_rate": 0.74,
+            "entropy_auroc": 0.6472,
+            "min_conf_win_rate": 0.73,
+            "late_dp_win_rate": 0.684
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8346,
+            "primary_auroc": 0.7049,
+            "entropy_win_rate": 0.8346,
+            "entropy_auroc": 0.6942,
+            "min_conf_win_rate": 0.7323,
+            "late_dp_win_rate": 0.748
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.803,
+            "primary_auroc": 0.7133,
+            "entropy_win_rate": 0.7879,
+            "entropy_auroc": 0.6896,
+            "min_conf_win_rate": 0.803,
+            "late_dp_win_rate": 0.7424
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.7528,
+            "primary_auroc": 0.7056,
+            "entropy_win_rate": 0.6854,
+            "entropy_auroc": 0.6874,
+            "min_conf_win_rate": 0.7528,
+            "late_dp_win_rate": 0.7079
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7156,
+            "primary_auroc": 0.6418,
+            "entropy_win_rate": 0.6927,
+            "entropy_auroc": 0.6279,
+            "min_conf_win_rate": 0.6972,
+            "late_dp_win_rate": 0.6193
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 62,
+            "primary_win_rate": 0.9839,
+            "primary_auroc": 0.9469,
+            "entropy_win_rate": 0.9677,
+            "entropy_auroc": 0.9162,
+            "min_conf_win_rate": 0.9839,
+            "late_dp_win_rate": 0.7742
+          },
+          "both_stalled": {
+            "n": 156,
+            "primary_win_rate": 0.6154,
+            "primary_auroc": 0.5786,
+            "entropy_win_rate": 0.5833,
+            "entropy_auroc": 0.5696,
+            "min_conf_win_rate": 0.5833,
+            "late_dp_win_rate": 0.5577
+          }
+        }
+      },
+      "24": {
+        "solvable_twin_exact_acc": 0.438,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.784,
+            "primary_auroc": 0.692,
+            "entropy_win_rate": 0.786,
+            "entropy_auroc": 0.6756,
+            "min_conf_win_rate": 0.768,
+            "late_dp_win_rate": 0.746
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8425,
+            "primary_auroc": 0.7188,
+            "entropy_win_rate": 0.874,
+            "entropy_auroc": 0.7129,
+            "min_conf_win_rate": 0.7795,
+            "late_dp_win_rate": 0.7874
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.8333,
+            "primary_auroc": 0.7576,
+            "entropy_win_rate": 0.8485,
+            "entropy_auroc": 0.7502,
+            "min_conf_win_rate": 0.7727,
+            "late_dp_win_rate": 0.7576
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.7978,
+            "primary_auroc": 0.7422,
+            "entropy_win_rate": 0.7753,
+            "entropy_auroc": 0.7364,
+            "min_conf_win_rate": 0.8652,
+            "late_dp_win_rate": 0.7753
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7248,
+            "primary_auroc": 0.6633,
+            "entropy_win_rate": 0.7202,
+            "entropy_auroc": 0.6436,
+            "min_conf_win_rate": 0.7202,
+            "late_dp_win_rate": 0.7064
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 78,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 0.9656,
+            "entropy_win_rate": 1.0,
+            "entropy_auroc": 0.943,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.9615
+          },
+          "both_stalled": {
+            "n": 140,
+            "primary_win_rate": 0.5857,
+            "primary_auroc": 0.5423,
+            "entropy_win_rate": 0.5643,
+            "entropy_auroc": 0.5417,
+            "min_conf_win_rate": 0.5643,
+            "late_dp_win_rate": 0.5643
+          }
+        }
+      },
+      "32": {
+        "solvable_twin_exact_acc": 0.456,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.776,
+            "primary_auroc": 0.698,
+            "entropy_win_rate": 0.778,
+            "entropy_auroc": 0.6853,
+            "min_conf_win_rate": 0.748,
+            "late_dp_win_rate": 0.778
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8661,
+            "primary_auroc": 0.7253,
+            "entropy_win_rate": 0.8583,
+            "entropy_auroc": 0.7192,
+            "min_conf_win_rate": 0.811,
+            "late_dp_win_rate": 0.8189
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.8333,
+            "primary_auroc": 0.772,
+            "entropy_win_rate": 0.803,
+            "entropy_auroc": 0.7688,
+            "min_conf_win_rate": 0.8182,
+            "late_dp_win_rate": 0.8333
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.7528,
+            "primary_auroc": 0.7432,
+            "entropy_win_rate": 0.764,
+            "entropy_auroc": 0.7387,
+            "min_conf_win_rate": 0.7528,
+            "late_dp_win_rate": 0.7978
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7156,
+            "primary_auroc": 0.6699,
+            "entropy_win_rate": 0.7294,
+            "entropy_auroc": 0.6516,
+            "min_conf_win_rate": 0.6881,
+            "late_dp_win_rate": 0.7294
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 83,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 0.966,
+            "entropy_win_rate": 1.0,
+            "entropy_auroc": 0.9493,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.988
+          },
+          "both_stalled": {
+            "n": 135,
+            "primary_win_rate": 0.5037,
+            "primary_auroc": 0.5479,
+            "entropy_win_rate": 0.563,
+            "entropy_auroc": 0.5387,
+            "min_conf_win_rate": 0.4963,
+            "late_dp_win_rate": 0.5704
+          }
+        }
+      },
+      "48": {
+        "solvable_twin_exact_acc": 0.472,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.784,
+            "primary_auroc": 0.7064,
+            "entropy_win_rate": 0.79,
+            "entropy_auroc": 0.6947,
+            "min_conf_win_rate": 0.768,
+            "late_dp_win_rate": 0.778
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8425,
+            "primary_auroc": 0.7203,
+            "entropy_win_rate": 0.8425,
+            "entropy_auroc": 0.7235,
+            "min_conf_win_rate": 0.7795,
+            "late_dp_win_rate": 0.811
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.8485,
+            "primary_auroc": 0.7874,
+            "entropy_win_rate": 0.8939,
+            "entropy_auroc": 0.7732,
+            "min_conf_win_rate": 0.7879,
+            "late_dp_win_rate": 0.803
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.7865,
+            "primary_auroc": 0.7547,
+            "entropy_win_rate": 0.7978,
+            "entropy_auroc": 0.7475,
+            "min_conf_win_rate": 0.8427,
+            "late_dp_win_rate": 0.7978
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7339,
+            "primary_auroc": 0.6811,
+            "entropy_win_rate": 0.7248,
+            "entropy_auroc": 0.6631,
+            "min_conf_win_rate": 0.7248,
+            "late_dp_win_rate": 0.7431
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 88,
+            "primary_win_rate": 0.9886,
+            "primary_auroc": 0.9768,
+            "entropy_win_rate": 0.9886,
+            "entropy_auroc": 0.9623,
+            "min_conf_win_rate": 0.9886,
+            "late_dp_win_rate": 0.9659
+          },
+          "both_stalled": {
+            "n": 130,
+            "primary_win_rate": 0.5538,
+            "primary_auroc": 0.5473,
+            "entropy_win_rate": 0.5462,
+            "entropy_auroc": 0.5446,
+            "min_conf_win_rate": 0.5462,
+            "late_dp_win_rate": 0.5923
+          }
+        }
+      },
+      "64": {
+        "solvable_twin_exact_acc": 0.484,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.788,
+            "primary_auroc": 0.7112,
+            "entropy_win_rate": 0.802,
+            "entropy_auroc": 0.6976,
+            "min_conf_win_rate": 0.766,
+            "late_dp_win_rate": 0.788
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8425,
+            "primary_auroc": 0.7252,
+            "entropy_win_rate": 0.8819,
+            "entropy_auroc": 0.7245,
+            "min_conf_win_rate": 0.811,
+            "late_dp_win_rate": 0.7874
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.8182,
+            "primary_auroc": 0.7592,
+            "entropy_win_rate": 0.8788,
+            "entropy_auroc": 0.7718,
+            "min_conf_win_rate": 0.7879,
+            "late_dp_win_rate": 0.8182
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.7753,
+            "primary_auroc": 0.7586,
+            "entropy_win_rate": 0.7978,
+            "entropy_auroc": 0.7498,
+            "min_conf_win_rate": 0.8202,
+            "late_dp_win_rate": 0.7753
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7523,
+            "primary_auroc": 0.6936,
+            "entropy_win_rate": 0.7339,
+            "entropy_auroc": 0.6668,
+            "min_conf_win_rate": 0.711,
+            "late_dp_win_rate": 0.7844
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 89,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 0.984,
+            "entropy_win_rate": 0.9888,
+            "entropy_auroc": 0.9702,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 1.0
+          },
+          "both_stalled": {
+            "n": 129,
+            "primary_win_rate": 0.5736,
+            "primary_auroc": 0.5589,
+            "entropy_win_rate": 0.5581,
+            "entropy_auroc": 0.5375,
+            "min_conf_win_rate": 0.5116,
+            "late_dp_win_rate": 0.6357
+          }
+        }
+      }
+    },
+    "looped_v2_arloop_2.7m": {
+      "8": {
+        "solvable_twin_exact_acc": 0.04,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.592,
+            "primary_auroc": 0.546,
+            "entropy_win_rate": 0.608,
+            "entropy_auroc": 0.5405,
+            "min_conf_win_rate": 0.56,
+            "late_dp_win_rate": 0.508
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.685,
+            "primary_auroc": 0.6012,
+            "entropy_win_rate": 0.6772,
+            "entropy_auroc": 0.5873,
+            "min_conf_win_rate": 0.6142,
+            "late_dp_win_rate": 0.622
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.6061,
+            "primary_auroc": 0.5875,
+            "entropy_win_rate": 0.6515,
+            "entropy_auroc": 0.5643,
+            "min_conf_win_rate": 0.6667,
+            "late_dp_win_rate": 0.5303
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.5393,
+            "primary_auroc": 0.5142,
+            "entropy_win_rate": 0.5393,
+            "entropy_auroc": 0.5112,
+            "min_conf_win_rate": 0.5506,
+            "late_dp_win_rate": 0.5056
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.5459,
+            "primary_auroc": 0.5201,
+            "entropy_win_rate": 0.5826,
+            "entropy_auroc": 0.5322,
+            "min_conf_win_rate": 0.5,
+            "late_dp_win_rate": 0.4358
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 4,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 0.875,
+            "entropy_win_rate": 1.0,
+            "entropy_auroc": 0.75,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.0
+          },
+          "both_stalled": {
+            "n": 214,
+            "primary_win_rate": 0.5327,
+            "primary_auroc": 0.5166,
+            "entropy_win_rate": 0.5748,
+            "entropy_auroc": 0.5277,
+            "min_conf_win_rate": 0.4907,
+            "late_dp_win_rate": 0.4439
+          }
+        }
+      },
+      "16": {
+        "solvable_twin_exact_acc": 0.39,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.752,
+            "primary_auroc": 0.6705,
+            "entropy_win_rate": 0.746,
+            "entropy_auroc": 0.6473,
+            "min_conf_win_rate": 0.738,
+            "late_dp_win_rate": 0.668
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8583,
+            "primary_auroc": 0.727,
+            "entropy_win_rate": 0.8031,
+            "entropy_auroc": 0.6817,
+            "min_conf_win_rate": 0.8031,
+            "late_dp_win_rate": 0.8268
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.803,
+            "primary_auroc": 0.6983,
+            "entropy_win_rate": 0.8485,
+            "entropy_auroc": 0.6825,
+            "min_conf_win_rate": 0.697,
+            "late_dp_win_rate": 0.6667
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.7865,
+            "primary_auroc": 0.7076,
+            "entropy_win_rate": 0.7528,
+            "entropy_auroc": 0.6862,
+            "min_conf_win_rate": 0.7978,
+            "late_dp_win_rate": 0.6854
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.6697,
+            "primary_auroc": 0.6394,
+            "entropy_win_rate": 0.6789,
+            "entropy_auroc": 0.632,
+            "min_conf_win_rate": 0.6881,
+            "late_dp_win_rate": 0.5688
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 72,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 0.9508,
+            "entropy_win_rate": 1.0,
+            "entropy_auroc": 0.9267,
+            "min_conf_win_rate": 0.9861,
+            "late_dp_win_rate": 0.75
+          },
+          "both_stalled": {
+            "n": 146,
+            "primary_win_rate": 0.4932,
+            "primary_auroc": 0.5242,
+            "entropy_win_rate": 0.5205,
+            "entropy_auroc": 0.5113,
+            "min_conf_win_rate": 0.5411,
+            "late_dp_win_rate": 0.4795
+          }
+        }
+      },
+      "24": {
+        "solvable_twin_exact_acc": 0.524,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.79,
+            "primary_auroc": 0.7312,
+            "entropy_win_rate": 0.768,
+            "entropy_auroc": 0.7095,
+            "min_conf_win_rate": 0.772,
+            "late_dp_win_rate": 0.782
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.874,
+            "primary_auroc": 0.7582,
+            "entropy_win_rate": 0.8583,
+            "entropy_auroc": 0.7325,
+            "min_conf_win_rate": 0.8031,
+            "late_dp_win_rate": 0.811
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.7727,
+            "primary_auroc": 0.7507,
+            "entropy_win_rate": 0.7576,
+            "entropy_auroc": 0.7195,
+            "min_conf_win_rate": 0.7727,
+            "late_dp_win_rate": 0.803
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.809,
+            "primary_auroc": 0.7784,
+            "entropy_win_rate": 0.7865,
+            "entropy_auroc": 0.7613,
+            "min_conf_win_rate": 0.8315,
+            "late_dp_win_rate": 0.8427
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7294,
+            "primary_auroc": 0.7046,
+            "entropy_win_rate": 0.711,
+            "entropy_auroc": 0.6923,
+            "min_conf_win_rate": 0.7294,
+            "late_dp_win_rate": 0.7339
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 106,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 0.9766,
+            "entropy_win_rate": 0.9906,
+            "entropy_auroc": 0.962,
+            "min_conf_win_rate": 0.9906,
+            "late_dp_win_rate": 0.9623
+          },
+          "both_stalled": {
+            "n": 112,
+            "primary_win_rate": 0.4643,
+            "primary_auroc": 0.4988,
+            "entropy_win_rate": 0.4464,
+            "entropy_auroc": 0.4936,
+            "min_conf_win_rate": 0.4821,
+            "late_dp_win_rate": 0.5179
+          }
+        }
+      },
+      "32": {
+        "solvable_twin_exact_acc": 0.55,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.798,
+            "primary_auroc": 0.7498,
+            "entropy_win_rate": 0.782,
+            "entropy_auroc": 0.7294,
+            "min_conf_win_rate": 0.744,
+            "late_dp_win_rate": 0.796
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8504,
+            "primary_auroc": 0.7724,
+            "entropy_win_rate": 0.8504,
+            "entropy_auroc": 0.7478,
+            "min_conf_win_rate": 0.7244,
+            "late_dp_win_rate": 0.8189
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.803,
+            "primary_auroc": 0.759,
+            "entropy_win_rate": 0.803,
+            "entropy_auroc": 0.75,
+            "min_conf_win_rate": 0.7576,
+            "late_dp_win_rate": 0.7424
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.8427,
+            "primary_auroc": 0.7901,
+            "entropy_win_rate": 0.809,
+            "entropy_auroc": 0.7724,
+            "min_conf_win_rate": 0.8202,
+            "late_dp_win_rate": 0.8539
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7477,
+            "primary_auroc": 0.7276,
+            "entropy_win_rate": 0.7248,
+            "entropy_auroc": 0.7079,
+            "min_conf_win_rate": 0.7202,
+            "late_dp_win_rate": 0.7752
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 112,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 0.9919,
+            "entropy_win_rate": 1.0,
+            "entropy_auroc": 0.9812,
+            "min_conf_win_rate": 0.9911,
+            "late_dp_win_rate": 0.9911
+          },
+          "both_stalled": {
+            "n": 106,
+            "primary_win_rate": 0.4623,
+            "primary_auroc": 0.495,
+            "entropy_win_rate": 0.434,
+            "entropy_auroc": 0.4815,
+            "min_conf_win_rate": 0.434,
+            "late_dp_win_rate": 0.5472
+          }
+        }
+      },
+      "48": {
+        "solvable_twin_exact_acc": 0.592,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.828,
+            "primary_auroc": 0.7609,
+            "entropy_win_rate": 0.804,
+            "entropy_auroc": 0.7424,
+            "min_conf_win_rate": 0.79,
+            "late_dp_win_rate": 0.818
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8504,
+            "primary_auroc": 0.7632,
+            "entropy_win_rate": 0.8583,
+            "entropy_auroc": 0.749,
+            "min_conf_win_rate": 0.811,
+            "late_dp_win_rate": 0.7874
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.8485,
+            "primary_auroc": 0.7753,
+            "entropy_win_rate": 0.7879,
+            "entropy_auroc": 0.7656,
+            "min_conf_win_rate": 0.803,
+            "late_dp_win_rate": 0.7879
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.8652,
+            "primary_auroc": 0.8058,
+            "entropy_win_rate": 0.8652,
+            "entropy_auroc": 0.7945,
+            "min_conf_win_rate": 0.8539,
+            "late_dp_win_rate": 0.8876
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7798,
+            "primary_auroc": 0.7511,
+            "entropy_win_rate": 0.7523,
+            "entropy_auroc": 0.7258,
+            "min_conf_win_rate": 0.7477,
+            "late_dp_win_rate": 0.8165
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 122,
+            "primary_win_rate": 0.9918,
+            "primary_auroc": 0.9893,
+            "entropy_win_rate": 0.9918,
+            "entropy_auroc": 0.9815,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.9836
+          },
+          "both_stalled": {
+            "n": 96,
+            "primary_win_rate": 0.4896,
+            "primary_auroc": 0.5022,
+            "entropy_win_rate": 0.4479,
+            "entropy_auroc": 0.4839,
+            "min_conf_win_rate": 0.4271,
+            "late_dp_win_rate": 0.6042
+          }
+        }
+      },
+      "64": {
+        "solvable_twin_exact_acc": 0.594,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.83,
+            "primary_auroc": 0.7609,
+            "entropy_win_rate": 0.81,
+            "entropy_auroc": 0.7421,
+            "min_conf_win_rate": 0.784,
+            "late_dp_win_rate": 0.82
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8425,
+            "primary_auroc": 0.7653,
+            "entropy_win_rate": 0.8504,
+            "entropy_auroc": 0.745,
+            "min_conf_win_rate": 0.7874,
+            "late_dp_win_rate": 0.8031
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.8333,
+            "primary_auroc": 0.7769,
+            "entropy_win_rate": 0.7879,
+            "entropy_auroc": 0.7571,
+            "min_conf_win_rate": 0.8182,
+            "late_dp_win_rate": 0.8333
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.8539,
+            "primary_auroc": 0.8081,
+            "entropy_win_rate": 0.8539,
+            "entropy_auroc": 0.8018,
+            "min_conf_win_rate": 0.8652,
+            "late_dp_win_rate": 0.8315
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.8028,
+            "primary_auroc": 0.7466,
+            "entropy_win_rate": 0.7752,
+            "entropy_auroc": 0.7258,
+            "min_conf_win_rate": 0.7385,
+            "late_dp_win_rate": 0.8211
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 124,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 0.9888,
+            "entropy_win_rate": 0.9919,
+            "entropy_auroc": 0.9813,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.9839
+          },
+          "both_stalled": {
+            "n": 94,
+            "primary_win_rate": 0.4894,
+            "primary_auroc": 0.517,
+            "entropy_win_rate": 0.4894,
+            "entropy_auroc": 0.4955,
+            "min_conf_win_rate": 0.3936,
+            "late_dp_win_rate": 0.6064
+          }
+        }
+      }
+    },
+    "looped_v2_surg_h7x1.3": {
+      "8": {
+        "solvable_twin_exact_acc": 0.04,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.592,
+            "primary_auroc": 0.5519,
+            "entropy_win_rate": 0.622,
+            "entropy_auroc": 0.5392,
+            "min_conf_win_rate": 0.586,
+            "late_dp_win_rate": 0.506
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.622,
+            "primary_auroc": 0.5875,
+            "entropy_win_rate": 0.7165,
+            "entropy_auroc": 0.5844,
+            "min_conf_win_rate": 0.5433,
+            "late_dp_win_rate": 0.5984
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.697,
+            "primary_auroc": 0.5946,
+            "entropy_win_rate": 0.6667,
+            "entropy_auroc": 0.5712,
+            "min_conf_win_rate": 0.697,
+            "late_dp_win_rate": 0.5152
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.573,
+            "primary_auroc": 0.5145,
+            "entropy_win_rate": 0.5843,
+            "entropy_auroc": 0.5134,
+            "min_conf_win_rate": 0.618,
+            "late_dp_win_rate": 0.4719
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.555,
+            "primary_auroc": 0.5409,
+            "entropy_win_rate": 0.5688,
+            "entropy_auroc": 0.5272,
+            "min_conf_win_rate": 0.5642,
+            "late_dp_win_rate": 0.4633
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 4,
+            "primary_win_rate": 1.0,
+            "primary_auroc": 1.0,
+            "entropy_win_rate": 1.0,
+            "entropy_auroc": 0.9375,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.0
+          },
+          "both_stalled": {
+            "n": 214,
+            "primary_win_rate": 0.5467,
+            "primary_auroc": 0.5375,
+            "entropy_win_rate": 0.5607,
+            "entropy_auroc": 0.5237,
+            "min_conf_win_rate": 0.5561,
+            "late_dp_win_rate": 0.472
+          }
+        }
+      },
+      "16": {
+        "solvable_twin_exact_acc": 0.412,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.746,
+            "primary_auroc": 0.6721,
+            "entropy_win_rate": 0.744,
+            "entropy_auroc": 0.6583,
+            "min_conf_win_rate": 0.696,
+            "late_dp_win_rate": 0.672
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8268,
+            "primary_auroc": 0.7088,
+            "entropy_win_rate": 0.8189,
+            "entropy_auroc": 0.6827,
+            "min_conf_win_rate": 0.7559,
+            "late_dp_win_rate": 0.7559
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.803,
+            "primary_auroc": 0.7298,
+            "entropy_win_rate": 0.803,
+            "entropy_auroc": 0.7066,
+            "min_conf_win_rate": 0.7424,
+            "late_dp_win_rate": 0.7121
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.7978,
+            "primary_auroc": 0.7091,
+            "entropy_win_rate": 0.7528,
+            "entropy_auroc": 0.6974,
+            "min_conf_win_rate": 0.764,
+            "late_dp_win_rate": 0.6854
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.6606,
+            "primary_auroc": 0.6406,
+            "entropy_win_rate": 0.6789,
+            "entropy_auroc": 0.6408,
+            "min_conf_win_rate": 0.6193,
+            "late_dp_win_rate": 0.6055
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 74,
+            "primary_win_rate": 0.9865,
+            "primary_auroc": 0.9447,
+            "entropy_win_rate": 0.9865,
+            "entropy_auroc": 0.9364,
+            "min_conf_win_rate": 0.973,
+            "late_dp_win_rate": 0.7432
+          },
+          "both_stalled": {
+            "n": 144,
+            "primary_win_rate": 0.4653,
+            "primary_auroc": 0.5093,
+            "entropy_win_rate": 0.5208,
+            "entropy_auroc": 0.516,
+            "min_conf_win_rate": 0.4375,
+            "late_dp_win_rate": 0.5347
+          }
+        }
+      },
+      "24": {
+        "solvable_twin_exact_acc": 0.554,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.806,
+            "primary_auroc": 0.7521,
+            "entropy_win_rate": 0.782,
+            "entropy_auroc": 0.7337,
+            "min_conf_win_rate": 0.786,
+            "late_dp_win_rate": 0.782
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8583,
+            "primary_auroc": 0.7551,
+            "entropy_win_rate": 0.8346,
+            "entropy_auroc": 0.7355,
+            "min_conf_win_rate": 0.7953,
+            "late_dp_win_rate": 0.7953
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.7576,
+            "primary_auroc": 0.7677,
+            "entropy_win_rate": 0.7576,
+            "entropy_auroc": 0.7509,
+            "min_conf_win_rate": 0.7424,
+            "late_dp_win_rate": 0.7727
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.8652,
+            "primary_auroc": 0.8057,
+            "entropy_win_rate": 0.8315,
+            "entropy_auroc": 0.7835,
+            "min_conf_win_rate": 0.8427,
+            "late_dp_win_rate": 0.8764
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7661,
+            "primary_auroc": 0.7373,
+            "entropy_win_rate": 0.7385,
+            "entropy_auroc": 0.7232,
+            "min_conf_win_rate": 0.7706,
+            "late_dp_win_rate": 0.7385
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 117,
+            "primary_win_rate": 0.9829,
+            "primary_auroc": 0.9773,
+            "entropy_win_rate": 0.9744,
+            "entropy_auroc": 0.969,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.9145
+          },
+          "both_stalled": {
+            "n": 101,
+            "primary_win_rate": 0.495,
+            "primary_auroc": 0.5093,
+            "entropy_win_rate": 0.4653,
+            "entropy_auroc": 0.4901,
+            "min_conf_win_rate": 0.505,
+            "late_dp_win_rate": 0.5347
+          }
+        }
+      },
+      "32": {
+        "solvable_twin_exact_acc": 0.604,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.822,
+            "primary_auroc": 0.7733,
+            "entropy_win_rate": 0.816,
+            "entropy_auroc": 0.7617,
+            "min_conf_win_rate": 0.816,
+            "late_dp_win_rate": 0.816
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8661,
+            "primary_auroc": 0.7689,
+            "entropy_win_rate": 0.8819,
+            "entropy_auroc": 0.7605,
+            "min_conf_win_rate": 0.8031,
+            "late_dp_win_rate": 0.8189
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.8636,
+            "primary_auroc": 0.7925,
+            "entropy_win_rate": 0.803,
+            "entropy_auroc": 0.7769,
+            "min_conf_win_rate": 0.7879,
+            "late_dp_win_rate": 0.7879
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.8652,
+            "primary_auroc": 0.8322,
+            "entropy_win_rate": 0.8876,
+            "entropy_auroc": 0.8241,
+            "min_conf_win_rate": 0.8427,
+            "late_dp_win_rate": 0.8652
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7615,
+            "primary_auroc": 0.7591,
+            "entropy_win_rate": 0.7523,
+            "entropy_auroc": 0.7469,
+            "min_conf_win_rate": 0.8211,
+            "late_dp_win_rate": 0.8028
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 127,
+            "primary_win_rate": 0.9921,
+            "primary_auroc": 0.99,
+            "entropy_win_rate": 0.9843,
+            "entropy_auroc": 0.9844,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.9764
+          },
+          "both_stalled": {
+            "n": 91,
+            "primary_win_rate": 0.4725,
+            "primary_auroc": 0.5135,
+            "entropy_win_rate": 0.4286,
+            "entropy_auroc": 0.4925,
+            "min_conf_win_rate": 0.5714,
+            "late_dp_win_rate": 0.5604
+          }
+        }
+      },
+      "48": {
+        "solvable_twin_exact_acc": 0.636,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.82,
+            "primary_auroc": 0.779,
+            "entropy_win_rate": 0.812,
+            "entropy_auroc": 0.7718,
+            "min_conf_win_rate": 0.826,
+            "late_dp_win_rate": 0.832
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8661,
+            "primary_auroc": 0.7779,
+            "entropy_win_rate": 0.8583,
+            "entropy_auroc": 0.7704,
+            "min_conf_win_rate": 0.8504,
+            "late_dp_win_rate": 0.8504
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.8182,
+            "primary_auroc": 0.7906,
+            "entropy_win_rate": 0.8182,
+            "entropy_auroc": 0.7874,
+            "min_conf_win_rate": 0.8333,
+            "late_dp_win_rate": 0.8182
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.8652,
+            "primary_auroc": 0.8453,
+            "entropy_win_rate": 0.8876,
+            "entropy_auroc": 0.8432,
+            "min_conf_win_rate": 0.8652,
+            "late_dp_win_rate": 0.9213
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.7706,
+            "primary_auroc": 0.7586,
+            "entropy_win_rate": 0.7523,
+            "entropy_auroc": 0.7516,
+            "min_conf_win_rate": 0.7936,
+            "late_dp_win_rate": 0.789
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 134,
+            "primary_win_rate": 0.9851,
+            "primary_auroc": 0.9867,
+            "entropy_win_rate": 0.9925,
+            "entropy_auroc": 0.9797,
+            "min_conf_win_rate": 1.0,
+            "late_dp_win_rate": 0.9851
+          },
+          "both_stalled": {
+            "n": 84,
+            "primary_win_rate": 0.4048,
+            "primary_auroc": 0.4544,
+            "entropy_win_rate": 0.369,
+            "entropy_auroc": 0.4627,
+            "min_conf_win_rate": 0.4643,
+            "late_dp_win_rate": 0.4762
+          }
+        }
+      },
+      "64": {
+        "solvable_twin_exact_acc": 0.632,
+        "by_propagation_depth": {
+          "all_500": {
+            "n": 500,
+            "primary_win_rate": 0.828,
+            "primary_auroc": 0.7864,
+            "entropy_win_rate": 0.822,
+            "entropy_auroc": 0.7766,
+            "min_conf_win_rate": 0.832,
+            "late_dp_win_rate": 0.836
+          },
+          "round_0": {
+            "n": 127,
+            "primary_win_rate": 0.8898,
+            "primary_auroc": 0.7878,
+            "entropy_win_rate": 0.874,
+            "entropy_auroc": 0.7738,
+            "min_conf_win_rate": 0.8504,
+            "late_dp_win_rate": 0.8661
+          },
+          "round_1_2": {
+            "n": 66,
+            "primary_win_rate": 0.7576,
+            "primary_auroc": 0.786,
+            "entropy_win_rate": 0.8182,
+            "entropy_auroc": 0.7883,
+            "min_conf_win_rate": 0.803,
+            "late_dp_win_rate": 0.7879
+          },
+          "round_3_plus": {
+            "n": 89,
+            "primary_win_rate": 0.8876,
+            "primary_auroc": 0.8611,
+            "entropy_win_rate": 0.8876,
+            "entropy_auroc": 0.8504,
+            "min_conf_win_rate": 0.9101,
+            "late_dp_win_rate": 0.8764
+          },
+          "unresolved_stalled": {
+            "n": 218,
+            "primary_win_rate": 0.8073,
+            "primary_auroc": 0.7671,
+            "entropy_win_rate": 0.7661,
+            "entropy_auroc": 0.756,
+            "min_conf_win_rate": 0.7982,
+            "late_dp_win_rate": 0.8165
+          }
+        },
+        "unresolved_split_by_model_solve": {
+          "solvable_solved": {
+            "n": 132,
+            "primary_win_rate": 0.9924,
+            "primary_auroc": 0.9963,
+            "entropy_win_rate": 0.9924,
+            "entropy_auroc": 0.9925,
+            "min_conf_win_rate": 0.9924,
+            "late_dp_win_rate": 1.0
+          },
+          "both_stalled": {
+            "n": 86,
+            "primary_win_rate": 0.4767,
+            "primary_auroc": 0.4962,
+            "entropy_win_rate": 0.4186,
+            "entropy_auroc": 0.4849,
+            "min_conf_win_rate": 0.5,
+            "late_dp_win_rate": 0.5349
+          }
+        }
+      }
+    }
+  },
+  "timestamp_utc": "2026-12-28T15:37:59.746729+00:00",
+  "prereg_id": "PRE-NANO-013",
+  "elapsed_sec": 16.63
+}

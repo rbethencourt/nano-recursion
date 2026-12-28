@@ -1,0 +1,29 @@
+id: PRE-NANO-013
+hypothesis: H-NANO-004
+experiment: parallax_matched_sudoku_contradiction_v2
+risk_class: routine
+protocol:
+  collaboration: "Nano-Recursion v2.0 x PARALLAX (paired control proposed by @DeepNeuron on PR #276)"
+  models_evaluated:
+    - Flat 21.24M (PRE-NANO-005 frozen)
+    - Looped v1 2.50M (PRE-NANO-005 frozen)
+    - Looped v2 2.72M (PRE-NANO-009 ARLoop+MUDD+ANVIL frozen)
+    - Looped v2 + 1-Head Zero-Retraining Surgery (head_7 * 1.3, 0.33% params)
+  paired_control_design: >-
+    For every OOD-Hard puzzle i in [0..499], fill the EXACT same cell pos=corrupt_pos[i]
+    with the true solution digit (solvable twin, 1 solution) vs the locally legal wrong
+    digit (impossible twin, 0 solutions). Guarantees identical clue count (clue_auroc=0.500)
+    and identical clue positions across all 500 pairs.
+  stratification:
+    - By naked-single propagation rounds needed to expose contradiction:
+      round_0 (before filling blanks), round_1_2, round_3_plus, and unresolved_stalled (~218 cases).
+    - By model solve status on the solvable twin: solvable_solved vs both_stalled
+      (directly testing whether the loop distinguishes "still solving" from "unsolvable"!).
+  k_schedule: [8, 16, 24, 32, 48, 64]
+  metrics:
+    - Pairwise win rate: fraction of pairs where uncertainty(impossible) > uncertainty(solvable)
+    - Primary AUROC, entropy AUROC, min_conf AUROC, late_dp AUROC
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

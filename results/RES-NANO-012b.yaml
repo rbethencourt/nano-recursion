@@ -1,0 +1,31 @@
+id: RES-NANO-012b
+prereg: PRE-NANO-012b
+hypothesis: H-NANO-005
+status: reported
+outcome: partial_looped_beats_3_36x_flat_on_real_prose_bpb
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 72
+summary: >-
+  Phase 2 1D Causal Autoregressive LM follow-up (6.43M LoopedNanoLM v2 vs
+  21.61M Flat modded-nanogpt [3.36x larger], 1400 steps on 50% real
+  TinyShakespeare English prose + 50% 1..6 step mod-10 programs):
+  - Gate 3 PASSED — LANDMARK REAL-TEXT WIN: 6.43M LoopedNanoLM v2 (3.36x smaller!)
+    OUTPERFORMED 21.61M Flat modded-nanogpt on held-out real English prose
+    (Val BPB 2.1087 vs Flat 2.1233, -0.0146 BPB BETTER!) and improved
+    monotonically with test-time loops K=4 (2.1122) -> K=8 (2.1089) ->
+    K=12 (2.1088) -> K=16..24 (2.1087) with zero deep-loop drift!
+  - Gate 1/2 FAILED on mod-10 state tracking (root cause diagnosed): BOTH 21.61M
+    Flat (7.6% ID) and 6.43M Looped (7.6% ID) predicted uniform digits ('0'..'9'
+    at logits 4.32-4.35) even on 1-step S:x=5;+3=>8 because zero-initializing BOTH
+    proj.weight and fc2.weight in CausalModdedBlockV2 gave qkv and fc1 zero
+    step-1 gradients while CausalSmear solved local prose bigram statistics.
+    Exact fix identified for PRE-NANO-012c: small Gaussian init (std=0.02/sqrt(2L))
+    on proj/fc2 instead of exact zero.
+artifacts:
+  - runs/pre_nano_012b_looped_lm_results.json
+  - run_pre_nano_012b_looped_lm_curriculum.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

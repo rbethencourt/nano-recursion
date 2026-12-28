@@ -1,0 +1,102 @@
+{
+  "timestamp_utc": "2026-12-28T15:37:28.118781+00:00",
+  "prereg_id": "PRE-NANO-012b",
+  "flat_train": {
+    "arch": "flat",
+    "params": 21605844,
+    "steps": 1400,
+    "train_sec": 136.71,
+    "final_loss": 1.24316
+  },
+  "looped_train": {
+    "arch": "looped",
+    "params": 6428580,
+    "steps": 1400,
+    "train_sec": 178.15,
+    "final_loss": 1.31618
+  },
+  "param_ratio": 3.36,
+  "flat_eval": {
+    "val_bpb": 2.1233,
+    "reasoning": {
+      "id": 0.076,
+      "ood_med": 0.108,
+      "ood_hard": 0.106
+    }
+  },
+  "looped_eval": {
+    "val_bpb": {
+      "4": 2.1122,
+      "8": 2.1089,
+      "12": 2.1088,
+      "16": 2.1087,
+      "24": 2.1087
+    },
+    "reasoning": {
+      "id": {
+        "4": 0.076,
+        "8": 0.076,
+        "12": 0.076,
+        "16": 0.076,
+        "24": 0.076
+      },
+      "ood_med": {
+        "4": 0.108,
+        "8": 0.108,
+        "12": 0.108,
+        "16": 0.108,
+        "24": 0.108
+      },
+      "ood_hard": {
+        "4": 0.094,
+        "8": 0.094,
+        "12": 0.092,
+        "16": 0.094,
+        "24": 0.092
+      }
+    }
+  },
+  "adaptive_dynamics": {
+    "prose_dh": [
+      1.3475,
+      0.6859,
+      0.2888,
+      0.1354,
+      0.062,
+      0.0279,
+      0.0128,
+      0.006,
+      0.003,
+      0.0015,
+      0.0009,
+      0.0005
+    ],
+    "reasoning_ans_dh": [
+      1.3749,
+      0.1015,
+      0.0064,
+      0.0005,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001
+    ]
+  },
+  "wsp_surgeon": {
+    "base_held400": 0.1025,
+    "base_hard": 0.094,
+    "best_edit": null,
+    "held400_delta_pp": 0.0
+  },
+  "gates": {
+    "gain_ood_med_pp": 0.0,
+    "gain_ood_hard_pp": -1.2,
+    "bpb_delta_looped_minus_flat": -0.0146,
+    "gate_ood_pass": false,
+    "gate_bpb_pass": true
+  }
+}

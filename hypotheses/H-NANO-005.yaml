@@ -1,0 +1,20 @@
+id: H-NANO-005
+title: >-
+  Phase 2 Causal Language & Latent Multi-Step Reasoning: 1D Autoregressive
+  LoopedNanoLM v2 (ARLoop + MUDD + Sparse Head Gates + Smear + PolarExpressANVIL)
+  vs ~3.5x-4x Larger Flat modded-nanogpt Baseline
+status: preregistered
+claim: >-
+  Transferring our 2026 nano_recursion_v2 stack from 2D grids to a 1D causal
+  autoregressive Transformer (LoopedNanoLM v2, ~11M params with 4 physical blocks
+  looped K=4 -> 10 effective layers, scaling zero-shot to K=6..16) trained jointly
+  on real English text + 3-6 step no-CoT latent state-tracking programs beats a
+  ~3.5x-4x larger Flat 12-layer modded-nanogpt (~39M params) on unseen OOD-Med
+  (7-10 step) and OOD-Hard (11-16 step) latent reasoning while remaining competitive
+  on held-out real-text bits-per-byte (BPB), scaling monotonically with test-time
+  loops K, and supporting adaptive per-token early-exit halting + zero-retraining
+  wsp_surgeon head auditing.
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

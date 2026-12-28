@@ -1,0 +1,41 @@
+id: RES-NANO-013
+prereg: PRE-NANO-013
+hypothesis: H-NANO-004
+status: reported
+outcome: landmark_parallax_control_v2_80_7pct_unres_and_honest_both_stalled_finding
+runs_attempted: 4
+runs_completed: 4
+cumulative_runs_attempted: 76
+summary: >-
+  Nano-Recursion v2.0 x PARALLAX Matched-Position, Matched-Clue Hard Sudoku
+  Control (500 OOD-Hard pairs, clue_auroc=0.5000, identical clue positions,
+  exact MRV verification: 100% solvable=1 & impossible=0; exact integer
+  reproduction of @DeepNeuron + Codex propagation counts: ID r0=310/489/11,
+  OOD-Hard r0=127, r1-2=66, r3+=89, unresolved_stalled=218/500):
+  1) Massive scaling on the exact 218 unresolved hard cases (zero naked-single
+     propagation shortcuts!):
+     - Flat 21.24M (K=1): 7.6% sol_twin acc, 56.9% win (0.523 AUROC), solves 10/218.
+     - Looped v1 2.50M (K=64): 48.4% sol_twin acc, 75.2% win (0.694 AUROC), solves 89/218.
+     - Looped v2 2.72M (ARLoop+MUDD+ANVIL, K=64): 59.4% sol_twin acc, 80.3% win
+       (0.747 AUROC), solves 124/218 (100.0% win when solved!).
+     - Looped v2 + 1-Head Zero-Retraining Surgery (head_7*1.3, K=64): 63.2%
+       sol_twin acc (63.6% at K=48), 80.7% win on UNRES(218) (0.767 AUROC;
+       82.8% win / 0.786 AUROC on ALL 500), solves 132/218 (13.2x Flat!),
+       climbing monotonically K=8: 55.5% -> K=16: 66.1% -> K=24: 76.6% ->
+       K=48: 77.1% -> K=64: 80.7%!
+  2) Direct honest answer to @DeepNeuron's core BOTH_STALLED question:
+     Inside the 218 unresolved cases where the model ALSO fails to solve the
+     solvable twin (both_stalled):
+     - Looped v1 (K=16..64) shows a modest above-chance signal: 57.4%-61.5% win
+       (AUROC 0.559-0.579, n=129..156).
+     - Looped v2 (K=64) & v2+Surgery (K=64) drop to chance on both_stalled
+       (48.9% / 0.517 AUROC on n=94; 47.7% / 0.496 AUROC on n=86) — confirming
+       that v2's huge gain comes from solving 13.2x more hard boards rather than
+       distinguishing "still solving" from "unsolvable" once stalled.
+artifacts:
+  - runs/pre_nano_013_parallax_sudoku_v2_results.json
+  - eval_parallax_sudoku_v2.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

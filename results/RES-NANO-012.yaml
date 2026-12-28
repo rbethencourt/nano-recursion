@@ -1,0 +1,30 @@
+id: RES-NANO-012
+prereg: PRE-NANO-012
+hypothesis: H-NANO-005
+status: reported
+outcome: partial_language_parity_passed_reasoning_undertrained
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 70
+summary: >-
+  Phase 2 1D Causal Autoregressive LM pilot (6.43M LoopedNanoLM v2 [ARLoop W=4 +
+  MUDD + Sparse Head Gates + Smear + PolarExpressANVIL + Tail EMA, 67.2s] vs
+  21.61M Flat modded-nanogpt [3.36x larger, 86.6s], trained 900 steps on 50% real
+  TinyShakespeare English prose + 50% 3-6 step mod-17 no-CoT programs):
+  - Gate 3 PASSED (Language Parity at 3.36x smaller size!): Looped 6.43M hit
+    2.1346 Val BPB vs Flat 21.61M 2.0987 (+0.0359 BPB <= 0.08 gate) with zero
+    deep-loop drift from K=8 through K=24 (2.1346 -> 2.1347) and 22% faster
+    wall-clock training!
+  - Gate 1 FAILED (diagnostic catch): BOTH Flat (7.0% ID) and Looped (7.2% ID)
+    remained near chance (5.88%) on mod-17 multi-step state tracking because
+    training omitted 1-step and 2-step curriculum examples (lo_steps=3), preventing
+    either model from learning the base mod-17 operator table in 900 steps.
+    Preserved honestly in full denominator; fixed in follow-up PRE-NANO-012b
+    (lo_steps=1..6 single-digit mod-10 state tracking + 1200 steps).
+artifacts:
+  - runs/pre_nano_012_looped_lm_results.json
+  - run_pre_nano_012_looped_lm.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

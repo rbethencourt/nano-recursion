@@ -1,0 +1,175 @@
+{
+  "timestamp_utc": "2026-12-28T15:31:05.388344+00:00",
+  "prereg_id": "PRE-NANO-012",
+  "flat_train": {
+    "arch": "flat",
+    "params": 21605844,
+    "steps": 900,
+    "train_sec": 87.43,
+    "final_loss": 1.11866
+  },
+  "looped_train": {
+    "arch": "looped",
+    "params": 6428580,
+    "steps": 900,
+    "train_sec": 67.98,
+    "final_loss": 1.12554
+  },
+  "param_ratio": 3.36,
+  "flat_eval": {
+    "val_bpb": 2.0987,
+    "reasoning": {
+      "id": {
+        "n": 500,
+        "exact_acc": 0.07,
+        "first_digit_acc": 0.634
+      },
+      "ood_med": {
+        "n": 500,
+        "exact_acc": 0.054,
+        "first_digit_acc": 0.59
+      },
+      "ood_hard": {
+        "n": 500,
+        "exact_acc": 0.06,
+        "first_digit_acc": 0.608
+      }
+    }
+  },
+  "looped_eval": {
+    "val_bpb": {
+      "4": 2.1387,
+      "8": 2.1346,
+      "12": 2.1347,
+      "16": 2.1347,
+      "24": 2.1347
+    },
+    "reasoning": {
+      "id": {
+        "4": {
+          "n": 500,
+          "exact_acc": 0.072,
+          "first_digit_acc": 0.634
+        },
+        "8": {
+          "n": 500,
+          "exact_acc": 0.072,
+          "first_digit_acc": 0.634
+        },
+        "12": {
+          "n": 500,
+          "exact_acc": 0.07,
+          "first_digit_acc": 0.634
+        },
+        "16": {
+          "n": 500,
+          "exact_acc": 0.07,
+          "first_digit_acc": 0.634
+        },
+        "24": {
+          "n": 500,
+          "exact_acc": 0.07,
+          "first_digit_acc": 0.634
+        }
+      },
+      "ood_med": {
+        "4": {
+          "n": 500,
+          "exact_acc": 0.066,
+          "first_digit_acc": 0.59
+        },
+        "8": {
+          "n": 500,
+          "exact_acc": 0.066,
+          "first_digit_acc": 0.59
+        },
+        "12": {
+          "n": 500,
+          "exact_acc": 0.066,
+          "first_digit_acc": 0.59
+        },
+        "16": {
+          "n": 500,
+          "exact_acc": 0.066,
+          "first_digit_acc": 0.59
+        },
+        "24": {
+          "n": 500,
+          "exact_acc": 0.066,
+          "first_digit_acc": 0.59
+        }
+      },
+      "ood_hard": {
+        "4": {
+          "n": 500,
+          "exact_acc": 0.062,
+          "first_digit_acc": 0.608
+        },
+        "8": {
+          "n": 500,
+          "exact_acc": 0.064,
+          "first_digit_acc": 0.608
+        },
+        "12": {
+          "n": 500,
+          "exact_acc": 0.062,
+          "first_digit_acc": 0.608
+        },
+        "16": {
+          "n": 500,
+          "exact_acc": 0.064,
+          "first_digit_acc": 0.608
+        },
+        "24": {
+          "n": 500,
+          "exact_acc": 0.062,
+          "first_digit_acc": 0.608
+        }
+      }
+    }
+  },
+  "adaptive_dynamics": {
+    "prose_mean_dh_k1_to_12": [
+      1.324,
+      0.6389,
+      0.266,
+      0.1301,
+      0.0628,
+      0.0305,
+      0.015,
+      0.0075,
+      0.0039,
+      0.002,
+      0.0011,
+      0.0006
+    ],
+    "reasoning_ans_dh_k1_to_12": [
+      1.3616,
+      0.3403,
+      0.0611,
+      0.0164,
+      0.0055,
+      0.0018,
+      0.0007,
+      0.0003,
+      0.0001,
+      0.0001,
+      0.0001,
+      0.0001
+    ]
+  },
+  "wsp_surgeon": {
+    "base_held400": 0.06,
+    "base_hard": 0.064,
+    "best_edit": null,
+    "held400_delta_pp": 0.0
+  },
+  "gates": {
+    "gain_ood_med_pp": 1.2,
+    "gain_ood_hard_pp": 0.4,
+    "gate1_ood_reasoning_pass": false,
+    "gate2_monotonic_k2_to_12": true,
+    "bpb_delta_looped_minus_flat": 0.0359,
+    "gate3_language_parity_pass": true
+  }
+}
