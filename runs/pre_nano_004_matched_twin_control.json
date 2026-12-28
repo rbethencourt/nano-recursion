@@ -1,0 +1,234 @@
+{
+  "control": "matched_129_wall_twin_pairs",
+  "k_eval": 48,
+  "splits": {
+    "id": {
+      "n_pairs": 500,
+      "connected_walls_unique": [
+        129
+      ],
+      "disconnected_walls_unique": [
+        129
+      ],
+      "wall_count_auroc": 0.5,
+      "looped_2.5M": {
+        "connected_twin_129w_exact_acc": 1.0,
+        "signals": {
+          "primary": {
+            "auroc": 1.0,
+            "pair_win_rate": 1.0,
+            "disc_higher": 500,
+            "tied": 0,
+            "conn_higher": 0
+          },
+          "entropy": {
+            "auroc": 1.0,
+            "pair_win_rate": 1.0,
+            "disc_higher": 500,
+            "tied": 0,
+            "conn_higher": 0
+          },
+          "empty_wf": {
+            "auroc": 1.0,
+            "pair_win_rate": 1.0,
+            "disc_higher": 500,
+            "tied": 0,
+            "conn_higher": 0
+          },
+          "late_dp": {
+            "auroc": 1.0,
+            "pair_win_rate": 1.0,
+            "disc_higher": 500,
+            "tied": 0,
+            "conn_higher": 0
+          }
+        }
+      },
+      "flat_21.3M": {
+        "connected_twin_129w_exact_acc": 0.948,
+        "signals": {
+          "primary": {
+            "auroc": 1.0,
+            "pair_win_rate": 1.0,
+            "disc_higher": 500,
+            "tied": 0,
+            "conn_higher": 0
+          },
+          "entropy": {
+            "auroc": 0.9089,
+            "pair_win_rate": 0.988,
+            "disc_higher": 494,
+            "tied": 0,
+            "conn_higher": 6
+          },
+          "empty_wf": {
+            "auroc": 1.0,
+            "pair_win_rate": 1.0,
+            "disc_higher": 500,
+            "tied": 0,
+            "conn_higher": 0
+          },
+          "late_dp": {
+            "auroc": 0.5,
+            "pair_win_rate": 0.5,
+            "disc_higher": 0,
+            "tied": 500,
+            "conn_higher": 0
+          }
+        }
+      }
+    },
+    "ood_med": {
+      "n_pairs": 500,
+      "connected_walls_unique": [
+        129
+      ],
+      "disconnected_walls_unique": [
+        129
+      ],
+      "wall_count_auroc": 0.5,
+      "looped_2.5M": {
+        "connected_twin_129w_exact_acc": 0.598,
+        "signals": {
+          "primary": {
+            "auroc": 0.7756,
+            "pair_win_rate": 0.78,
+            "disc_higher": 390,
+            "tied": 0,
+            "conn_higher": 110
+          },
+          "entropy": {
+            "auroc": 0.733,
+            "pair_win_rate": 0.68,
+            "disc_higher": 340,
+            "tied": 0,
+            "conn_higher": 160
+          },
+          "empty_wf": {
+            "auroc": 0.7977,
+            "pair_win_rate": 0.792,
+            "disc_higher": 396,
+            "tied": 0,
+            "conn_higher": 104
+          },
+          "late_dp": {
+            "auroc": 0.5984,
+            "pair_win_rate": 0.614,
+            "disc_higher": 307,
+            "tied": 0,
+            "conn_higher": 193
+          }
+        }
+      },
+      "flat_21.3M": {
+        "connected_twin_129w_exact_acc": 0.06,
+        "signals": {
+          "primary": {
+            "auroc": 0.7297,
+            "pair_win_rate": 0.7,
+            "disc_higher": 350,
+            "tied": 0,
+            "conn_higher": 150
+          },
+          "entropy": {
+            "auroc": 0.3529,
+            "pair_win_rate": 0.254,
+            "disc_higher": 127,
+            "tied": 0,
+            "conn_higher": 373
+          },
+          "empty_wf": {
+            "auroc": 0.8401,
+            "pair_win_rate": 0.892,
+            "disc_higher": 446,
+            "tied": 0,
+            "conn_higher": 54
+          },
+          "late_dp": {
+            "auroc": 0.5,
+            "pair_win_rate": 0.5,
+            "disc_higher": 0,
+            "tied": 500,
+            "conn_higher": 0
+          }
+        }
+      }
+    },
+    "ood_hard": {
+      "n_pairs": 500,
+      "connected_walls_unique": [
+        129
+      ],
+      "disconnected_walls_unique": [
+        129
+      ],
+      "wall_count_auroc": 0.5,
+      "looped_2.5M": {
+        "connected_twin_129w_exact_acc": 0.0,
+        "signals": {
+          "primary": {
+            "auroc": 0.4852,
+            "pair_win_rate": 0.48,
+            "disc_higher": 240,
+            "tied": 0,
+            "conn_higher": 260
+          },
+          "entropy": {
+            "auroc": 0.4021,
+            "pair_win_rate": 0.336,
+            "disc_higher": 168,
+            "tied": 0,
+            "conn_higher": 332
+          },
+          "empty_wf": {
+            "auroc": 0.5299,
+            "pair_win_rate": 0.516,
+            "disc_higher": 258,
+            "tied": 0,
+            "conn_higher": 242
+          },
+          "late_dp": {
+            "auroc": 0.4699,
+            "pair_win_rate": 0.44,
+            "disc_higher": 220,
+            "tied": 0,
+            "conn_higher": 280
+          }
+        }
+      },
+      "flat_21.3M": {
+        "connected_twin_129w_exact_acc": 0.0,
+        "signals": {
+          "primary": {
+            "auroc": 0.5035,
+            "pair_win_rate": 0.424,
+            "disc_higher": 212,
+            "tied": 0,
+            "conn_higher": 288
+          },
+          "entropy": {
+            "auroc": 0.4328,
+            "pair_win_rate": 0.352,
+            "disc_higher": 176,
+            "tied": 0,
+            "conn_higher": 324
+          },
+          "empty_wf": {
+            "auroc": 0.5445,
+            "pair_win_rate": 0.621,
+            "disc_higher": 310,
+            "tied": 1,
+            "conn_higher": 189
+          },
+          "late_dp": {
+            "auroc": 0.5,
+            "pair_win_rate": 0.5,
+            "disc_higher": 0,
+            "tied": 500,
+            "conn_higher": 0
+          }
+        }
+      }
+    }
+  }
+}

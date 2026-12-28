@@ -140,12 +140,16 @@ Every single training run attempted in this project is logged below — includin
 
 ---
 
-## Honest Limitations (Full Transparency)
+## Honest Limitations & Matched-Control Follow-Up (Full Transparency)
 
-In keeping with `DeepNeuron/open-recursion` standards, we state clearly what **v1 does NOT yet solve**:
+In keeping with `DeepNeuron/open-recursion` standards, we state clearly what **v1/v1.1 does NOT yet solve** — including a key benchmark confound caught in peer review by [`@DeepNeuron` on PR #270](https://github.com/DeepNeuron/open-recursion/pull/270):
+* **v1 Maze Gate 3 Wall-Count Confound (and Matched 129-Wall Twin Follow-Up):** In the original v1 impossible-maze split, wall count alone perfectly separates solvable spanning-tree mazes (128 walls) from 1-wall-blocked impossible ones (129 walls), so the original split alone cannot rule out a wall-count shortcut. Running `@DeepNeuron`'s matched **1,500-pair twin control** ([`eval_matched_twin_control.py`](eval_matched_twin_control.py), [`runs/pre_nano_004_matched_twin_control.json`](runs/pre_nano_004_matched_twin_control.json)) on the **frozen `PRE-NANO-004` checkpoints** — blocking 1 on-path corridor vs. 1 off-path corridor on identical mazes so **both twins have 129 walls (`wall-count AUROC = 0.500`)** — confirms the frozen 2.5M Looped model is **not** relying on a wall-count shortcut:
+  * **ID (`L = 6..16`, 500 pairs):** `100.0%` 129w connected accuracy; **`1.0000` primary AUROC (`500/500 = 100.0%` pairwise wins)** across `primary`, `entropy`, `empty_wavefront`, and `late_dp` (Flat 21.3M: `94.8%` acc, `1.0000` primary via `empty_wf`, `0.5000` `late_dp`).
+  * **OOD-Med (`L = 18..28`, 500 pairs):** **`59.8%`** 129w connected accuracy; **`0.7756` primary AUROC (`390/500 = 78.0%` pairwise wins)** vs. Flat `6.0%` acc / `0.7297` AUROC (`350/500 = 70.0%` wins; Flat `entropy` drops to `0.3529` vs. Looped `0.7330`).
+  * **OOD-Hard (`L = 30..50`, 500 pairs):** Both models are `0.0%` on connected twins and drop to chance (`0.4852` / `0.5035` AUROC), confirming abstention tracks where the model can solve the underlying path.
 * **Extreme OOD-Hard (`L = 30..50`):** Remains **`0.0%`** exact accuracy for both Looped and Flat models when trained strictly on `L ≤ 16` corridors (cell F1 rises from `0.109` Flat to `0.162` Looped, but exact end-to-end paths still break on 2–3× longer corridors).
 * **OOD-Med + Impossible Abstention (`AUROC = 0.7504`, `1.43×` error reduction):** While **ID + Impossible** reaches **`0.9994` AUROC** (`20.0% → 0.00%` error), on harder unseen OOD mazes that the model fails to solve, unsolved OOD corridors also partially decay toward empty — creating overlap with blocked mazes. (Still well ahead of 21.3M Flat's `0.6646` AUROC / `1.02×` reduction.)
-* **Single Seed (`seed = 42`) & Single Domain:** All 8 runs in v1 use `seed = 42` on 15×15 spanning-tree mazes. Multi-seed replication (3 seeds) and cross-domain transfer are next!
+* **Single Seed (`seed = 42`):** All 10 runs in v1/v1.1 use `seed = 42`. Multi-seed replication (3 seeds) and matched-clue-count Sudoku controls are next!
 
 ---
 
