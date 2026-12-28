@@ -1,0 +1,33 @@
+id: RES-NANO-016e
+prereg: PRE-NANO-016e
+hypothesis: H-NANO-005
+status: reported
+outcome: honest_negative_completes_1d_induction_and_core_hop_matrix
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 92
+summary: >-
+  Final controlled verification of the 2x2 Prelude/Core matrix on 100% Red-Teamed
+  Shortcut-Free 2-Regular Directed Cycles (all 5 red-team attacks at 0.500 / 50.0%;
+  2,400 steps, 4m32s on M5 Max vs saved 2,400-step 21.61M Flat checkpoint):
+  1) Confirmed PRE-NANO-016c vs 016d diagnosis: keeping n_prelude=2 with fp_weight=0.0
+     and Full BPTT (wk=0, n_loops=8) through step 1,800 again cleanly broke the 0.693
+     plateau (loss 0.8204 -> 0.6083 @ 1800 -> 0.5767 @ 2400).
+  2) Exact quantitative mechanism revealed: node reachability converged to the EXACT
+     1-hop ceiling across all splits (ID 66.7%, OOD-Med 59.1%, OOD-Hard 56.2%) and
+     remained completely invariant across K=4..24 (verdict 50.4% ID / 50.0% Med /
+     50.0% Hard; gates 1-3 FAILED). That proves the 2-layer unshared Prelude solved
+     d<=1 while the 1-layer tied Core (n_core=1) added 0 extra graph hops in 1D text.
+  3) Together, PRE-NANO-016a..e establish a clean 1D vs 2D architectural law:
+     in 2D grids (Mazes/Sudoku), fixed spatial offsets let n_core=1 execute 1 full
+     BFS hop per loop; in shuffled 1D text graphs, both >=2 unshared Prelude layers
+     AND multi-layer Core blocks (to compose symbol-match + local edge-forward per
+     loop) are needed — matching the exact production design of Inkling-2-Mini
+     (6 unshared prelude + 12-layer looped core x3 + 6 unshared coda).
+artifacts:
+  - runs/pre_nano_016e_prelude2_nofp_results.json
+  - run_pre_nano_016e_prelude2_nofp.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

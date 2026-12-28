@@ -1,0 +1,27 @@
+id: PRE-NANO-016e
+hypothesis: H-NANO-005
+title: "2-Layer Unshared Prelude + Zero-FP Full BPTT Through Grokking on 100% Red-Teamed 2-Regular Cycles"
+date: "2026-12-28"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    Controlled contrast between PRE-NANO-016c (n_prelude=2 -> broke 0.693 plateau down to 0.5774)
+    and PRE-NANO-016d (n_prelude=1 + early fp contraction -> stuck dead-flat at 0.6931) identified
+    the exact two conditions needed for a from-scratch 1D looped LM to break through on 100%
+    shortcut-free 2-regular cycles:
+      1) Keep n_prelude=2 unshared bottom layers so 1D induction heads can form cleanly.
+      2) Set fixed-point contraction fp_weight=0.0 AND warmup_loops=0 (Full BPTT, n_loops=8)
+         throughout Phase A (steps 1..1800) so the tied core is never penalized for moving
+         before multi-hop circuits grok; only enable randomized depth (wk in [0..4]) and
+         gentle contraction (fp_weight=0.01) in Phase B (steps 1801..2400).
+  baseline: >-
+    Exact same 2,400-step 21.61M Flat Prefix-LM checkpoint from PRE-NANO-016c
+    (runs/pre_nano_016c_flat_dense.safetensors, identical seed=42, batch size 64, and
+    red-teamed eval splits 9601..9604: ID 82.5% verdict / 90.4% node, OOD-Med 50.0%, OOD-Hard 50.0%).
+gates:
+  gate0_red_team_clean: "All 5 red-team attacks remain at 0.500 AUROC / 50.0% BFS on OOD-Med and OOD-Hard"
+  gate1_v3_id_grok: "8.35M v3 (n_prelude=2, n_core=1, fp=0 in Phase A) achieves >= 80.0% ID exact '=' verdict accuracy"
+  gate2_ood_depth_win: "8.35M v3 beats 21.61M Flat (50.0%) by >= +15.0 pp on OOD-Med (d=5..6) OR OOD-Hard (d=7..8) as K scales from 4 -> 24"
+  gate3_2opt_parallax_ood: "8.35M v3 beats 21.61M Flat on 2-Opt Topological Swap Text-PARALLAX OOD twins"
