@@ -1,0 +1,33 @@
+id: PRE-NANO-016d
+hypothesis: H-NANO-005
+title: "2-Layer Core (1 Loop = 1 Graph Hop) + Extended Full-BPTT Annealing on 100% Red-Teamed 2-Regular Cycles"
+date: "2026-12-28"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    PRE-NANO-016c proved two things on 100% shortcut-free 2-regular directed cycles
+    (all 5 red-team attacks at 0.500 / 50.0% chance):
+      1) 21.61M Flat Prefix-LM learns ID (d=2..4) to 82.5% verdict (90.4% node reachability,
+         loss 0.2203) in 2,400 steps, then collapses to 50.0% on OOD-Med (d=5..6) and OOD-Hard (d=7..8).
+      2) 8.35M v3 Looped Prefix-LM broke the 0.693 barren plateau with Full BPTT (loss -> 0.5774,
+         node acc -> 66.7%), but stalled at 1-hop because (a) n_core=1 forced both 1D symbol-matching
+         and local edge-forwarding into a single layer, and (b) stop_gradient warmup began at step 701
+         before multi-hop induction heads finished grokking (Flat needed 1,800+ full-BPTT steps).
+  architectural_fix: >-
+    Keep the EXACT SAME 8.35M parameter count (4 physical blocks, 2.59x smaller than 21.61M Flat)
+    by reallocating blocks from (n_prelude=2, n_core=1, n_coda=1) to (n_prelude=1, n_core=2, n_coda=1),
+    so each loop executes 2 transformer layers (Layer 1: symbol-match broadcast across shuffled edges;
+    Layer 2: local '>' edge-forward propagation -> 1 loop = 1 exact graph BFS hop!).
+  training_schedule: >-
+    Both 21.61M Flat and 8.35M v3 (n_core=2) train for 2,600 identical steps (bs=64, seed=42)
+    on L in {4,6,8} with dense per-node reachability supervision.
+    v3 uses Full BPTT (wk=0, n_loops=6 -> 12 core layers) for steps 1..1800 so multi-hop induction
+    heads fully grok, followed by randomized loop-depth annealing (wk in [0..4], n_loops=6 -> K_train
+    in [6..10]) for steps 1801..2600 with Tail EMA + fixed-point contraction loss (0.03 * fp).
+gates:
+  gate0_red_team_clean: "All 5 red-team attacks remain at 0.500 AUROC / 50.0% BFS on OOD-Med and OOD-Hard"
+  gate1_v3_id_grok: "8.35M v3 (n_core=2) achieves >= 85.0% exact '=' verdict accuracy on ID (d=2..4)"
+  gate2_ood_depth_win: "8.35M v3 beats 21.61M Flat by >= +15.0 pp on OOD-Med (d=5..6) OR OOD-Hard (d=7..8) exact '=' verdict accuracy as test-time loops K scale from 4 -> 24"
+  gate3_2opt_parallax_ood: "8.35M v3 beats 21.61M Flat on 2-Opt Topological Swap Text-PARALLAX OOD twins (both_correct_pair_acc and py_auroc)"
