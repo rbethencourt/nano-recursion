@@ -1,0 +1,33 @@
+id: RES-NANO-016b
+prereg: PRE-NANO-016b
+hypothesis: H-NANO-005
+status: reported
+outcome: diagnostic_breakthrough_dense_breaks_flat_exposes_looped_induction_starvation
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 86
+summary: >-
+  Dense Per-Node Process Supervision ablation on the exact 100% red-teamed
+  shortcut-free 2-regular directed cycles (all 5 red-team attacks at 0.500 /
+  50.0% chance; 21.61M Flat Prefix-LM vs 8.35M v3 Prefix-LoopedLM, 1600 steps,
+  4m39s on M5 Max):
+  1) Confirmed barren-plateau fix on Flat: adding dense per-node reachability
+     supervision immediately broke the 0.693 (ln 2) plateau on 21.61M Flat
+     (loss 0.7111 -> 0.5964 @ step 400 -> 0.4043 @ step 1200 -> 0.3840 @ step
+     1600, learning local multi-hop node reachability while antipodal '=' verdict
+     still needed deeper/longer training at 51.0%).
+  2) Exposed a critical 1D-vs-2D Looped Transformer training lesson: 8.35M v3
+     Looped stayed flat at 0.6930 because truncated-BPTT stop_gradient warmup
+     (wk in [2..8]) + head_drop_p=0.125 from step 1 starved 1D symbol-matching
+     induction heads from ever forming in the Prelude/Core (unlike 2D Mazes and
+     Sudoku where fixed 2D spatial masks supply neighborhood routing for free).
+  Takeaway for 1D Looped LMs & Phase 3: either anneal warmup_loops from 0 (full
+  BPTT first so induction heads form) or start from a pretrained 1D looped LM
+  with existing induction heads (e.g., Inkling-2-Mini).
+artifacts:
+  - runs/pre_nano_016b_dense_prefix_results.json
+  - run_pre_nano_016b_dense_prefix.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

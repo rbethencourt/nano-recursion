@@ -1,0 +1,38 @@
+id: PRE-NANO-015b
+hypothesis: H-NANO-005
+experiment: v3_looped_lm_redteamed_2regular_cycles
+risk_class: routine
+protocol:
+  red_team_fix_over_pre_015: >-
+    PRE-NANO-015 exposed an exact 1-hop degree shortcut in single-chain endpoint
+    queries (in_deg(n0)=0, out_deg(nk)=0). Here we replace single chains with
+    2-regular directed graphs (two disjoint directed cycles of length L each,
+    randomly shuffled edges) where EVERY node in EVERY instance has in_deg=1 and
+    out_deg=1 and identical r-hop local neighborhoods for all r < L//2!
+  automated_red_team_gate_before_training:
+    - Token-length classifier AUROC == 0.500
+    - Edge-count classifier AUROC == 0.500
+    - Node in-degree / out-degree classifier AUROC == 0.500
+    - 1-hop, 2-hop, and 3-hop BFS shortcut accuracy == 50.0% on OOD-Med (d=5..6) & OOD-Hard (d=7..9)
+    - Bag-of-edge-characters linear probe accuracy <= 54.0%
+  task: >-
+    Query `?u~v=` ("Are u and v in the same directed cycle?", Y/N, NO CoT scratchpad!):
+      - Train (ID): L in {4, 6, 8} (shortest cycle distance d = L//2 in {2, 3, 4} hops)
+      - Unseen OOD-Med: L in {10, 12} (d in {5, 6} hops)
+      - Unseen OOD-Hard: L in {14, 16} (d in {7, 8} hops)
+      - Text-PARALLAX 2-Opt Topological Swap Control: identical 2L nodes, identical 2L edges,
+        identical 2-regular degrees everywhere, differing ONLY by a 2-opt edge swap merging
+        two L-cycles into one 2L-cycle (flipping u~v from N to Y!).
+  models:
+    flat_baseline: "21.61M Flat 12-layer modded-nanogpt (U-Net skips + Smear + PolarExpressANVIL + WSD + EMA)"
+    v3_looped: "8.35M v3 LoopedNanoLM (2.59x smaller; RLT 2L Prelude + ARLoop W=4 + MUDD + Sparse Head Gates + Head-Dropout p=0.125 + PolarExpressANVIL + WSD + EMA)"
+  training: "2000 steps, bs=32, seq_len=160, seed=42 (20% TinyShakespeare prose + 80% 2-regular cycle reasoning)"
+  success_gates:
+    gate0_red_team_clean: "ALL 5 automated red-team shortcut attacks fail (chance ~50%)"
+    gate1_ood_win: "8.35M v3 Looped beats 2.59x larger 21.61M Flat by >= +10.0 pp on shortcut-free OOD-Med (d=5..6) OR OOD-Hard (d=7..8)"
+    gate2_monotonic_k: "OOD accuracy scales monotonically with test-time loops K (K=4 -> 8 -> 12 -> 16 -> 24)"
+    gate3_language_parity: "Real-text Val BPB within <= +0.08 BPB of 2.59x larger Flat"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

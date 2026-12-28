@@ -1,0 +1,34 @@
+id: RES-NANO-015b
+prereg: PRE-NANO-015b
+hypothesis: H-NANO-005
+status: reported
+outcome: red_team_pass_language_parity_and_causal_bottleneck_discovery
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 82
+summary: >-
+  Red-Teamed 100% Shortcut-Free 1D Causal 2-Regular Directed Cycles (all 5
+  automated red-team attacks defeated BEFORE training: len_AUROC=0.500,
+  edge_count_AUROC=0.500, deg_AUROC=0.500 across all 3 splits; 1/2/3-hop BFS =
+  50.0%/50.0%/50.0% on OOD-Med and OOD-Hard; bag-of-chars linear probe = 48.0-53.8%).
+  1) Gate 3 PASSED (Real Language Parity at 2.59x smaller size & faster training):
+     8.35M v3 LoopedNanoLM trained 2000 steps in 197.1s (vs 21.61M Flat 210.3s)
+     and matched 21.61M Flat to +0.0179 Val BPB on TinyShakespeare (2.1548 vs
+     2.1369) with zero deep-loop drift from K=8 through K=24 (2.1548 locked!).
+  2) Major Red-Team Architectural Discovery (Gate 1 honest negative):
+     Once the 1-hop degree shortcut of PRE-NANO-015 was eliminated, BOTH 21.61M
+     Flat Causal LM (50.0% ID/Med/Hard, 2-Opt PARALLAX AUROC=0.500) AND 8.35M
+     v3 Causal Looped LM (50.0% ID/Med/Hard, AUROC=0.496-0.515) collapsed to
+     exact random chance! Root cause: a strictly left-to-right causal mask blinds
+     earlier shuffled edge tokens to both later edges and the trailing query `?u~v=`,
+     making parallel multi-hop message passing across the prompt impossible and
+     forcing the entire search through a 1-token bottleneck. Directly motivates
+     PRE-NANO-016 (Prefix-LM bidirectional prompt mask on the identical red-teamed
+     2-regular cycles).
+artifacts:
+  - runs/pre_nano_015b_redteamed_v3_lm_results.json
+  - run_pre_nano_015b_redteamed_v3_lm.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

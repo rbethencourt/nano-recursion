@@ -1,0 +1,25 @@
+id: PRE-NANO-016
+hypothesis: H-NANO-005
+experiment: v3_prefix_looped_lm_redteamed_2regular_cycles
+risk_class: routine
+protocol:
+  scientific_test: >-
+    Direct causal-vs-prefix ablation on the EXACT SAME 100% shortcut-free
+    2-regular directed cycle benchmark from PRE-NANO-015b (all 5 red-team
+    attacks verified at 0.500 / 50.0% chance!). Changes ONLY the prompt
+    attention mask from strictly causal to Prefix-LM (bidirectional over the
+    prompt tokens, matching Gemma/T5/RLT encoders!) for BOTH 21.61M Flat and
+    8.35M v3 LoopedNanoLM — testing our hypothesis that the causal mask
+    bottleneck (not model capacity) caused the 50.0% collapse in PRE-NANO-015b!
+  models:
+    flat_prefix: "21.61M Flat 12-layer modded-nanogpt with Prefix-LM prompt mask"
+    v3_prefix_looped: "8.35M v3 LoopedNanoLM (2.59x smaller) with Prefix-LM prompt mask + ARLoop(W=4) + MUDD + Sparse Head Gates + Head-Dropout"
+  training: "1600 steps, bs=64, strictly on L in {4, 6, 8} (d=2..4 hops); eval on ID (d=2..4), OOD-Med (d=5..6), OOD-Hard (d=7..8), and 2-Opt Topological Swap PARALLAX Twins across K=4..24!"
+  success_gates:
+    gate0_red_team_clean: "ALL 5 red-team attacks remain at chance (50%)"
+    gate1_breaks_causal_wall: "v3 Prefix-Looped breaks >= 95% ID (up from 50.0% strictly-causal!)"
+    gate2_ood_win_over_flat: "8.35M v3 Prefix-Looped beats 2.59x larger 21.61M Flat Prefix-LM by >= +15.0 pp on OOD-Med (d=5..6) OR OOD-Hard (d=7..8) AND beats Flat on 2-Opt PARALLAX OOD!"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

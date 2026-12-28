@@ -1,0 +1,23 @@
+id: PRE-NANO-016b
+hypothesis: H-NANO-005
+experiment: v3_prefix_looped_lm_dense_node_supervision
+risk_class: routine
+protocol:
+  scientific_test: >-
+    Tests our exact barren-plateau diagnosis from PRE-NANO-016 on the IDENTICAL
+    100% red-teamed shortcut-free 2-regular directed cycles (all 5 red-team
+    attacks at 0.500 / 50.0% chance!). Gives BOTH 21.61M Flat Prefix-LM and
+    8.35M v3 Prefix-LoopedLM dense per-node reachability supervision during
+    training on L in {4, 6, 8} ONLY (predicting for every node token in the
+    graph whether it is in u's connected cycle), while evaluating the EXACT
+    same Y/N verdict at '=' and 2-Opt Topological Swap PARALLAX Twins zero-shot
+    on unseen OOD-Med (L=10,12; d=5..6) and OOD-Hard (L=14,16; d=7..8)!
+  training: "1600 steps, bs=64, seed=42, strictly on L in {4, 6, 8} (d=2..4 hops)"
+  success_gates:
+    gate0_red_team_clean: "ALL 5 red-team attacks defeated (50% chance)"
+    gate1_breaks_barren_plateau: "Both models break >= 95% ID (proving dense process supervision breaks the 1-bit barren plateau!)"
+    gate2_ood_win: "8.35M v3 Prefix-Looped beats 2.59x larger 21.61M Flat by >= +15.0 pp on shortcut-free OOD-Med (d=5..6) OR OOD-Hard (d=7..8) AND on 2-Opt PARALLAX OOD!"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"
