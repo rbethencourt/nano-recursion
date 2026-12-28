@@ -1,0 +1,26 @@
+id: PRE-NANO-016c
+hypothesis: H-NANO-005
+experiment: v3_prefix_looped_lm_bptt_first_induction_anneal
+risk_class: routine
+protocol:
+  scientific_test: >-
+    Tests our exact PRE-NANO-016b diagnosis on the IDENTICAL 100% red-teamed
+    shortcut-free 2-regular directed cycles (all 5 red-team attacks at 0.500 /
+    50.0% chance!). Changes ONLY the Looped training schedule:
+      - Phase A (steps 1..700): Full BPTT (warmup_loops=0, n_loops=6, head_drop_p=0.0)
+        so 1D symbol-matching induction heads form cleanly in Prelude+Core!
+      - Phase B (steps 701..2400): Anneal to truncated-BPTT fixed-point looping
+        (warmup_loops in [2..6], n_loops=6 -> K_train in [8..12]) for deep OOD
+        length extrapolation!
+    Both 21.61M Flat Prefix-LM and 8.35M v3 Prefix-LoopedLM train for 2400 steps
+    (bs=64, seed=42) on L in {4, 6, 8} (d=2..4 hops) with dense per-node
+    reachability supervision, and are evaluated zero-shot on ID (d=2..4),
+    OOD-Med (d=5..6), OOD-Hard (d=7..8), and 2-Opt PARALLAX across K=4..24!
+  success_gates:
+    gate0_red_team_clean: "ALL 5 red-team attacks defeated (0.500 / 50.0% chance)"
+    gate1_v3_breaks_plateau: "8.35M v3 Looped breaks the 0.693 barren plateau and reaches >= 85% ID exact '=' accuracy (up from 50.8% in PRE-NANO-016b!)"
+    gate2_ood_win: "8.35M v3 Looped beats 2.59x larger 21.61M Flat by >= +15.0 pp on shortcut-free OOD-Med (d=5..6) OR OOD-Hard (d=7..8) AND beats Flat on 2-Opt PARALLAX!"
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

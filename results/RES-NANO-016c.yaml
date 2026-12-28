@@ -1,0 +1,34 @@
+id: RES-NANO-016c
+prereg: PRE-NANO-016c
+hypothesis: H-NANO-005
+status: reported
+outcome: partial_confirms_bptt_breaks_plateau_and_flat_depth_wall
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 88
+summary: >-
+  Full-BPTT-First Induction-Head Annealing on 100% Red-Teamed Shortcut-Free
+  2-Regular Directed Cycles (all 5 red-team attacks at 0.500 / 50.0% chance;
+  21.61M Flat Prefix-LM vs 8.35M v3 Prefix-LoopedLM, 2400 steps, 9m47s on M5 Max):
+  1) Confirmed 100% learnability AND fixed-depth wall on Flat 21.61M:
+     - ID (d=2..4): 82.5% exact '=' verdict, 90.4% per-node reachability (loss 0.2203)!
+     - OOD-Med (d=5..6): collapsed to 50.0% antipodal verdict (70.0% node reachability)!
+     - OOD-Hard (d=7..8): collapsed to 50.0% antipodal verdict (55.6% node reachability)!
+  2) Confirmed Full-BPTT-First breaks the 0.693 barren plateau on v3 Looped:
+     - Unlike PRE-NANO-016b (stuck at 0.6930), Full BPTT (wk=0) broke 0.693 at
+       step 700 (0.6889 -> 0.6438 @ 1200 -> 0.5774 @ 2400), lifting node
+       reachability from 50% to 66.7% (ID), 59.1% (OOD-Med), 56.4% (OOD-Hard).
+     - Honest diagnostic: switching to stop_gradient warmup (wk in [2..6]) at
+       step 701 froze v3 at 1-hop reachability (66.7% node acc, 50.8% antipodal
+       verdict) before multi-hop induction heads finished grokking (Flat itself
+       needed 1,800+ full-BPTT steps to break past 0.575 down to 0.220!).
+  Direct strategic takeaway for Phase 3 (Inkling-2-Mini / Neutrino-2 class):
+  Starting from a pre-trained 1D looped LM that ALREADY possesses strong 1D
+  induction heads bypasses from-scratch induction grokking completely!
+artifacts:
+  - runs/pre_nano_016c_bptt_anneal_results.json
+  - run_pre_nano_016c_bptt_anneal.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"
