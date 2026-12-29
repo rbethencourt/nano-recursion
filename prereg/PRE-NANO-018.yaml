@@ -1,0 +1,30 @@
+id: PRE-NANO-018
+hypothesis: H-NANO-004
+title: "Neural-MRV Depth-1/2/3 Tree-of-Loops on Frozen 2.72M Sudoku v2 + PARALLAX (Zero Sudoku Rules, Zero Retraining)"
+date: "2026-12-28"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    PRE-NANO-014 showed that even depth-1 (2-branch) Top-2 Pivot Bifurcation on our
+    frozen 2.72M Looped v2+Surgery Sudoku model jumped BOTH_STALLED pairwise win from
+    36.9% -> 63.1% (+26.2 pp), pushed UNRES(218) past 0.80 AUROC (0.804), and boosted
+    UNRES(218) solves to 139/218 (63.8%) — strictly using the model's own softmax
+    (0 Sudoku rules, 0 retraining). However, PRE-NANO-014 branched on the HIGHEST-entropy
+    blank cell (where p1+p2 can be small, missing the true digit).
+  upgrade: >-
+    1) Replace Max-Entropy pivot with domain-agnostic Neural-MRV Pivot: among genuinely
+       undecided blank cells (top1_prob < 0.92), pick the cell maximizing (p1 + p2)
+       (sharpest binary neural fork!). Compare directly against Max-Entropy pivot at Depth 1.
+    2) Expand recursively to Depth 0 (1 branch), Depth 1 (2 branches), Depth 2 (4 branches),
+       and Depth 3 (8 branches) with adaptive convergence pruning (branches whose max blank
+       entropy < 0.02 stop expanding early!). Still 100% domain-agnostic: ZERO Sudoku rules,
+       ZERO constraint checks inside the tree search or uncertainty score!
+    3) Evaluate on BOTH:
+       - @DeepNeuron's exact 218 propagation-unresolved Hard PARALLAX pairs (clue_auroc=0.5000)
+       - Full 500 OOD-Hard (22-28 clue) Sudokus (vs 21.24M Flat 2.0% and single-pass v2 46.0%!)
+gates:
+  gate1_neural_mrv_beats_maxent: "Depth-1 Neural-MRV pivot beats Depth-1 Max-Entropy pivot on UNRES(218) solve rate and AUROC"
+  gate2_ood_hard_breakthrough: "Depth-3 Neural-MRV Tree-of-Loops lifts 2.72M exact solve rate on full OOD-Hard(500) to >= 70.0% (>= 35x Flat 2.0%) and UNRES(218) to >= 80.0%"
+  gate3_parallax_090_auroc: "Depth-3 Neural-MRV Tree-of-Loops reaches >= 0.900 AUROC and >= 88.0% pairwise win on UNRES(218), and >= 75.0% pairwise win on single-pass BOTH_STALLED"

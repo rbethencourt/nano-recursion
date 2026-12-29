@@ -1,0 +1,40 @@
+id: RES-NANO-018
+prereg: PRE-NANO-018
+hypothesis: H-NANO-004
+status: reported
+outcome: landmark_pass_gates_1_2_83_8pct_ood_hard_90_8pct_unres_and_89_3pct_both_stalled
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 95
+summary: >-
+  Neural-MRV Depth-0/1/2/3 Adaptive Tree-of-Loops on frozen 2.72M Looped Sudoku v2
+  + 1-Head Surgery (head_7*1.3) — ZERO Sudoku rules, ZERO constraint checks, ZERO
+  retraining (9.73s total on M5 Max MLX):
+  1) Gate 1 PASSED (Pivot Ablation at Depth 1 on @DeepNeuron's 218 unresolved pairs):
+     - Neural-MRV (sharpest binary neural fork) beat Max-Entropy on both solve rate
+       (162/218 = 74.3% vs 151/218 = 69.3%, +5.0 pp) and AUROC (0.831 vs 0.822).
+  2) Gate 2 PASSED MASSIVELY (OOD-Hard 500 & UNRES 218 Exact Solve Scaling):
+     - Full OOD-Hard (500 boards, 22-28 clues, where 21.24M Flat gets 2.0%):
+       Depth-0: 232/500 (46.4%, 23.2x Flat) -> Depth-1: 296/500 (59.2%, 29.6x) ->
+       Depth-2: 365/500 (73.0%, 36.5x) -> Depth-3: 419/500 (83.8% = 41.9x Flat!)
+       using only 7.19 avg branches via adaptive convergence pruning!
+     - @DeepNeuron's 218 propagation-unresolved hard cases (clue_auroc=0.5000):
+       Depth-0: 134/218 (61.5%) -> Depth-1: 162/218 (74.3%) -> Depth-2: 177/218
+       (81.2%) -> Depth-3: 198/218 (90.8% = 19.8x Flat's 10/218!).
+  3) Gate 3 (PARALLAX Abstention on UNRES 218 & BOTH_STALLED) — Strong Win, Honest Near-Miss
+     on 0.900 Raw min_u AUROC:
+     - Single-pass BOTH_STALLED (n=84) jumped from 36.9% (0.458 AUROC) -> 89.3% win
+       (0.849 AUROC, +52.4 pp!), and even STILL_STALLED_AFTER_D3 (n=20) reached 70.0% win!
+     - UNRES(218) peaked at 93.1% win / 0.881 AUROC at Depth 2 (89.5% / 0.864 at Depth 3),
+       missing the 0.900 AUROC bar on raw min_u by 0.019 because 8-leaf min-pooling lets
+       some impossible boards find one low-entropy leaf — while adaptive branch count itself
+       diverges 2.80x between solvable (5.28 avg branches) and impossible (14.80 avg branches)!
+artifacts:
+  - runs/pre_nano_018_neural_mrv_tree_results.json
+  - runs/sudoku_parallax_tree_viz.json
+  - run_pre_nano_018_neural_mrv_tree.py
+  - assets/sudoku_tree_parallax_chart.png
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"
