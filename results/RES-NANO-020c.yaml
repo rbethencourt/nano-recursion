@@ -1,0 +1,27 @@
+id: RES-NANO-020c
+prereg: PRE-NANO-020c
+hypothesis: H-NANO-006
+status: reported
+outcome: partial_100pct_id_and_17_5pct_ood_med_exposes_nyquist_T2_loop_gain_instability
+runs_attempted: 1
+runs_completed: 1
+cumulative_runs_attempted: 103
+summary: >-
+  Recursive Physics-Feedback Neural-MPC (2.50M Looped vs 21.29M Flat, 8.51x smaller,
+  40.6s train on M5 Max):
+  1) 2.50M Looped hit 100.0% exact soft landings on ID(T=16) across K=8..24
+     (K=1: 70.8% -> K=2: 96.2% -> K=4: 99.2% -> K=8..24: 100.0%, beating 21.29M
+     Flat's 95.0% by +5.0 pp) and 1.0000 AUROC on ID Physical PARALLAX!
+  2) Immediately jumped OOD-Med (T=22) from 0.2% -> 17.5% at K=2 (87.5x Flat!), then
+     oscillated downward at K=4..24 (14.5% -> 6.0% -> 2.8%) due to textbook Nyquist
+     loop-gain instability: raw meter errors x_T scale as T^2 (1.9x-3.1x higher gain
+     on T=22..28), causing fixed-step updates to overshoot! Fixed cleanly in
+     PRE-NANO-020d via dimensionally-invariant acceleration-unit feedback (x_T / (0.5*T_sec^2),
+     vx_T / T_sec) + normalized phase t/(T-1).
+artifacts:
+  - runs/pre_nano_020c_recursive_rocket_results.json
+  - run_pre_nano_020c_recursive_rocket.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

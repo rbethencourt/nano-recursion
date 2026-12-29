@@ -1,0 +1,28 @@
+id: PRE-NANO-020c
+hypothesis: H-NANO-006
+title: "Recursive Physics-Feedback Neural-MPC Rocket Lander (2.5M Looped vs 21.3M Flat) + Physical PARALLAX"
+date: "2026-12-28"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    PRE-NANO-020b proved that an 8.51x smaller 2.50M Looped planner already beats
+    21.29M Flat on ID(T=16) (96.8% vs 95.0%), while exposing that ANY open-loop
+    one-shot continuous controller fails on unseen longer horizons (T=22, T=28)
+    because tiny acceleration errors double-integrate into >0.6m touchdown misses.
+  architecture: >-
+    Recursive Physics-Feedback Neural-MPC (~2.5M Looped vs 21.3M Flat, 8.5x smaller):
+      - At each loop k = 1..K, the shared weight-tied Looped Core takes the current
+        candidate burn (ax^(k), ay^(k)), executes an exact vectorized differentiable
+        2D rollout (x_t, y_t, vx_t, vy_t, remaining_fuel_t, terminal pad miss), and
+        outputs a refined control update (ax^(k+1), ay^(k+1))!
+      - Trained strictly on short variable-horizon SOLVABLE flights T in {10,12,14,16}
+        (0 impossible flights, 0 crashes in training!) using K_train=6 loops.
+      - Evaluated zero-shot on unseen OOD-Med (T=22), unseen OOD-Hard (T=28), and
+        Exact Box-Matched Physical PARALLAX (1.12 vs 0.85 F_min_box, 0.0% impossible
+        landings!) across K = 1, 2, 4, 8, 12, 16, 24 loops!
+gates:
+  gate1_ood_landing_breakthrough: "2.5M Recursive Physics-Feedback Looped beats 21.3M Flat by >= +40.0 pp on unseen OOD-Med (T=22) AND >= +30.0 pp on unseen OOD-Hard (T=28)"
+  gate2_monotonic_test_time_loop_scaling: "OOD-Med & OOD-Hard exact soft-landing rates climb monotonically as test-time loops K scale from K=1 -> 2 -> 4 -> 8 -> 16"
+  gate3_pure_convergence_parallax: "Zero-shot Physical PARALLAX (1.12 vs 0.85 F_min_box, 0 impossible flights in train) achieves >= 0.95 AUROC using loop-convergence residual / control update norm"

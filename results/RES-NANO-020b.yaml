@@ -1,0 +1,29 @@
+id: RES-NANO-020b
+prereg: PRE-NANO-020b
+hypothesis: H-NANO-006
+status: reported
+outcome: partial_beats_flat_id_and_passes_exact_parallax_exposes_open_loop_drift
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 102
+summary: >-
+  Variable-horizon (T in {10,12,14,16}) open-loop Rocket Neural-MPC (2.50M Looped vs
+  21.29M Flat, 8.51x smaller, 2m37s on M5 Max):
+  1) 2.50M Looped beat 8.51x larger 21.29M Flat on ID(T=16) (96.8% at K=20 vs 95.0%
+     Flat) in 40% less training time (53.5s vs 89.0s), scaling monotonically across
+     K=4 (6.8%) -> K=8 (19.5%) -> K=12 (90.0%) -> K=16 (96.2%) -> K=20 (96.8%) with
+     minimal drift through K=48 (95.8%).
+  2) Gate 3 PASSED MASSIVELY on Exact Box-Matched Physical PARALLAX (1.12 vs 0.85
+     F_min_box; 0.0% impossible landings confirmed): 1.0000 AUROC (100% win) on ID
+     and 0.9925 AUROC (100% win) on OOD-Med (T=22).
+  3) Honest negative on open-loop OOD-Med (T=22: 1.2% vs 0.2% Flat) and OOD-Hard
+     (T=28: 0.5% vs 0.8%): open-loop 1-shot control prediction cannot correct small
+     acceleration errors that double-integrate across unseen horizons. Motivates
+     PRE-NANO-020c: Recursive Physics-Feedback Neural-MPC (iterative rollout refinement).
+artifacts:
+  - runs/pre_nano_020b_rocket_ood_results.json
+  - run_pre_nano_020b_rocket_ood.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

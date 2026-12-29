@@ -1,0 +1,23 @@
+id: PRE-NANO-020b
+hypothesis: H-NANO-006
+title: "Variable-Horizon Looped Neural-MPC Rocket Lander (2.50M vs 21.29M Flat) + Exact Box-Matched Physical PARALLAX"
+date: "2026-12-28"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  fixes_from_020: >-
+    1) Train BOTH 2.50M Looped (window_radius=1, 1 time-step per loop!) and 21.29M Flat
+       (8.51x larger, global 1D-RoPE) on VARIABLE horizons T in {10, 12, 14, 16} with
+       overlapping altitude/wind dynamics (y0 in [3.5, 11.0], x0 in [-4.5, 4.5], |w|<=0.70)
+       so neither model can memorize a single fixed T=16 index!
+    2) Test zero-shot horizon extrapolation on unseen OOD-Med (T=22, 1.38x) and OOD-Hard
+       (T=28, 1.75x) with reversing multi-frequency wind shear as test-time loops K scale
+       from K=4 -> 8 -> 12 -> 16 -> 24 -> 32 -> 48!
+    3) Exact box-matched Physical PARALLAX: compute F_min_box using the EXACT verifier
+       touchdown box (PAD_X_TOL=0.60, LAND_VX_TOL=0.45, LAND_VY_TOL=0.55) so F_0 < F_min_box
+       is 100% mathematically guaranteed 0.0% landable even at 0.90*F_min_box!
+gates:
+  gate1_ood_landing_win: "2.50M Looped beats 21.29M Flat by >= +20.0 pp exact soft-landing rate on unseen OOD-Med (T=22) OR OOD-Hard (T=28)"
+  gate2_monotonic_loop_scaling: "2.50M Looped exact soft-landing rate on OOD-Med climbs monotonically across K=8 -> 16 -> 24 -> 32"
+  gate3_exact_physical_parallax: "Zero-shot Physical PARALLAX (exact box-matched 1.12 vs 0.85 F_min_box, 0.0% impossible landings) achieves >= 0.90 AUROC on OOD-Med"

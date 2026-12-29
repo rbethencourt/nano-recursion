@@ -1,0 +1,30 @@
+id: RES-NANO-020
+prereg: PRE-NANO-020
+hypothesis: H-NANO-006
+status: reported
+outcome: partial_diagnostic_99_8pct_id_loop_wave_and_self_caught_fixed_T_overfit
+runs_attempted: 2
+runs_completed: 2
+cumulative_runs_attempted: 100
+summary: >-
+  Initial 2D Powered-Descent Rocket Neural-MPC benchmark (2.50M Looped vs 21.29M Flat,
+  8.51x smaller, 1m54s total on M5 Max, 4,800 exact HiGHS LP trajectories):
+  1) Exact ID proof of temporal wavefront recursion:
+     - 2.50M Looped jumped from 23.8% (K=4) -> 99.8% (K=8..48) on ID(T=16), matching
+       8.51x larger 21.29M Flat (99.8%) in half the training time (39s vs 68s) with
+       zero deep-loop drift all the way to K=48!
+  2) Honest negative on OOD-Med (T=24) & OOD-Hard (T=32): BOTH models got 0.0-0.5%
+     because training used ONLY a single fixed horizon T=16 (so is_end was always at
+     index 15) AND non-overlapping OOD altitude/offset ranges (y0: 4..8 vs 8.5..21).
+  3) Honest self-catch on Tight Physical PARALLAX (0.92 vs 1.08 F_min): LP solved
+     with 0.05 pad tolerance while verifier accepted 0.60, letting 0.92*F_min still
+     land 95.5% of the time; fixed in PRE-NANO-020b via exact box-matched F_min and
+     variable-horizon training T in {10, 12, 14, 16}.
+artifacts:
+  - runs/pre_nano_020_rocket_results.json
+  - run_pre_nano_020_rocket_lander.py
+  - rocket_physics.py
+provenance:
+  author: ryanbethencourt
+  ai_assistance: antigravity-gemini
+  date: "2026-12-28"

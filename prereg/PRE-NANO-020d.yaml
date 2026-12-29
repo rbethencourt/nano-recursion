@@ -1,0 +1,27 @@
+id: PRE-NANO-020d
+hypothesis: H-NANO-006
+title: "Dimensionally-Invariant Recursive Physics-Feedback Rocket MPC (2.50M Looped vs 21.29M Flat) + Physical PARALLAX"
+date: "2026-12-28"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    PRE-NANO-020c hit 100.0% on ID(T=16) and jumped OOD-Med(T=22) to 17.5% at K=2,
+    then exposed classic Nyquist T^2 loop-gain overshoot at K=4..24 because raw meter
+    errors x_T scale with T_sec^2 (1.9x-3.1x higher effective gain on T=22/28!).
+  fix: >-
+    Feed strictly DIMENSIONALLY-INVARIANT acceleration-unit feedback into the shared
+    2.50M Looped Core:
+      - err_ax_pos = x_T / (0.5 * T_sec^2), err_ax_vel = vx_T / T_sec  (exact m/s^2!)
+      - err_ay_pos = y_T / (0.5 * T_sec^2), err_ay_vel = vy_T / T_sec  (exact m/s^2!)
+      - Normalized flight phase t_frac = t / (T - 1) in [0, 1] (zero unseen position indices!)
+      - Damped residual control step (0.35 * tanh) + local conv1d + global phase attention
+      - Pure physics + gentle fuel/slew regularization (0.05 * l_lp) trained strictly on
+        solvable T in {10,12,14,16} (0 impossible flights in training!)
+    Evaluated zero-shot on ID(T=16), unseen OOD-Med(T=22), unseen OOD-Hard(T=28), and
+    unseen OOD-Extreme(T=36, 2.25x horizon!) + Exact Box-Matched Physical PARALLAX!
+gates:
+  gate1_ood_landing_breakthrough: "2.50M Looped beats 21.29M Flat (0.2% Med / 0.8% Hard) by >= +50.0 pp on OOD-Med (T=22) AND >= +40.0 pp on OOD-Hard (T=28)"
+  gate2_monotonic_test_time_loop_scaling: "OOD-Med & OOD-Hard exact soft-landing rates climb monotonically across K=1 -> 2 -> 4 -> 8 -> 16 with zero deep-loop collapse"
+  gate3_exact_physical_parallax: "Zero-shot Physical PARALLAX (1.12 vs 0.85 F_min_box, 0.0% landable impossible twins) achieves >= 0.95 AUROC on ID, OOD-Med, AND OOD-Hard"
