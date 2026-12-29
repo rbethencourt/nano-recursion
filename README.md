@@ -154,7 +154,33 @@ Every single training run attempted in this project is logged below — includin
 | **[PRE-NANO-017](results/RES-NANO-017.yaml)** *(Final 2×2 Corner: 2P+2C)* | **2L Prelude + 2L Core + 1L Coda** (near-zero `depth_mix`, `fp=0` through step `1,800`) on 2-regular cycles | **10.27M vs 21.61M** | **v3 (2P+2C):** `50.4%` ID (`51.0%` node, stuck at `0.6929`) | `50.0%` Med / `50.0%` Hard | — | `2-Opt PARALLAX`: `0.508` | **CLOSES 1D 2×2 MATRIX (HONEST NEGATIVE).** Proves 10–12 weight-tied 1D layers from random weights hit a `ln(2)` gradient-interference plateau on shortcut-free 1D graphs (unlike 2D grids & real prose), pointing to progressive unrolling or pre-trained induction circuits. |
 | **[PRE-NANO-018](results/RES-NANO-018.yaml)** *(Neural-MRV Tree-of-Loops)* | **Frozen `2.72M` Sudoku v2 + 1-Head Surgery + Depth-0..3 Neural-MRV Tree** (0 Sudoku rules, 0 retraining!) | **2.72M vs 21.24M *(7.8×)*** | — | **OOD-Hard(500): `83.8%` (`41.9×` Flat's `2.0%`!)** · **UNRES(218): `198/218` (`90.8%`!)** | `5.28` vs `14.80` branches (`2.80×` divergence!) | **`93.1%` win (`0.881` AUROC) D2** · **`BOTH_STALLED: 89.3%` (`+52.4 pp`!)** | **BLOCKBUSTER ZERO-RULE SCALING!** Purely reading the `2.72M` model's own softmax lifts OOD-Hard `46.4% → 83.8%` (`41.9×` Flat) and `BOTH_STALLED` `36.9% → 89.3%` (`70.0%` even on `STILL_STALLED`!), while impossible boards automatically burn `2.80×` more branches! |
 | **[PRE-NANO-019](results/RES-NANO-019.yaml)** *(`wsp_surgeon v2` Horizon Dial)* | **Zero-Retraining 3-Scalar Surgery** (`head_0=1.25, head_2=1.25, head_3∈[1→0]`) on pure-learned Maze & Sudoku v2 | **2.50M–2.72M** *(0 train!)* | **97.0%–99.0%** Maze / **97.0%** Sudoku | **Maze OOD-Hard(500): `0.0% → 100.0%` (`500/500`!)** · **Med-Held400: `100.0%`** · **Sudoku Held400: `40.2% → 46.5%`** | — | **129w Twins: `1.0000` Med & `1.0000` Hard!** (`0.9961` @ `head_3=0.10`) | **HISTORIC MECHANISTIC DISCOVERY!** Dialing ONE single horizon-cutoff head (`head_3: 1.00→0.05`) unlocks a **100.0% exact, `1.0000`-AUROC** algorithm that pure SGD/Muon had ALREADY learned inside `2.50M` weights! |
-| **[PRE-NANO-020..020d](results/RES-NANO-020d.yaml)** *(Continuous 2D Rocket Neural-MPC)* | **Dimensionally-Invariant Recursive Physics-Feedback Rocket Lander** (trained ONLY on solvable `T=10..16`, `44.1s`!) | **2.50M vs 21.29M *(8.51×)*** | **`100.0%`** (`400/400`, `K=8..24`) vs `95.0%` Flat | **OOD-Med(`T=22`): `99.0%` vs `0.2%` (`495×` Flat!)** · **OOD-Hard(`T=28`): `94.0%` vs `0.8%` (`117.5×` Flat!)** | `44.1s` vs `89.0s` (`2.0×` faster train) | **Exact Physical PARALLAX: `1.0000` ID / `1.0000` Med / `1.0000` Hard!** (`0` imp. in train) | **CONTINUOUS-CONTROL BREAKTHROUGH!** Dimensionally-invariant (`m/s²`) physics-feedback looping fixes Nyquist `T²` overshoot (`020c→020d`) and lands `99.0%` / `94.0%` on unseen wind-shear horizons while catching `100%` of LP-impossible low-fuel flights zero-shot! |
+| **[PRE-NANO-020..020d](results/RES-NANO-020d.yaml)** *(Continuous 2D Rocket Neural-MPC)* | **Dimensionally-Invariant Recursive Physics-Feedback Rocket Lander** (trained ONLY on solvable `T=10..16`, `44.1s`!) | **2.50M vs 21.29M *(8.51×)*** | **`100.0%`** (`400/400`, `K=8..24`) vs `95.0%` Flat | **OOD-Med(`T=22`): `99.0%` vs `0.25%` (`396×` Flat!)** · **OOD-Hard(`T=28`): `94.0%` vs `0.75%` (`125.3×` Flat!)** | `44.1s` vs `89.0s` (`2.0×` faster train) | **Exact Physical PARALLAX: `1.0000` ID / `1.0000` Med / `1.0000` Hard!** (`0` imp. in train) | **CONTINUOUS-CONTROL BREAKTHROUGH!** Dimensionally-invariant (`m/s²`) physics-feedback looping fixes Nyquist `T²` overshoot (`020c→020d`) and lands `99.0%` / `94.0%` on unseen wind-shear horizons while catching `100%` of LP-impossible low-fuel flights zero-shot! |
+
+---
+
+## Published Upstream Contributions to [`DeepNeuron/open-recursion`](https://github.com/DeepNeuron/open-recursion)
+
+All headline breakthroughs from this lab have been independently QC-verified (zero-dependency offline verifiers, exact SHA-256 digests, and `tools/validate.py` schema checks) and submitted upstream:
+
+1. **[PR #270 (MERGED)](https://github.com/DeepNeuron/open-recursion/pull/270)** — *Nano-Recursion v1 Mazes (`H-0046`, `PRE-0047..0050`, `RES-0046..0049`)*: `2.50M` Looped vs `21.28M` Flat (`60.0%` vs `6.0%` OOD-Med, `2.30×` adaptive speedup).
+2. **[PR #276 (OPEN)](https://github.com/DeepNeuron/open-recursion/pull/276)** — *Nano-Recursion v1.1 Hard 9×9 Sudoku (`H-0047`, `PRE-0051`, `RES-0050`)*: `31.8%` vs `2.0%` OOD-Hard (`15.9×` Flat) and `0.9537` zero-shot hidden-contradiction AUROC.
+3. **[PR #399 (OPEN)](https://github.com/DeepNeuron/open-recursion/pull/399)** — *Nano-Recursion v1.2 × PARALLAX Blind Scoring (`H-8601`, `PRE-8601`, `RES-8601`)*: Strict blind shuffled 436-board scoring on `@DeepNeuron`'s Lean-verified `v1.2/pairs.txt` (`203/218 = 93.1%` win / `0.881` AUROC at D2; `198/218` solved, `16/19` solved & `0.939` AUROC on Singles-19, `7/7` Hall-7, `6/6` Inter-6 at D3; `83.8%` = `41.9×` Flat on full OOD-Hard 500 with zero Sudoku rules!).
+<p align="center">
+  <img src="assets/sudoku_tree_parallax_chart.png" alt="PRE-NANO-018: Frozen 2.72M Looped Sudoku v2 + Neural-MRV Adaptive Tree-of-Loops" width="900"/>
+</p>
+
+4. **[PR #400 (OPEN)](https://github.com/DeepNeuron/open-recursion/pull/400)** — *Nano-Recursion v1.3 Zero-Retraining Horizon-Dial Surgery (`H-8602`, `PRE-8602`, `RES-8602`)*: Dialing ONE horizon-cutoff head (`core.0.head_3: 1.00 -> 0.05` with `head_0=head_2=1.25`, `0.98%` of weights, zero retraining) unlocks **`0.0% -> 100.0%` (`500/500`) OOD-Hard** and **`0.542 -> 1.0000` AUROC** on matched 129-wall Maze twins, plus lifts Sudoku v2 Held400 `40.25% -> 46.50%`.
+<p align="center">
+  <img src="assets/wsp_surgeon_v2_chart.png" alt="PRE-NANO-019: Single-Scalar Horizon-Cutoff Dial unlocking 100.0% OOD-Hard and 1.0000 matched twins" width="900"/>
+</p>
+
+5. **[PR #401 (OPEN)](https://github.com/DeepNeuron/open-recursion/pull/401)** — *Nano-Recursion v2 Continuous 2D Rocket Neural-MPC & Physical PARALLAX (`H-8603`, `PRE-8603`, `RES-8603`)*: `2.50M` Looped (`8.51×` smaller, `44.15s` train) lands **`100.0%` ID**, **`99.0%` (`396×` Flat's `0.25%`) OOD-Med**, **`94.0%` (`125.3×` Flat's `0.75%`) OOD-Hard**, and detects **`100%` (`1.0000` AUROC)** of LP-impossible low-fuel flights zero-shot.
+<p align="center">
+  <img src="assets/rocket_landing_demo.gif" alt="Real unseen T=28 wind-shear flight: 21.29M Flat crashes vs 2.50M Looped K=16 soft landing vs Physical PARALLAX zero-shot Abort" width="880"/>
+</p>
+<p align="center">
+  <img src="assets/rocket_mpc_chart.png" alt="PRE-NANO-020d 3-panel Rocket Neural-MPC chart" width="900"/>
+</p>
 
 ---
 
