@@ -25,15 +25,15 @@ William~Xingxu Chen, Alexi Gladstone, Zeyu~Michael Li, Heng Ji, and Yilun Du.
 
 \bibitem[{DeepNeuron Contributors}(2026)]{deepneuron2026openrecursion}
 {DeepNeuron Contributors}.
-\newblock Open recursion: Preregistered scientific protocols, parallax, and
-  agpi-zero.
+\newblock Open recursion: Preregistered scientific protocols, {PARALLAX}, and
+  {AGPI-Zero}.
 \newblock \url{https://github.com/DeepNeuron/open-recursion}, 2026.
 
 \bibitem[Elsayed et~al.(2026)Elsayed, Heakl, Shaker, Khan, and
   Khan]{mbzuai2026loopedwsp}
 Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, and Salman
   Khan.
-\newblock Looped weight-space programming: Llm-written transformers for long
+\newblock Looped weight-space programming: {LLM}-written transformers for long
   algorithmic reasoning.
 \newblock \emph{arXiv preprint arXiv:2612.41432}, 2026.
 
@@ -61,7 +61,8 @@ Benjamin Hoover, Hugh Blayney, and James C.~R. Whittington.
   Bernstein]{jordan2024modded}
 Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker
   Newhouse, and Jeremy Bernstein.
-\newblock modded-nanogpt: Speedrunning the nanogpt baseline with muon.
+\newblock \texttt{modded-nanogpt}: Speedrunning the {NanoGPT} baseline with
+  {Muon}.
 \newblock \url{https://github.com/KellerJordan/modded-nanogpt}, 2024.
 
 \bibitem[Liu et~al.(2026)Liu, Guo, Wang, Wang, and Wang]{liu2026rld}
