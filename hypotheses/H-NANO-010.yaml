@@ -1,0 +1,30 @@
+id: H-NANO-010
+title: "Verifier-Gated In-Place LoRA Test-Time Training (VG-TTT) Closes the Small-LLM Informal-to-Formal Gap and Unlocks Full-Twin Mechanical Resolution on Math-PARALLAX"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: active
+claim: >-
+  In RES-NANO-026, frozen Qwen3-4B understood 81.3% of Math-PARALLAX v0.1
+  propositions informally yet certified only 22.9% (11/48, 0/24 full twins) in
+  standalone zero-import Lean v4.37.1 due to an "Informal-to-Formal Gap".
+  Equipping the exact same 4B model with Verifier-Gated In-Place LoRA Test-Time
+  Training (VG-TTT: rank-8 MLX LoRA warmed on 10 tiny <=5 generic core Lean
+  idioms and then updated strictly on self-discovered Lean-kernel-verified
+  receipts from a disjoint 20-twin unlabeled stream, with ZERO ground-truth
+  labels and ZERO test-set leakage) and pairing it with our Dual-Sided
+  Recursive Prover-Refuter loop (<=4 Lean calls) will:
+    (a) dramatically outperform both PRE-NANO-026 frozen Dual-Sided (22.9%) and
+        a matched 5-shot prompted frozen control (zero LoRA updates) on the
+        exact same 48 held-out Math-PARALLAX v0.1 test propositions,
+    (b) outperform equal-budget VG-TTT One-Sided Prover by >= +20.0 pp total
+        certified accuracy (by mechanically refuting P_false where One-Sided
+        remains at 0%),
+    (c) unlock >= 10/24 (41.7%) full-twin mechanical resolution (BOTH P_true
+        PROVED and P_false REFUTED on the exact same minimal-edit twin), and
+    (d) preserve 0.0% soundness errors (0/48 false proofs or false refutations).
+falsification: >-
+  Falsified if (1) VG-TTT emits ANY unsound proof or refutation, OR (2) VG-TTT
+  Dual-Sided fails to beat the matched Frozen 5-Shot Dual-Sided control by
+  >= +15.0 pp total certified accuracy on the 48 held-out test propositions,
+  OR (3) VG-TTT Dual-Sided achieves < 8/24 full-twin mechanical resolution.

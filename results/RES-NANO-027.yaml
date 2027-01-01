@@ -1,0 +1,41 @@
+id: RES-NANO-027
+prereg: PRE-NANO-027
+hypothesis: H-NANO-010
+title: "Math-PARALLAX v0.2 (First Attempt): Frozen 5-Shot Jumps to 39.6% Certified (15/24 Refuted), While Aggressive 60-Step LoRA on 10 Tiny Seeds Catastrophically Overfits (0/38 Self-Play)"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+verdict: falsified_overfit_ablation
+summary: >-
+  Honest negative result on aggressive small-seed LoRA warmup, paired with a
+  strong positive finding on Frozen 5-Shot Dual-Sided prompting:
+  (1) Arm A (Frozen 5-Shot Dual-Sided Qwen3-4B, <=4 Lean calls, ZERO weight
+  updates) jumped from 22.9% (11/48 in RES-NANO-026) to 39.6% (19/48)
+  Lean-certified accuracy at 0/48 soundness errors — achieving 100% certified
+  refutation on quadratic_completion (6/6), two_var_sum_of_squares (4/4), and
+  perfect_square_barrier (5/5), plus 4/5 modular_quadratic_residue proofs.
+  (2) Diagnostics exposed an unclosed-fence extraction bug on truncated
+  generations (causing P_true algebra proofs to leak a backtick into Lean even
+  when the model found the exact completed square).
+  (3) VG-TTT Iteration 0 (60 gradient steps @ lr=1.5e-4 across 8 LoRA layers
+  on only 10 tiny <=5 examples, stripping in-context examples) catastrophically
+  overfit, collapsing Iteration 1 self-play to 0/38 verified receipts. Run was
+  halted before redundant Arm B/C inference and redesigned cleanly in
+  PRE-NANO-027b (fixing the fence parser across all arms, bootstrapping self-
+  play directly from Frozen 5-Shot with zero warmup overfitting, and applying
+  gentle lr=3e-5 25-step LoRA TTT).
+artifacts:
+  - math_parallax/run_v0_2_vg_ttt.py
+  - math_parallax/v0_2_vg_ttt/arm_a_frozen_5shot.json
+metrics:
+  arm_a_frozen_5shot_proved: "4/24"
+  arm_a_frozen_5shot_refuted: "15/24"
+  arm_a_frozen_5shot_total_certified: "19/48 (39.6%)"
+  arm_a_soundness_errors: 0
+  iter0_overfit_lora_stream_receipts: "0/38"
+gates:
+  gate1_zero_soundness_error: true
+  gate2_beat_frozen_5shot_control: false
+  gate3_beat_vgttt_one_sided: false
+  gate4_full_twin_resolution: false
+  gate5_self_play_bootstrapping: false

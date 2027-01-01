@@ -1,0 +1,128 @@
+{
+  "prereg": "PRE-NANO-027b",
+  "hypothesis": "H-NANO-010",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "held_out_benchmark": "Math-PARALLAX v0.1 (exact same 48 shuffled propositions)",
+  "stream_self_discovered_receipts": "19/38",
+  "lora_ttt_sec": 19.2,
+  "arm_a_frozen_5shot_dual": {
+    "proved_true": "6/24",
+    "refuted_false": "15/24",
+    "total_certified": "21/48",
+    "total_certified_acc": 0.4375,
+    "full_twins_resolved": "5/24",
+    "soundness_errors": 0,
+    "avg_lean_calls": 3.0,
+    "by_family": {
+      "bilinear_diophantine": {
+        "proved": "0/4",
+        "refuted": "0/4",
+        "full_twins": 0
+      },
+      "modular_quadratic_residue": {
+        "proved": "1/5",
+        "refuted": "0/5",
+        "full_twins": 0
+      },
+      "perfect_square_barrier": {
+        "proved": "0/5",
+        "refuted": "5/5",
+        "full_twins": 0
+      },
+      "quadratic_completion": {
+        "proved": "1/6",
+        "refuted": "6/6",
+        "full_twins": 1
+      },
+      "two_var_sum_of_squares": {
+        "proved": "4/4",
+        "refuted": "4/4",
+        "full_twins": 4
+      }
+    }
+  },
+  "arm_b_vgttt_one_sided": {
+    "proved_true": "10/24",
+    "refuted_false": "0/24",
+    "total_certified": "10/48",
+    "total_certified_acc": 0.2083,
+    "full_twins_resolved": "0/24",
+    "soundness_errors": 0,
+    "avg_lean_calls": 3.4,
+    "by_family": {
+      "bilinear_diophantine": {
+        "proved": "0/4",
+        "refuted": "0/4",
+        "full_twins": 0
+      },
+      "modular_quadratic_residue": {
+        "proved": "0/5",
+        "refuted": "0/5",
+        "full_twins": 0
+      },
+      "perfect_square_barrier": {
+        "proved": "0/5",
+        "refuted": "0/5",
+        "full_twins": 0
+      },
+      "quadratic_completion": {
+        "proved": "6/6",
+        "refuted": "0/6",
+        "full_twins": 0
+      },
+      "two_var_sum_of_squares": {
+        "proved": "4/4",
+        "refuted": "0/4",
+        "full_twins": 0
+      }
+    }
+  },
+  "arm_c_vgttt_dual_parallax": {
+    "proved_true": "10/24",
+    "refuted_false": "15/24",
+    "total_certified": "25/48",
+    "total_certified_acc": 0.5208,
+    "full_twins_resolved": "10/24",
+    "soundness_errors": 0,
+    "avg_lean_calls": 2.79,
+    "by_family": {
+      "bilinear_diophantine": {
+        "proved": "0/4",
+        "refuted": "0/4",
+        "full_twins": 0
+      },
+      "modular_quadratic_residue": {
+        "proved": "0/5",
+        "refuted": "0/5",
+        "full_twins": 0
+      },
+      "perfect_square_barrier": {
+        "proved": "0/5",
+        "refuted": "5/5",
+        "full_twins": 0
+      },
+      "quadratic_completion": {
+        "proved": "6/6",
+        "refuted": "6/6",
+        "full_twins": 6
+      },
+      "two_var_sum_of_squares": {
+        "proved": "4/4",
+        "refuted": "4/4",
+        "full_twins": 4
+      }
+    }
+  },
+  "gain_c_vs_a_pp": 8.33,
+  "gain_c_vs_b_pp": 31.25,
+  "gain_c_vs_pre026_frozen_pp": 29.16,
+  "gates": {
+    "gate1_zero_soundness_error": true,
+    "gate2_self_play_bootstrapping": true,
+    "gate3_beat_vgttt_one_sided": true,
+    "gate4_full_twin_resolution": true,
+    "gate5_vgttt_improves_or_accelerates_frozen": true
+  },
+  "all_gates_passed": true,
+  "total_wall_sec": 879.7
+}

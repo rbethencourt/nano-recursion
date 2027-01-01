@@ -1,0 +1,22 @@
+id: PRE-NANO-027
+hypothesis: H-NANO-010
+title: "Math-PARALLAX v0.2: Verifier-Gated In-Place LoRA TTT vs Frozen 5-Shot Prompting and Equal-Budget One-Sided Prover on Frozen 48-Proposition Held-Out Test Split"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  held_out_test: "math_parallax/math_parallax_v0_1.json (EXACT same 24 minimal-edit twins = 48 standalone zero-import Lean v4.37.1 propositions from PRE-NANO-026, shuffled with seed=42; 100% disjoint from stream and toy seeds)"
+  unlabeled_stream: "20 disjoint minimal-edit twins (40 propositions) with disjoint roots, pairs, Diophantine tuples, and primes (100% stall omega, grind, decide, and |x|<=50 brute force). ZERO ground-truth labels exposed; ONLY Lean v4.37.1 kernel pass/fail gates replay buffer admission."
+  toy_syntax_seeds: "10 tiny (constants <= 5) generic standalone Lean v4.37.1 core idiom examples (5 proof + 5 refutation) teaching zero-import syntax (`sq_nonneg`, `grind`, `decide`, `Int.mul_le_mul`). Identical 10 examples provided to BOTH Arm A (Frozen 5-Shot Prompted) and VG-TTT warmup."
+  model: "mlx-community/Qwen3-4B-Instruct-2507-4bit (rank-8 MLX LoRA on top 8 layers, --mask-prompt, AdamW)"
+  arms_on_held_out_48:
+    arm_a_frozen_5shot_dual: "Frozen Qwen3-4B + identical 10 tiny syntax idioms in prompt, Dual-Sided Prover-Refuter (<=4 Lean calls, ZERO weight updates)."
+    arm_b_vgttt_one_sided: "VG-TTT LoRA Qwen3-4B, One-Sided Recursive Lean Prover ONLY (<=4 Lean calls)."
+    arm_c_vgttt_dual_parallax: "VG-TTT LoRA Qwen3-4B, Dual-Sided Recursive Prover-Refuter + PARALLAX Retraction (<=4 Lean calls — EXACT SAME max budget)."
+gates:
+  gate1_zero_soundness_error: "0/48 soundness errors across all Lean-verified arms"
+  gate2_beat_frozen_5shot_control: "Arm C (VG-TTT Dual-Sided) beats Arm A (Frozen 5-Shot Dual-Sided) by >= +15.0 pp total certified accuracy on the 48 held-out test propositions"
+  gate3_beat_vgttt_one_sided: "Arm C (VG-TTT Dual-Sided) beats Arm B (VG-TTT One-Sided) by >= +20.0 pp total certified accuracy under identical <=4 Lean-call budget"
+  gate4_full_twin_resolution: "Arm C achieves >= 10/24 (41.7%) full-twin mechanical resolution (BOTH P_true PROVED and P_false REFUTED on the exact same minimal-edit twin)"
+  gate5_self_play_bootstrapping: "Online unlabeled stream self-play (zero labels) discovers >= 15 Lean-verified receipts that feed into the Iteration-2 LoRA TTT update"

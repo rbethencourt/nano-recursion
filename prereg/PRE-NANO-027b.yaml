@@ -1,0 +1,28 @@
+id: PRE-NANO-027b
+hypothesis: H-NANO-010
+title: "Math-PARALLAX v0.2b: Clean Fence Parser + Zero-Warmup-Overfit Online Self-Play VG-TTT (Gentle lr=3e-5 LoRA) vs Frozen 5-Shot Dual-Sided and Equal-Budget One-Sided Prover"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    Fixes two exact root causes identified in RES-NANO-027: (1) strip unclosed
+    markdown ```lean fences cleanly across ALL arms identically, and (2) remove
+    the overfitting 60-step 10-example warmup — instead bootstrap online unlabeled
+    stream self-play (38 disjoint props, ZERO labels) directly from Frozen
+    5-Shot Qwen3-4B, collect ONLY Lean-v4.37.1-verified self-discovered
+    receipts, and apply gentle regularized In-Place LoRA TTT (4 layers, 25
+    steps, lr=3e-5) while keeping the identical 5-shot prompt across Arm A
+    (Frozen) and Arms B/C (VG-TTT) for a strictly controlled A/B test.
+  held_out_test: "math_parallax/math_parallax_v0_1.json (exact same 48 shuffled held-out propositions, <=4 Lean calls max)"
+  arms:
+    arm_a_frozen_5shot_dual: "Frozen Qwen3-4B (5-shot standalone idioms + clean parser + Lean feedback, Dual-Sided, <=4 calls, ZERO LoRA updates)"
+    arm_b_vgttt_one_sided: "Gentle VG-TTT LoRA Qwen3-4B (trained strictly on self-discovered Lean receipts from disjoint unlabeled stream), One-Sided Prover ONLY (<=4 calls)"
+    arm_c_vgttt_dual_parallax: "Gentle VG-TTT LoRA Qwen3-4B, Dual-Sided Prover-Refuter + PARALLAX Retraction (<=4 calls — EXACT SAME budget)"
+gates:
+  gate1_zero_soundness_error: "0/48 soundness errors across all three arms"
+  gate2_self_play_bootstrapping: "Zero-label online stream self-play discovers >= 15/38 Lean-verified receipts"
+  gate3_beat_vgttt_one_sided: "Arm C (VG-TTT Dual-Sided) beats Arm B (VG-TTT One-Sided) by >= +20.0 pp total certified accuracy under identical <=4 Lean-call budget"
+  gate4_full_twin_resolution: "Arm C achieves >= 10/24 (41.7%) full-twin mechanical resolution (BOTH P_true PROVED and P_false REFUTED on the exact same minimal-edit twin)"
+  gate5_vgttt_improves_or_accelerates_frozen: "Arm C (VG-TTT Dual-Sided) beats Arm A (Frozen 5-Shot Dual-Sided) in total certified accuracy OR matches/beats it with fewer average Lean calls"

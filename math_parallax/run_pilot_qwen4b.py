@@ -52,9 +52,15 @@ LEAN_PREAMBLE = (
 
 def extract_tactic_body(raw: str) -> str:
     """Extract Lean tactic body from model output cleanly without breaking Lean indentation."""
-    # Prefer the LAST fenced ```lean ... ``` or ``` ... ``` block (models often quote the statement in an earlier block)
+    # Prefer the LAST fenced ```lean ... ``` or ``` ... ``` block; ALSO handle unclosed ```lean fences!
     blocks = re.findall(r"```(?:lean4?|lean)?\s*\n(.*?)```", raw, flags=re.S | re.I)
-    text = blocks[-1] if blocks else raw
+    if blocks:
+        text = blocks[-1]
+    else:
+        m_open = re.search(r"```(?:lean4?|lean)?\s*\n(.*)$", raw, flags=re.S | re.I)
+        text = m_open.group(1) if m_open else raw
+    # Strip any stray backtick fence lines
+    text = "\n".join(ln for ln in text.splitlines() if not ln.strip().startswith("```"))
     # Drop any leading `import ...` lines
     lines_raw = [ln for ln in text.splitlines() if not ln.strip().startswith("import ")]
     text = "\n".join(lines_raw).lstrip("\n\r")

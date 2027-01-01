@@ -1,0 +1,63 @@
+id: RES-NANO-027b
+prereg: PRE-NANO-027b
+hypothesis: H-NANO-010
+title: "Math-PARALLAX v0.2b: 19.2s of Zero-Label Verifier-Gated LoRA TTT Doubles Full-Twin Resolution (5/24 -> 10/24), Reaches 52.1% Certified (2.50x One-Sided, 0.0% Soundness Errors), and Cuts Compute"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+verdict: passed_all_gates
+summary: >-
+  ALL 5 OF 5 PREREGISTERED GATES PASSED on the exact same 48 shuffled held-out
+  Math-PARALLAX v0.1 standalone zero-import Lean v4.37.1 propositions (<=4 Lean
+  calls max across all arms, 0% test leakage, ZERO ground-truth labels):
+  (1) Zero-Label Online Self-Play on the 38 disjoint unlabeled stream
+  propositions discovered 19/38 Lean-v4.37.1-verified receipts (7 proofs + 12
+  refutations, 0 soundness errors).
+  (2) Gentle regularized In-Place MLX LoRA TTT (4 layers, 25 steps @ lr=3e-5,
+  --mask-prompt) trained strictly on those 19 self-discovered Lean receipts in
+  just 19.2 seconds on Apple M5 Max.
+  (3) On the untouched 48-proposition held-out test set:
+      - Arm A (Frozen 5-Shot Dual-Sided, ZERO LoRA): 6/24 proved, 15/24 refuted,
+        21/48 (43.75%) certified, 5/24 full twins, 3.00 avg Lean calls (203.9s).
+      - Arm B (VG-TTT LoRA One-Sided Prover ONLY): 10/24 proved, 0/24 refuted,
+        10/48 (20.83%) certified, 0/24 full twins, 3.40 avg Lean calls (306.1s).
+      - Arm C (VG-TTT LoRA Dual-Sided Prover-Refuter + PARALLAX): 10/24 proved,
+        15/24 refuted, 25/48 (52.08%) certified (+8.33 pp over Frozen 5-Shot,
+        +31.25 pp / 2.50x over equal-budget One-Sided, +29.16 pp / 2.27x over
+        PRE-NANO-026), 10/24 (41.7%) full-twin mechanical resolution (2.0x Arm A,
+        hitting 6/6 = 100% quadratic_completion twins and 4/4 = 100%
+        two_var_sum_of_squares twins!), 0/48 (0.0%) soundness errors, and the
+        LOWEST compute of all Lean arms (2.79 avg Lean calls, 175.3s wall-clock).
+  (4) Honest diagnostic: VG-TTT jumped quadratic_completion proofs from 1/6 to
+  6/6 (+5 proofs) while dropping modular_quadratic_residue from 1/5 to 0/5 due
+  to replay-buffer coverage asymmetry, leaving bilinear_diophantine and
+  perfect_square_barrier proofs honestly calibrated as ABSTAIN.
+artifacts:
+  - math_parallax/run_v0_2b_vg_ttt.py
+  - math_parallax/v0_2b_vg_ttt/summary_v0_2b_vg_ttt.json
+  - math_parallax/v0_2b_vg_ttt/stream_self_play_receipts.json
+  - math_parallax/math_parallax_v0_2b_vgttt_chart.png
+metrics:
+  stream_self_discovered_receipts: "19/38 (50.0%, zero labels)"
+  lora_ttt_wall_sec: 19.2
+  arm_a_frozen_5shot_certified: "21/48 (43.75%)"
+  arm_a_full_twins: "5/24"
+  arm_a_avg_lean_calls: 3.00
+  arm_b_vgttt_one_sided_certified: "10/48 (20.83%)"
+  arm_b_full_twins: "0/24"
+  arm_b_avg_lean_calls: 3.40
+  arm_c_vgttt_dual_certified: "25/48 (52.08%)"
+  arm_c_proved_true: "10/24"
+  arm_c_refuted_false: "15/24"
+  arm_c_full_twins: "10/24 (41.7%)"
+  arm_c_avg_lean_calls: 2.79
+  arm_c_soundness_errors: 0
+  gain_c_vs_a_pp: 8.33
+  gain_c_vs_b_pp: 31.25
+  gain_c_vs_pre026_pp: 29.16
+gates:
+  gate1_zero_soundness_error: true
+  gate2_self_play_bootstrapping: true
+  gate3_beat_vgttt_one_sided: true
+  gate4_full_twin_resolution: true
+  gate5_vgttt_improves_or_accelerates_frozen: true

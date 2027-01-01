@@ -1,0 +1,116 @@
+[
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 x y : Int, x * x - 124 * x + y * y - 148 * y + 9320 > 0)",
+    "proof": "  intro h\n  have h0 := h 62 74\n  omega",
+    "uid": "st_sos2_03_F"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 n : Int, n * n \u2260 5041)",
+    "proof": "  intro h\n  have h0 := h 71\n  omega",
+    "uid": "st_psq_03_F"
+  },
+  {
+    "mode": "PROVE",
+    "statement": "\u2200 x y : Int, x * x - 150 * x + y * y - 162 * y + 12187 > 0",
+    "proof": "  intro x y\n  have hx := sq_nonneg (x - 75)\n  have hy := sq_nonneg (y - 81)\n  have ex : (x - 75) * (x - 75) = x * x - 150 * x + 5625 := by grind\n  have ey : (y - 81) * (y - 81) = y * y - 162 * y + 6561 := by grind\n  have h : x * x - 150 * x + y * y - 162 * y + 12187 = (x - 75) * (x - 75) + (y - 81) * (y - 81) + 12187 - 5625 - 6561 := by grind\n  omega",
+    "uid": "st_sos2_04_T"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 x y : Int, x * x - 104 * x + y * y - 116 * y + 6068 > 0)",
+    "proof": "  intro h\n  have h0 := h 52 58\n  omega",
+    "uid": "st_sos2_01_F"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 n : Int, n * n - 188 * n + 8836 > 0)",
+    "proof": "  intro h\n  have h0 := h 94\n  omega",
+    "uid": "st_sq_05_F"
+  },
+  {
+    "mode": "PROVE",
+    "statement": "\u2200 x y : Int, x * x - 124 * x + y * y - 148 * y + 9321 > 0",
+    "proof": "  intro x y\n  have hx := sq_nonneg (x - 62)\n  have hy := sq_nonneg (y - 74)\n  have ex : (x - 62) * (x - 62) = x * x - 124 * x + 3844 := by grind\n  have ey : (y - 74) * (y - 74) = y * y - 148 * y + 5476 := by grind\n  have h : x * x - 124 * x + y * y - 148 * y + 9321 = (x - 62) * (x - 62) + (y - 74) * (y - 74) + 9321 - 3844 - 5476 := by grind\n  omega",
+    "uid": "st_sos2_03_T"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 x y : Int, x * x - 110 * x + y * y - 126 * y + 6994 > 0)",
+    "proof": "  intro h\n  have h0 := h 55 63\n  omega",
+    "uid": "st_sos2_02_F"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 n : Int, n * n - 154 * n + 5929 > 0)",
+    "proof": "  intro h\n  have h0 := h 77\n  omega",
+    "uid": "st_sq_04_F"
+  },
+  {
+    "mode": "PROVE",
+    "statement": "\u2200 x y : Int, 4 * x * x - 20 * x * y + 25 * y * y - 716 * x + 1790 * y + 32042 > 0",
+    "proof": "  intro x y\n  have h := sq_nonneg (2 * x - 5 * y - 179)\n  have ex : (2 * x - 5 * y - 179) * (2 * x - 5 * y - 179) = 4 * x * x - 20 * x * y + 25 * y * y - 716 * x + 1790 * y + 32041 := by grind\n  omega",
+    "uid": "st_bilin_03_T"
+  },
+  {
+    "mode": "PROVE",
+    "statement": "\u2200 n : Int, n * n - 136 * n + 4625 > 0",
+    "proof": "  intro n\n  have h := sq_nonneg (n - 68)\n  have eq : n * n - 136 * n + 4625 = (n - 68) * (n - 68) + 4625 - 4624 := by grind\n  have hpos : (n - 68) * (n - 68) \u2265 0 := sq_nonneg (n - 68)\n  omega",
+    "uid": "st_sq_03_T"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 n : Int, n * n \u2260 4489)",
+    "proof": "  intro h\n  have h0 := h 67\n  omega",
+    "uid": "st_psq_02_F"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 n : Int, n * n - 104 * n + 2704 > 0)",
+    "proof": "  intro h\n  have h0 := h 52\n  omega",
+    "uid": "st_sq_01_F"
+  },
+  {
+    "mode": "PROVE",
+    "statement": "\u2200 x y : Int, x * x - 104 * x + y * y - 116 * y + 6069 > 0",
+    "proof": "  intro x y\n  have hx := sq_nonneg (x - 52)\n  have hy := sq_nonneg (y - 58)\n  have ex : (x - 52) * (x - 52) = x * x - 104 * x + 2704 := by grind\n  have ey : (y - 58) * (y - 58) = y * y - 116 * y + 3364 := by grind\n  have h : x * x - 104 * x + y * y - 116 * y + 6069 = (x - 52) * (x - 52) + (y - 58) * (y - 58) + 6069 - 2704 - 3364 := by grind\n  omega",
+    "uid": "st_sos2_01_T"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 n : Int, n * n \u2260 2916)",
+    "proof": "  intro h\n  have h0 := h 54\n  omega",
+    "uid": "st_psq_01_F"
+  },
+  {
+    "mode": "PROVE",
+    "statement": "\u2200 n : Int, n * n - 118 * n + 3482 > 0",
+    "proof": "  intro n\n  have h := sq_nonneg (n - 59)\n  have eq : n * n - 118 * n + 3482 = (n - 59) * (n - 59) + 3482 - 3481 := by\n    rw [Int.mul_sub, Int.sub_mul] at h\n    grind\n  omega",
+    "uid": "st_sq_02_T"
+  },
+  {
+    "mode": "PROVE",
+    "statement": "\u2200 n : Int, n * n - 154 * n + 5930 > 0",
+    "proof": "  intro n\n  have h := sq_nonneg (n - 77)\n  have eq : n * n - 154 * n + 5930 = (n - 77) * (n - 77) + 1 := by grind\n  have hpos : (n - 77) * (n - 77) + 1 > 0 := by omega\n  omega",
+    "uid": "st_sq_04_T"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 n : Int, n * n - 136 * n + 4624 > 0)",
+    "proof": "  intro h\n  have h0 := h 68\n  omega",
+    "uid": "st_sq_03_F"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 x y : Int, x * x - 150 * x + y * y - 162 * y + 12186 > 0)",
+    "proof": "  intro h\n  have h0 := h 75 81\n  omega",
+    "uid": "st_sos2_04_F"
+  },
+  {
+    "mode": "REFUTE",
+    "statement": "\u00ac (\u2200 n : Int, n * n - 118 * n + 3481 > 0)",
+    "proof": "  intro h\n  have h0 := h 59\n  omega",
+    "uid": "st_sq_02_F"
+  }
+]
