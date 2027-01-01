@@ -1,0 +1,36 @@
+id: PRE-NANO-022
+hypothesis: H-NANO-008
+title: "Nano-Recursion Phase 2 (Titans-Loop): Parameter-Matched Per-Problem Fast-Weight Scratchpad (DeltaNet/Titans) Across 2D Rocket MPC & Hard 9x9 Sudoku"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    AGPI-Zero 011 proved mathematically that when private internal state is
+    scarce, externalizing state into a small writable medium outperforms
+    expanding private capacity. In our fixed-weight looped models, all
+    intermediate deductions collide inside one hidden tensor h_k, causing
+    late-loop drift on Rocket MPC (OOD-Hard dipped 94.0%@K=2 -> 89.75%@K=24)
+    and capping single-pass Sudoku OOD-Hard at 43.4%-46.0%. PRE-NANO-022 tests
+    a bounded Delta-rule fast-weight scratchpad M_k (4x32x32, reset to 0 per
+    problem) in parameter-matched (~2.5M Rocket, ~2.7M Sudoku) looped models.
+  tracks:
+    track1_rocket_mpc: >-
+      TitansDimInvariantRocketMPC (~2.56M, matched to PRE-NANO-020d 2.50M),
+      trained strictly on solvable T in {10,12,14,16} (1200 steps, batch=64,
+      seed=42, identical to PRE-NANO-020d). Evaluated on ID(T=16), OOD-Med(T=22),
+      OOD-Hard(T=28) across K=1,2,4,8,16,24 + Exact Box-Matched Physical PARALLAX
+      + Causal Zero-Write Ablation (M_k=0 at inference).
+    track2_sudoku_single_pass: >-
+      TitansLoopedSudoku (~2.73M, matched to v2 2.72M), trained strictly on
+      runs/sudoku_splits_v1.npz['train'] (24,000 solvable 32-44 clue puzzles,
+      2000 steps, batch=64, seed=42, identical to PRE-NANO-009 v2). Evaluated
+      purely single-pass (D0, ZERO search) on ID(500), OOD-Hard(500) across
+      K=8..64, blind 436-board v1.2 PARALLAX (including Memory Surprise ||delta||
+      probe!), and Causal Zero-Write Ablation (M_k=0 at inference).
+gates:
+  gate1_rocket_deep_loop_cure: "Titans-Loop Rocket MPC beats PRE-NANO-020d at K=24 on OOD-Hard (89.75%) by >= +3.0 pp (>= 92.75% @K=24, with <= 2.0 pp peak-to-K24 drop) AND maintains >= 0.995 Physical PARALLAX AUROC on ID, OOD-Med, and OOD-Hard"
+  gate2_sudoku_single_pass_gain: "Titans-Loop Sudoku (~2.73M) beats parameter-matched v2 (43.4% OOD-Hard D0) by >= +3.0 pp (>= 46.4%) AND improves blind v1.2 single-pass solving over v2 (122/218)"
+  gate3_causal_scratchpad_usage: "Ablating M_k=0 at inference causes a clear performance drop (>= 2.0 pp on OOD-Hard in at least one domain), proving the trained network actively reads and writes its fast-weight scratchpad"
+  gate4_surprise_parallax_signal: "Pure Test-Time Memory Surprise ||delta_K|| achieves above-chance blind PARALLAX discrimination (> 0.65 AUROC on blind v1.2 All-218 or > 0.70 AUROC on Rocket Physical PARALLAX)"

@@ -1,0 +1,27 @@
+id: H-NANO-008
+title: "Externalized Per-Problem Fast-Weight Scratchpad (Titans-Loop) Improves Deep-Loop Stability and OOD Generalization Across Physics Control and Logic (Neural Test of AGPI-Zero 011)"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: active
+claim: >-
+  Inspired by AGPI-Zero 011 (The Geometry of Externalized Intelligence) and
+  Titans/DeltaNet (arXiv:2501.00663, 2512.24695), equipping a parameter-matched
+  (~2.5M-2.7M) looped transformer with a per-problem writable fast-weight
+  associative scratchpad M_k (4x32x32, initialized to zero per problem and
+  updated on every loop step via exact Delta-rule surprise gradient descent
+  M_k = beta*M_{k-1} + (1/T) k^T (eta * (v - k M_{k-1}))):
+    (a) cures the K=2->K=24 deep-loop settling dip of PRE-NANO-020d Rocket MPC
+        (achieving strictly monotonic or higher late-K OOD-Hard landing rate
+        while preserving 1.0000 Physical PARALLAX),
+    (b) improves single-pass (D0, zero search) OOD-Hard 9x9 Sudoku solving and
+        blind v1.2 twin ranking over parameter-matched fixed-weight v2 (2.72M),
+        with memory surprise ||v - k M|| acting as a zero-rule PARALLAX probe, and
+    (c) shows a measurable causal drop when M_k is ablated to zero at test time
+        on the identical trained checkpoint (proving the model actively writes
+        and reads externalized test-time state).
+falsification: >-
+  Falsified if (1) Titans-Loop Rocket MPC fails to beat PRE-NANO-020d's K=24
+  OOD-Hard landing rate (89.75%) or degrades Physical PARALLAX below 0.99, OR
+  (2) Titans-Loop Sudoku fails to beat parameter-matched v2 (43.4% OOD-Hard D0),
+  OR (3) ablating M_k=0 at inference causes zero accuracy drop across both domains.
