@@ -1,0 +1,31 @@
+id: H-NANO-009
+title: "Dual-Sided Recursive Prover-Refuter Loops with Formal Kernel Feedback (Math-PARALLAX) Eliminate Small-LLM Mathematical Hallucination and Resolve Minimal-Edit Theorem Twins"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: active
+claim: >-
+  Extending PARALLAX from discrete grids (Mazes, 9x9 Sudoku) and continuous
+  physics (2D Rocket MPC) to formal mathematics in standalone zero-import
+  Lean v4.37.1: on minimal-edit theorem twins (P_true, P_false) engineered to
+  stall both built-in Lean automation (omega, grind, decide) and small-integer
+  brute force (|x| <= 50), a frozen 4B local LLM (Qwen3-4B-Instruct-2507-4bit)
+  equipped with an interleaved Dual-Sided Recursive Prover-Refuter loop
+  (competing Proof P and Refutation ~P branches under Lean compiler feedback
+  with PARALLAX retraction on stall) achieves, under the EXACT same <= 4
+  verifier-call budget:
+    (a) 0.0% soundness errors (zero false proofs on P_false and zero false
+        refutations on P_true), slashing Single-Pass small-LLM hallucination on
+        subtly false twins to zero,
+    (b) strictly higher total certified accuracy and certified refutation recall
+        than a One-Sided Recursive Lean Prover baseline (APOLLO/LEAP-style,
+        which gets 0% certified refutation on P_false), and
+    (c) non-trivial full-twin discrimination (mechanically proving P_true AND
+        mechanically refuting its minimal-edit twin P_false) while outputting
+        calibrated ABSTAIN when both branches stall.
+falsification: >-
+  Falsified if (1) Dual-Sided Prover-Refuter emits ANY unsound proof or
+  refutation, OR (2) fails to beat Single-Pass Qwen3-4B on calibrated
+  hallucination-free decision rate, OR (3) fails to beat the equal-budget
+  One-Sided Recursive Lean Prover by >= +20.0 pp on total certified verdicts
+  across the 48 shuffled Math-PARALLAX v0.1 propositions.

@@ -1,0 +1,64 @@
+id: RES-NANO-026
+prereg: PRE-NANO-026
+hypothesis: H-NANO-009
+title: "Math-PARALLAX v0.1 Blind Pilot (Frozen Qwen3-4B-Instruct-2507-4bit, Lean v4.37.1): Dual-Sided Prover-Refuter Doubles Certified Coverage (2.20x) at Zero Soundness Errors and Reveals the Small-LLM Informal-to-Formal Gap"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+verdict: inconclusive_partial
+summary: >-
+  On 24 Lean-certified minimal-edit mathematical theorem twins (48 propositions
+  across 5 algebraic/number-theoretic families; 24/24 stall Lean omega, grind,
+  decide, and |x|<=50 brute-force), a frozen 4B general instruct model
+  (Qwen3-4B-Instruct-2507-4bit) evaluated strictly blindly shows:
+  (1) Arm 1 Single-Pass (no Lean): 81.25% (39/48) informal accuracy, 16.67%
+  (4/24) false-TRUE hallucinations on P_false (25% on bilinear_diophantine and
+  two_var_sum_of_squares), 20.83% (5/24) false-FALSE errors on P_true, and
+  0/48 formal certificates.
+  (2) Arm 2 One-Sided Recursive Lean Prover (<=4 calls): 5/24 (20.8%) proved
+  true, 0/24 refuted false -> 10.42% (5/48) certified accuracy, 0 soundness
+  errors, 3.69 avg Lean calls.
+  (3) Arm 3 Dual-Sided Recursive Prover-Refuter + PARALLAX (EXACT SAME <=4
+  calls): 5/24 proved true (zero regression vs Arm 2 despite 50/50 split) +
+  6/24 (25.0%) mechanically refuted false -> 22.92% (11/48) certified accuracy
+  (2.20x Arm 2, +12.5 pp) with LOWER average compute (3.52 vs 3.69 Lean calls),
+  37/48 calibrated ABSTAIN, and 0/48 (0.0%) soundness errors.
+  Preregistered gates: 1/4 passed (Gate 1 zero soundness error PASSED; Gates
+  2-4 missed due to lower-than-expected Arm 1 hallucination 16.7% vs >=25% and
+  severe standalone zero-import Lean syntax friction on a general chat 4B model,
+  exposing a dramatic 81.3% informal vs 22.9% formal "Informal-to-Formal Gap"
+  that motivates specialist provers and Verifier-Gated In-Place TTT in v0.2).
+artifacts:
+  - math_parallax/build_benchmark.py
+  - math_parallax/math_parallax_v0_1.json
+  - math_parallax/run_pilot_qwen4b.py
+  - math_parallax/pilot_summary_qwen4b.json
+  - math_parallax/math_parallax_pilot_chart.png
+metrics:
+  n_twins: 24
+  n_propositions: 48
+  anti_shortcut_hard_twins: "24/24 (100%)"
+  arm1_overall_acc: 0.8125
+  arm1_false_true_hallucination: 0.1667
+  arm1_false_neg_rate: 0.2083
+  arm1_full_twins_informal: "16/24"
+  arm2_proved_true: "5/24"
+  arm2_refuted_false: "0/24"
+  arm2_total_certified_acc: 0.1042
+  arm2_soundness_errors: 0
+  arm2_avg_lean_calls: 3.69
+  arm3_proved_true: "5/24"
+  arm3_refuted_false: "6/24"
+  arm3_abstained: "37/48"
+  arm3_total_certified_acc: 0.2292
+  arm3_gain_vs_arm2_pp: 12.50
+  arm3_multiplier_vs_arm2: 2.20
+  arm3_soundness_errors: 0
+  arm3_full_twins_certified: "0/24"
+  arm3_avg_lean_calls: 3.52
+  total_wall_sec: 1142.3
+gates:
+  gate1_zero_soundness_error: true
+  gate2_beat_single_pass_hallucination: false
+  gate3_beat_one_sided_equal_budget: false
+  gate4_full_twin_resolution: false

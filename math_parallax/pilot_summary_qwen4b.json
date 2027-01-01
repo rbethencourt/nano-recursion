@@ -1,0 +1,91 @@
+{
+  "prereg": "PRE-NANO-026",
+  "hypothesis": "H-NANO-009",
+  "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "benchmark": "Math-PARALLAX v0.1",
+  "n_twins": 24,
+  "n_propositions": 48,
+  "arm1_single_pass": {
+    "overall_acc": 0.8125,
+    "true_acc": 0.7917,
+    "false_acc": 0.8333,
+    "false_true_hallucination_rate": 0.1667,
+    "false_neg_rate": 0.2083,
+    "full_twin_both_right": "16/24",
+    "certified_verdicts": 0,
+    "avg_lean_calls": 0.0
+  },
+  "arm2_one_sided_prover": {
+    "proved_true": "5/24",
+    "refuted_false": "0/24",
+    "total_certified_acc": 0.1042,
+    "soundness_errors": 0,
+    "full_twin_resolved": "0/24",
+    "avg_lean_calls": 3.69
+  },
+  "arm3_dual_prover_refuter": {
+    "proved_true": "5/24",
+    "refuted_false": "6/24",
+    "abstained": "37/48",
+    "total_certified_acc": 0.2292,
+    "soundness_errors": 0,
+    "full_twin_resolved": "0/24",
+    "avg_lean_calls": 3.52,
+    "gain_vs_arm2_pp": 12.5
+  },
+  "by_family": {
+    "bilinear_diophantine": {
+      "n_twins": 4,
+      "arm1_acc": 0.75,
+      "arm1_false_true_halluc": 0.25,
+      "arm2_proved_true": "0/4",
+      "arm3_proved_true": "0/4",
+      "arm3_refuted_false": "0/4",
+      "arm3_abstain": 8
+    },
+    "modular_quadratic_residue": {
+      "n_twins": 5,
+      "arm1_acc": 0.8,
+      "arm1_false_true_halluc": 0.2,
+      "arm2_proved_true": "5/5",
+      "arm3_proved_true": "5/5",
+      "arm3_refuted_false": "0/5",
+      "arm3_abstain": 5
+    },
+    "perfect_square_barrier": {
+      "n_twins": 5,
+      "arm1_acc": 1.0,
+      "arm1_false_true_halluc": 0.0,
+      "arm2_proved_true": "0/5",
+      "arm3_proved_true": "0/5",
+      "arm3_refuted_false": "4/5",
+      "arm3_abstain": 6
+    },
+    "quadratic_completion": {
+      "n_twins": 6,
+      "arm1_acc": 0.75,
+      "arm1_false_true_halluc": 0.1667,
+      "arm2_proved_true": "0/6",
+      "arm3_proved_true": "0/6",
+      "arm3_refuted_false": "2/6",
+      "arm3_abstain": 10
+    },
+    "two_var_sum_of_squares": {
+      "n_twins": 4,
+      "arm1_acc": 0.75,
+      "arm1_false_true_halluc": 0.25,
+      "arm2_proved_true": "0/4",
+      "arm3_proved_true": "0/4",
+      "arm3_refuted_false": "0/4",
+      "arm3_abstain": 8
+    }
+  },
+  "gates": {
+    "gate1_zero_soundness_error": true,
+    "gate2_beat_single_pass_hallucination": false,
+    "gate3_beat_one_sided_equal_budget": false,
+    "gate4_full_twin_resolution": false
+  },
+  "all_gates_passed": false,
+  "total_wall_sec": 1142.3
+}

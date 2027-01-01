@@ -1,0 +1,20 @@
+id: PRE-NANO-026
+hypothesis: H-NANO-009
+title: "Math-PARALLAX v0.1 Blind Pilot: Frozen Qwen3-4B Single-Pass vs One-Sided Recursive Prover vs Equal-Budget Dual-Sided Recursive Prover-Refuter (Lean v4.37.1)"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  benchmark: "math_parallax/math_parallax_v0_1.json (24 minimal-edit twins = 48 standalone zero-import Lean v4.37.1 propositions across 5 nonlinear algebraic/number-theoretic families; 100% stall omega, grind, decide, and |x|<=50 brute-force)"
+  model: "mlx-community/Qwen3-4B-Instruct-2507-4bit (local Apple Silicon MLX, greedy/low-temp deterministic decoding, zero finetuning)"
+  blinding: "All 48 propositions shuffled with fixed seed=42; zero ground-truth labels and zero family tags passed to any arm; exact theorem header injected by harness; sorry/axiom/admit/unsafe strictly forbidden."
+  arms:
+    arm1_single_pass: "Single-Pass Qwen3-4B (1 LLM call, 0 Lean calls): predicts TRUE/FALSE + confidence 0..100."
+    arm2_one_sided_prover: "One-Sided Recursive Lean Prover (<= 4 LLM calls, <= 4 Lean calls): up to 4 proof-repair rounds on P with Lean compiler error feedback; outputs PROVED or UNKNOWN."
+    arm3_dual_prover_refuter: "Dual-Sided Recursive Prover-Refuter + PARALLAX Retraction (<= 4 LLM calls, <= 4 Lean calls — EXACT SAME max budget as Arm 2): interleaved Proof P (rounds 1,3) and Refutation ¬P (rounds 2,4) with Lean compiler error feedback; halts immediately on first Lean-verified receipt (PROVED or REFUTED), else outputs calibrated UNKNOWN/ABSTAIN."
+gates:
+  gate1_zero_soundness_error: "Arm 3 emits 0 false PROVED on P_false (0/24) and 0 false REFUTED on P_true (0/24)"
+  gate2_beat_single_pass_hallucination: "Arm 1 Single-Pass commits >= 25% false-TRUE hallucination on P_false (confirming the benchmark fools a 4B LLM without formal recursion), while Arm 3 reduces false claims to 0.0%"
+  gate3_beat_one_sided_equal_budget: "Under identical <= 4 verifier-call budget, Arm 3 achieves >= +20.0 pp higher total Lean-certified accuracy than Arm 2 One-Sided Prover AND >= 50% certified refutation on P_false (vs 0% for Arm 2)"
+  gate4_full_twin_resolution: "Arm 3 achieves >= 8/24 (33.3%) full-twin mechanical resolution (BOTH P_true PROVED and P_false REFUTED on the exact same minimal-edit twin)"
