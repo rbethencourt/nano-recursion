@@ -1,0 +1,47 @@
+{
+  "maze_flat_21.3M": {
+    "params": 21277069,
+    "gflops_per_item": 10.488,
+    "ms_per_item_bs64": 2.353
+  },
+  "maze_loop_2.50M_K16": {
+    "params": 2498561,
+    "gflops_per_item": 7.303,
+    "ms_per_item_bs64": 2.671
+  },
+  "maze_loop_2.50M_K64": {
+    "params": 2498561,
+    "gflops_per_item": 26.778,
+    "ms_per_item_bs64": 9.917
+  },
+  "sudoku_flat_21.2M": {
+    "params": 21240981,
+    "gflops_per_item": 3.561,
+    "ms_per_item_bs64": 0.726
+  },
+  "sudoku_v2_2.72M_K48": {
+    "params": 2720569,
+    "gflops_per_item": 6.706,
+    "ms_per_item_bs64": 3.36
+  },
+  "sudoku_v3a_2.66M_K48": {
+    "params": 2655799,
+    "gflops_per_item": 5.222,
+    "ms_per_item_bs64": 3.704
+  },
+  "sudoku_titans_2.85M_K64_M0": {
+    "params": 2853954,
+    "gflops_per_item": 8.852,
+    "ms_per_item_bs64": 4.599
+  },
+  "rocket_flat_21.3M_T28": {
+    "params": 21290610,
+    "gflops_per_item": 1.204,
+    "ms_per_item_bs64": 0.417
+  },
+  "rocket_titans_2.64M_K16_T28": {
+    "params": 2636579,
+    "gflops_per_item": 2.152,
+    "ms_per_item_bs64": 1.515
+  }
+}

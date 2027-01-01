@@ -1,0 +1,21 @@
+id: PRE-NANO-025
+hypothesis: H-NANO-004
+title: "3-Seed Replication of the Attention-Head Horizon-Dial Discovery (15x15 Mazes, seeds 42, 123, 777, Zero Retraining)"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    In PR #400 (seed=42), silencing a single attention head (core.0.head_3)
+    on a frozen 2.50M looped maze checkpoint lifted untouched OOD-Hard (L=30..50)
+    from 0.0% to 100.0% (500/500) and matched 129-wall twins from 0.542 to
+    1.0000 AUROC with zero retraining. PRE-NANO-025 trains two independent fresh
+    seeds (123 and 777) with identical PRE-NANO-004 hyperparameters (1200 steps,
+    batch=64, solvable L<=16 only) and runs strict leak-free Probe100 -> untouched
+    Held400 / Hard500 single-head sensitivity probing + 1-to-3 scalar head-gain
+    surgery to test whether emergent horizon-suppressor heads replicate across seeds.
+gates:
+  gate1_suppressor_head_emergence: "In >= 2 of 3 seeds (42, 123, 777), silencing a single attention head on Probe100 lifts OOD-Med accuracy by >= +10.0 pp without retraining"
+  gate2_3seed_ood_hard_unlock: "3-seed mean untouched OOD-Hard (L=30..50) rises from <= 5.0% baseline to >= 75.0% via zero-retraining scalar head-gain surgery (<= 3% of weights) while preserving >= 99.0% ID"
+  gate3_3seed_129w_twins: "3-seed mean matched 129-wall OOD-Hard twin AUROC rises from ~0.50 baseline to >= 0.85"

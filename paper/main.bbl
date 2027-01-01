@@ -1,0 +1,84 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Behrouz et~al.(2025{\natexlab{a}})Behrouz, Razaviyayn, Zhong, and
+  Mirrokni]{behrouz2025nested}
+Ali Behrouz, Meisam Razaviyayn, Peilin Zhong, and Vahab Mirrokni.
+\newblock Nested learning: The illusion of deep learning architectures.
+\newblock \emph{arXiv preprint arXiv:2512.24695}, 2025{\natexlab{a}}.
+
+\bibitem[Behrouz et~al.(2025{\natexlab{b}})Behrouz, Zhong, and
+  Mirrokni]{behrouz2025titans}
+Ali Behrouz, Peilin Zhong, and Vahab Mirrokni.
+\newblock Titans: Learning to memorize at test time.
+\newblock \emph{arXiv preprint arXiv:2501.00663}, 2025{\natexlab{b}}.
+
+\bibitem[Chen et~al.(2026)Chen, Gladstone, Li, Ji, and Du]{chen2026ebr}
+William~Xingxu Chen, Alexi Gladstone, Zeyu~Michael Li, Heng Ji, and Yilun Du.
+\newblock Energy-based reasoners: Your recurrent reasoner should be an
+  energy-based model.
+\newblock \emph{arXiv preprint arXiv:2611.08977}, 2026.
+
+\bibitem[{DeepNeuron Contributors}(2026)]{deepneuron2026openrecursion}
+{DeepNeuron Contributors}.
+\newblock Open recursion: Preregistered scientific protocols, parallax, and
+  agpi-zero.
+\newblock \url{https://github.com/DeepNeuron/open-recursion}, 2026.
+
+\bibitem[Elsayed et~al.(2026)Elsayed, Heakl, Shaker, Khan, and
+  Khan]{mbzuai2026loopedwsp}
+Abdelrahman Elsayed, Ahmed Heakl, Abdelrahman Shaker, Fahad Khan, and Salman
+  Khan.
+\newblock Looped weight-space programming: Llm-written transformers for long
+  algorithmic reasoning.
+\newblock \emph{arXiv preprint arXiv:2612.41432}, 2026.
+
+\bibitem[Geiping et~al.(2025)Geiping, McLeish, Jain, Kirchenbauer, Singh,
+  Bartoldson, Kailkhura, Bhatele, and Goldstein]{geiping2025scaling}
+Jonas Geiping, Sean McLeish, Neel Jain, John Kirchenbauer, Siddharth Singh,
+  Brian~R. Bartoldson, Bhavya Kailkhura, Abhinav Bhatele, and Tom Goldstein.
+\newblock Scaling up test-time compute with latent reasoning: A recurrent depth
+  approach.
+\newblock \emph{arXiv preprint arXiv:2502.05171}, 2025.
+
+\bibitem[Giannou et~al.(2023)Giannou, Rajput, Sohn, Lee, Lee, and
+  Papailiopoulos]{giannou2023looped}
+Angeliki Giannou, Shashank Rajput, Jy-yong Sohn, Kangwook Lee, Jason~D. Lee,
+  and Dimitris Papailiopoulos.
+\newblock Looped transformers as programmable computers.
+\newblock \emph{arXiv preprint arXiv:2301.13196}, 2023.
+
+\bibitem[Hoover et~al.(2026)Hoover, Blayney, and Whittington]{hoover2026cram}
+Benjamin Hoover, Hugh Blayney, and James C.~R. Whittington.
+\newblock Classical energies learn to reason 1,000x faster than looped models.
+\newblock \emph{arXiv preprint arXiv:2611.17309}, 2026.
+
+\bibitem[Jordan et~al.(2024)Jordan, Jin, Boza, You, Cesista, Newhouse, and
+  Bernstein]{jordan2024modded}
+Keller Jordan, Yuchen Jin, Vlado Boza, Jiacheng You, Franz Cesista, Laker
+  Newhouse, and Jeremy Bernstein.
+\newblock modded-nanogpt: Speedrunning the nanogpt baseline with muon.
+\newblock \url{https://github.com/KellerJordan/modded-nanogpt}, 2024.
+
+\bibitem[Liu et~al.(2026)Liu, Guo, Wang, Wang, and Wang]{liu2026rld}
+Jizhihui Liu, Mingyue Guo, Jinpeng Wang, Lu~Wang, and Yaowei Wang.
+\newblock Rectifying latent dynamics inside looped transformers.
+\newblock \emph{arXiv preprint arXiv:2611.37814}, 2026.
+
+\bibitem[Wang et~al.(2026)Wang, Yu, Ren, Wei, Jing, and Tao]{wang2026taps}
+Boyuan Wang, Chengyao Yu, Jiaxi Ren, Hongxin Wei, Bingyi Jing, and Yuxin Tao.
+\newblock Scheduling recursive reasoning in looped transformers.
+\newblock \emph{arXiv preprint arXiv:2609.36653}, 2026.
+
+\bibitem[Yuan et~al.(2026)Yuan, Jin, Yu, Kuang, Yu, Dong, and
+  Wang]{yuan2026relat}
+Xiaopeng Yuan, Haibo Jin, Ye~Yu, Peng Kuang, Lijun Yu, Yushun Dong, and Haohan
+  Wang.
+\newblock Can test-time reconstruction close the loop on latent reasoning?
+\newblock \emph{arXiv preprint arXiv:2606.06252}, 2026.
+
+\end{thebibliography}
