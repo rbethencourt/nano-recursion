@@ -1,0 +1,41 @@
+id: RES-NANO-021c
+prereg_id: PRE-NANO-021c
+hypothesis: H-NANO-007
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+outcome: inconclusive
+summary: >-
+  Adding our 100.0000%-F1 zero-rule learned E_theta verifier to pure Neural-MRV
+  tree search PASSED Gate 1 cleanly (v3c_v2s_E scaled strictly monotonically
+  from D0->D4: 134->203/218 solved, 0.7737->0.9369 AUROC, completely curing
+  PR #399's D2->D3 collapse with 0/218 false zero-energy hits on impossible
+  twins), lifted ID(D2) to 99.6% (1.07 avg branches) and OOD-Hard to 87.8%,
+  and lifted v3a D3 to 95.9% All-218 wins, 18/19 Singles-19 solved, 7/7 Hall-7,
+  and 6/6 Inter-6. However, Gates 2-4 failed due to one clear scoring-scale bug
+  exposed by Hall-7 source 52 (solved=True in 1 branch, E_hard=0.0000, yet
+  0.50*E_soft added +4.08 from pre-argmax blur, causing a false loss against
+  its impossible twin at 2.63!) and because unpruned top-2 branching stopped at
+  87.8% OOD-Hard / 203/218 v1.2. Directly motivates PRE-NANO-021d: clean
+  E_hard-priority scoring (Arm A) + Learned-J_pos zero-energy masking (Arm B).
+metrics:
+  total_sec: 30.13
+  v3c_v3a_id_d2: 0.996
+  v3c_v3a_ood_d4_polish: 0.868
+  v3c_v2s_ood_d4_polish: 0.878
+  v3c_v3a_d3_all218_solved: 197
+  v3c_v3a_d3_all218_win_rate: 0.9587
+  v3c_v3a_d3_all218_auroc: 0.9189
+  v3c_v3a_d3_singles19_solved: 18
+  v3c_v3a_d3_singles19_auroc: 0.9086
+  v3c_v2s_d4_all218_solved: 203
+  v3c_v2s_d4_all218_auroc: 0.9369
+  imp_zero_energy_fp: 0
+gates:
+  gate1_monotonic_depth_no_d3_collapse: true
+  gate2_ood_hard_sota: false
+  gate3_blind_v1_2_solve_sota: false
+  gate4_blind_parallax_sota: false
+  all_pass: false
+artifacts:
+  - runs/pre_nano_021c_v3c_results.json

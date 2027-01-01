@@ -1,0 +1,49 @@
+id: PRE-NANO-021b
+hypothesis: H-NANO-007
+title: "Nano-Recursion v3b: 100%-F1 Learned Energy + Neural-Warm-Started Asynchronous Boltzmann/Gibbs Relaxation (Zero Rules)"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    PRE-NANO-021 proved that a zero-mask 729x729 energy matrix J_pos discovers
+    the Sudoku constraint manifold purely from solvable solutions (98.3% F1,
+    100.0% precision; 100.000% F1 with 1e-5 L2), but synchronous neural-loop
+    updates damped stochastic exploration and caused 2-cycle peer oscillation
+    (48.6% OOD-Hard). Inspired directly by CRAM (arXiv:2611.17309) asynchronous
+    single-variable energy relaxation, PRE-NANO-021b pairs our 2.66M v3a neural
+    core warm-start with pure asynchronous Boltzmann/Gibbs coordinate energy
+    descent (and parallel tempering / conflict-guided single-cell updates) on
+    the 100%-F1 purely learned J_pos matrix — ZERO hardcoded Sudoku rules,
+    ZERO MRV/unit-propagation code, ZERO backtracking trees!
+  architecture_and_inference:
+    learned_energy: >-
+      100%-rule-free J_pos (729x729, ZERO peer mask) trained 1200 steps on
+      runs/sudoku_splits_v1.npz['train'] valid solutions vs 1/2-cell random
+      corruptions (L2=1e-5, exact post-hoc audit against 14,580 ground-truth edges).
+    neural_warm_start: >-
+      Frozen 2.66M ClosedLoopEnergyReLAT (from PRE-NANO-021, trained strictly on
+      32-44 clue solvable puzzles, ZERO retraining!) initializes parallel chain
+      beliefs p_neural at K=32 and supplies the ReLAT clue-conflict & latent-drift
+      signals.
+    asynchronous_energy_descent: >-
+      N parallel chains per board (comparing Cold-Start CRAM vs Neural-Warm-Start
+      v3b across N=16, 64 chains; annealed inverse temperature beta with parallel
+      tempering across chains). Each step updates ONE high-energy conflict token
+      i* per active chain via exact Boltzmann/Gibbs sampling
+        P(x_{i*} = d | x_{-i*}) proportional to exp(-beta * (J_pos @ x)[i*, d])
+      with automatic early stopping the instant a chain reaches E_theta(x) == 0.
+    parallax_score: >-
+      Strictly blind, isolated per-board epistemic score combining the minimum
+      reached energy floor E_min, normalized compute-work receipt (fraction of
+      steps burned before halting, connecting directly to ANABASIS-019), and
+      neural ReLAT/latent-drift tie-breaker for unsolved cases.
+  controls:
+    - "Control A: Cold-Start Asynchronous CRAM (random init, NO neural warm-start, same budget) vs Neural-Warm-Start v3b (quantifying the exact speedup and solve gain from the 2.66M looped neural prior!)"
+    - "Control B: Full blind 436-board v1.2 PARALLAX grading + pure-signal ablation (E_min alone, work_receipt alone, E_min+work+ReLAT composite) + offline verification with grade_blind_scores.py."
+gates:
+  gate1_exact_constraint_discovery: "Zero-mask J_pos achieves >= 99.9% F1 (0 false positives) purely from solvable training solutions"
+  gate2_ood_hard_sota: "Neural-Warm-Start v3b (2.66M, zero Sudoku rules) achieves >= 95.0% exact board accuracy on OOD-Hard(500, 22-28 clues) AND beats Cold-Start CRAM in solve rate or steps-to-solve"
+  gate3_blind_v1_2_solve_sota: "Solves >= 210/218 (96.3%) of the blind v1.2 solvable twins (beating our D3 Neural-MRV tree's 198/218 = 90.8%) with ZERO external tree search or Sudoku rules"
+  gate4_blind_parallax_sota: "Achieves >= 96.0% twin win rate & >= 0.96 AUROC on All 218, >= 94.0% (>= 18/19) & >= 0.94 AUROC on Singles-19, 7/7 on Hall-7, and 6/6 on Inter-6"

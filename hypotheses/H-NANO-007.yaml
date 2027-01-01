@@ -1,0 +1,30 @@
+id: H-NANO-007
+title: "Closed-Loop Energy + ReLAT Recursion Enables Rule-Free Self-Verification and SOTA Small-Model PARALLAX"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: active
+claim: >-
+  Augmenting a ~2.7M looped transformer with (1) a purely learned, zero-rule
+  differentiable scalar energy landscape E_theta(p) whose analytical gradient
+  feeds back into every loop step (inspired by EBR arXiv:2611.08977 & CRAM
+  arXiv:2611.17309), (2) a ReLAT closed-loop input-constraint reconstruction
+  head (x -> h_K -> x_hat), and (3) step-wise stochastic energy descent
+  (PTRM / parallel latent TTS selected strictly by lowest learned E_theta)
+  simultaneously:
+    (a) recovers the global constraint manifold purely from solvable training
+        solutions without hardcoding domain rules in E_theta,
+    (b) substantially beats parameter-matched pure-looped v2 (2.72M, 43.4%
+        OOD-Hard; 134/218 blind v1.2 single-pass) without any external tree
+        wrapper or hardcoded solver heuristics, and
+    (c) produces a native zero-rule PARALLAX impossibility signal (intrinsic
+        energy floor E_theta(p_clamped) + ReLAT clue-conflict residual) that
+        separates solvable vs impossible matched twins across All 218,
+        Singles-19, Hall-7, and Inter-6.
+falsification: >-
+  Falsified if (1) the learned rule-free energy matrix J_pos fails to recover
+  >95% F1 of true constraint pairs from solvable training data alone, OR
+  (2) ~2.7M v3a fails to beat parameter-matched v2 (2.72M) on OOD-Hard(500)
+  or blind v1.2 single-pass solving, OR (3) intrinsic closed-loop energy +
+  ReLAT fails to outperform v2's blind single-pass twin AUROC (0.754) on the
+  frozen 436-board v1.2 PARALLAX benchmark.

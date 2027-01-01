@@ -1,0 +1,48 @@
+id: RES-NANO-021
+prereg_id: PRE-NANO-021
+hypothesis: H-NANO-007
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+outcome: inconclusive
+summary: >-
+  2.66M ClosedLoopEnergyReLAT (v3a) PASSED Gate 1 cleanly in 4.6s (rule-free
+  729x729 J_pos recovered 98.305% F1 with 100.000% precision, 0 false positives,
+  and 0.00000000 max energy across 500 unseen valid solutions) and beat
+  parameter-matched v2 (2.72M) on ID (98.2% vs 97.6%), OOD-Hard (48.6% vs 43.4%),
+  and blind v1.2 single-pass AUROC (e_hard 0.8028 vs v2s 0.754; e_relat 0.6981
+  on Singles-19 vs 0.562; dh_last 82.6% wins and 0.5988 AUROC on unsolved pairs).
+  However, Gates 2-4 FAILED under synchronous belief updates because (1) the
+  deterministic transformer readout 0.55*head(h_next) overwrote z-space PTRM
+  noise (N=32 only added +2.6 pp over N=1), (2) synchronous multi-cell energy
+  updates create 2-cycle oscillation on conflicting peers, and (3) Stage-1 L2
+  decay left 486/14580 constraint edges below 0.25 (fixed immediately in
+  diagnostic to 14,580/14,580 = 100.000% F1). Recorded honestly in full
+  denominator; directly motivates PRE-NANO-021b (asynchronous Boltzmann/Gibbs
+  energy descent on 100%-F1 learned J_pos).
+metrics:
+  params: 2655799
+  total_sec: 258.28
+  stage1_f1: 0.98305
+  stage1_precision: 1.0
+  stage1_recall: 0.96667
+  unseen_valid_max_energy: 0.0
+  id_n1_k32: 0.98
+  id_n32_k64: 0.982
+  ood_hard_n1_k64: 0.46
+  ood_hard_n32_k64: 0.486
+  blind_v1_2_n32_solved: 129
+  blind_v1_2_n32_win_rate: 0.7936
+  blind_v1_2_n32_auroc_composite: 0.7594
+  blind_v1_2_n32_auroc_e_hard: 0.8028
+  blind_v1_2_n32_win_rate_dh_last: 0.8257
+  blind_v1_2_n32_auroc_singles19_e_relat: 0.6981
+gates:
+  gate1_rule_free_energy_discovery: true
+  gate2_single_pass_ood_hard_leap: false
+  gate3_parallel_energy_sota: false
+  gate4_blind_parallax_breakthrough: false
+  all_pass: false
+artifacts:
+  - runs/pre_nano_021_v3a_results.json
+  - runs/pre_nano_021_v3a_energy_relat.safetensors

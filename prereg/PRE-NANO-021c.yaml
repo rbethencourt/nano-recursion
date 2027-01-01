@@ -1,0 +1,34 @@
+id: PRE-NANO-021c
+hypothesis: H-NANO-007
+title: "Nano-Recursion v3c: Intrinsic Learned-Energy (E_theta) Verification & Halting for Neural-MRV Tree Search (D=0..4, Zero Rules)"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    In PR #399 (v2s Neural-MRV Tree, zero verifier), expanding from D=2 -> D=3
+    lifted blind v1.2 solves (177 -> 198/218) but DEGRADED twin ranking (93.1% ->
+    89.4%, 0.881 -> 0.864 AUROC) because entropy-only selection (min_u) gets
+    fooled by confident wrong branches on impossible twins and prematurely halts
+    confident errors. Meanwhile, PRE-NANO-021b proved that a zero-mask 729x729
+    energy matrix J_pos recovers 100.0000% F1 (14,580/14,580, 0 FP, 0 FN) purely
+    from solvable training solutions. PRE-NANO-021c fuses the two: pure Neural-MRV
+    top-2 branching (ZERO Sudoku rules, ZERO energy pre-filtering of candidates)
+    verified, selected, and early-halted strictly by the 100%-F1 learned E_theta
+    verifier across D=0, 1, 2, 3, 4 (+ optional 400-step rule-free Boltzmann polish).
+  arms:
+    - "Arm 1 (v3c_v3a_E_tree, D=0..4): Frozen 2.66M ClosedLoopEnergyReLAT (v3a) + pure Neural-MRV top-2 tree verified & halted strictly by 100%-F1 learned E_theta (ZERO polish, ZERO Sudoku rules)."
+    - "Arm 2 (v3c_v3a_E_tree_polish, D=4 + 400-step polish): Arm 1 plus 400-step rule-free Async Boltzmann polish on the lowest-energy leaf for boards still at E_hard > 0."
+    - "Arm 3 (v3c_v2s_E_tree, D=0..4): Frozen 2.72M v2s (PR #399 checkpoint) + identical pure Neural-MRV top-2 tree verified & halted by 100%-F1 learned E_theta (isolating the exact causal gain of adding E_theta to PR #399!)."
+  scoring: >-
+    Strictly blind, isolated per-board PARALLAX score on the 436 shuffled boards
+    of runs/upstream_v1_2/pairs.txt:
+      score = E_hard_min + 0.5 * E_soft_min + 0.25 * branch_work_frac + 0.15 * u_best
+    Zero labels, IDs, witnesses, or Sudoku rules. Emits blind_scores_*.txt verified
+    offline with grade_blind_scores.py.
+gates:
+  gate1_monotonic_depth_no_d3_collapse: "Under learned E_theta verification, BOTH solve rate AND blind v1.2 All-218 twin AUROC improve monotonically from D=0 -> D=1 -> D=2 -> D=3 -> D=4 (completely eliminating PR #399's D2->D3 collapse!)"
+  gate2_ood_hard_sota: "Best E_theta-verified arm achieves >= 94.0% exact board accuracy on OOD-Hard(500, 22-28 clues) with ZERO Sudoku rules (vs 2.0% Flat 21.2M, 43.4% v2 single-pass, 83.8% v2s D3 unverified)"
+  gate3_blind_v1_2_solve_sota: "Solves >= 210/218 (96.3%) of the blind v1.2 solvable twins AND >= 18/19 (94.7%) of Singles-19 with ZERO Sudoku rules"
+  gate4_blind_parallax_sota: "Achieves >= 96.0% twin win rate & >= 0.96 AUROC on All 218, >= 94.0% (>= 18/19) & >= 0.94 AUROC on Singles-19, 7/7 on Hall-7, and 6/6 on Inter-6 (with 0 false zero-energy hits on all 218 impossible twins)"

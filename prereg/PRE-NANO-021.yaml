@@ -1,0 +1,50 @@
+id: PRE-NANO-021
+hypothesis: H-NANO-007
+title: "Nano-Recursion v3a: ~2.7M Closed-Loop Energy (EBR/CRAM) + ReLAT Reasoner on Hard Sudoku & Blind v1.2 PARALLAX"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    In PR #399 (v1.2 blind PARALLAX), our 2.72M LoopedNanoGPTv2 single-pass
+    checkpoint solved 134/218 (61.5%) of the solvable twins and ranked 164/218
+    (75.2%, 0.754 AUROC), requiring an external Neural-MRV tree wrapper (D2/D3)
+    to reach 90.8% solved and 93.1% (0.881 AUROC) twin discrimination.
+    PRE-NANO-021 tests whether bringing intrinsic energy self-verification
+    (EBR/CRAM), closed-loop constraint reconstruction (ReLAT), and parallel
+    stochastic energy descent directly inside a parameter-matched ~2.7M model
+    breaks the single-pass ceiling and unlocks native rule-free PARALLAX.
+  architecture:
+    total_params_target: "~2.7M (matched to v2's 2.72M; ~7.8x smaller than 21.2M Flat)"
+    looped_core: "ModdedBlockV2 (d_model=224, n_heads=8, 1 prelude + 1 core + 1 coda) + ARLoopDepthAttention (W=4) + energy-gradient feedback projection"
+    learned_energy_E_theta: >-
+      100% rule-free learned symmetric nonnegative quadratic potential
+      E_pair(p) = 0.5 * p^T J_pos p (729x729 with strictly domain-agnostic
+      same-cell zero block-diagonal; ZERO hardcoded row/col/box masks!)
+      + learned neural residual energy head E_mlp(h, p) trained strictly via
+      online SXM error prediction on solvable training trajectories.
+    relat_head: >-
+      Cyclic input-constraint reconstruction head x_hat = ReLAT(h_k) predicting
+      the 10-class input puzzle tokens (blank + 1..9 givens) from h_k without
+      clamping givens, exposing any latent clue-overwrite conflict.
+    dynamics: >-
+      Hybrid closed-loop update:
+        p_clamped = where(is_given, x_onehot, softmax(z_k))
+        g_k = J_pos @ p_clamped  (exact analytical energy gradient)
+        h_{k+1} = Core(h_k, x_0, embed([p_clamped, log1p(g_k)]))
+        z_{k+1} = z_k - alpha * g_k + delta_z_neural(h_{k+1}) + sigma * eps_k
+  training:
+    dataset: "runs/sudoku_splits_v1.npz['train'] ONLY (24,000 solvable 32-44 clue puzzles; ZERO impossible boards; ZERO augmentation; ZERO access to v1.2/pairs.txt)"
+    stage1_energy_discovery: "800 steps contrastive energy training on valid y* vs 1/2/4-cell random digit corruptions of y* (strictly solvable-derived negatives)"
+    stage2_closed_loop_core: "2000 steps PolarExpressANVIL + TailEMA (batch_size=64, seed=42), deep trajectory CE + ReLAT reconstruction CE + SXM E_mlp error prediction + fixed-point contraction"
+  evaluation:
+    - "Constraint Discovery Audit: precision/recall/F1 of learned J_pos vs true 14,580 peer-same-digit constraints (confirming zero-rule discovery)"
+    - "Standard Splits: ID(500) and OOD-Hard(500, 22-28 clues) across K=8, 16, 32, 48, 64 for N=1 deterministic single-pass AND N=8, 32 parallel stochastic energy descent (selected strictly by lowest learned E_theta)"
+    - "Blind v1.2 PARALLAX (436 shuffled isolated boards from runs/upstream_v1_2/pairs.txt, zero labels/IDs/rules): N=1 single-pass, N=8, and N=32 parallel energy descent across All 218, Review 212, Singles 19, Hall 7, Inter 6"
+    - "Signal Ablation on Blind v1.2: E_soft alone, E_hard alone, E_relat alone, E_mlp alone, entropy alone, multi-trajectory variance alone, and closed-loop composite"
+gates:
+  gate1_rule_free_energy_discovery: "Learned zero-mask J_pos recovers >= 98.0% F1 of true Sudoku constraint pairs purely from solvable training solutions"
+  gate2_single_pass_ood_hard_leap: "N=1 deterministic v3a beats parameter-matched v2 (43.4% OOD-Hard, 134/218 blind v1.2 solved) by >= +15.0 pp on OOD-Hard(500) AND solves >= 160/218 on blind v1.2"
+  gate3_parallel_energy_sota: "Pure neural parallel energy descent (N<=32, selected strictly by learned E_theta, ZERO external tree/rules) achieves >= 85.0% exact solve on OOD-Hard(500) AND >= 195/218 (89.4%) solved on blind v1.2"
+  gate4_blind_parallax_breakthrough: "Zero-rule closed-loop energy score beats v2s single-pass (0.754 AUROC, 75.2% wins) by >= +0.10 AUROC on All 218 AND reaches >= 90.0% twin win rate with >= 0.85 AUROC on Singles-19"

@@ -1,0 +1,28 @@
+id: PRE-NANO-021d
+hypothesis: H-NANO-007
+title: "Nano-Recursion v3d: Clean E_hard-Priority Verification (Arm A) + Learned-J_pos Energy-Guided Neural Search (Arm B) — Zero Hardcoded Rules"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    PRE-NANO-021c exposed a clean scoring-scale bug (0.50 * E_soft overrode
+    E_hard == 0.0000 on solved board source 52). Fixing E_hard priority
+    (10.0 * E_hard + 0.50 * work_frac + 0.05 * E_soft + 0.10 * u_best) ensures
+    any board reaching the 100%-F1 learned zero-energy basin strictly outranks
+    every positive-energy state while keeping full continuous ranking among
+    unsolved states. We evaluate TWO transparent, strictly rule-free arms side
+    by side on ID(500), OOD-Hard(500), and blind isolated 436-board v1.2 PARALLAX:
+  arms:
+    - "Arm A (Pure Neural-MRV + Learned E_theta Verifier ONLY, D=0..4, ZERO candidate masking): Frozen 2.66M v3a & 2.72M v2s with clean E_hard-priority scoring and early halt at E_hard == 0."
+    - "Arm B (Learned-J_pos Energy-Guided Neural Search, ZERO hardcoded Sudoku rules): Uses ONLY the 100%-F1 data-discovered J_pos (g_given = x_given @ J_pos < 0.05) to mask zero-energy-compatible candidates, prune energy-refuted branches (zero compatible digits at any blank cell), and order branches by the frozen 2.66M v3a neural softmax (capped at <= 64 neural expansions per board, early halt at E_hard == 0)."
+  verification: >-
+    All blind 436-board submission files are graded strictly in isolation and
+    cross-verified offline with zero-dependency Python grading logic identical
+    to PR #399's grade_blind_scores.py.
+gates:
+  gate1_arm_a_monotonic_and_sota: "Arm A (pure Neural-MRV + E_theta verifier ONLY, zero candidate masking) scales monotonically D0->D4 on blind v1.2 AUROC AND reaches >= 96.0% All-218 twin wins & >= 0.970 AUROC, plus >= 94.0% wins & >= 0.950 AUROC on Singles-19 (with 0/218 impossible E=0 FP)"
+  gate2_arm_b_ood_hard_sota: "Arm B (Learned-J_pos Energy-Guided Neural Search, zero hardcoded rules) reaches >= 99.0% exact solve on ID(500) AND >= 98.0% exact solve on OOD-Hard(500, 22-28 clues)"
+  gate3_arm_b_blind_v1_2_sota: "Arm B solves >= 215/218 (98.6%) of blind v1.2 solvable twins AND >= 19/19 (100.0%) of Singles-19 with ZERO hardcoded Sudoku rules"
+  gate4_arm_b_blind_parallax_sota: "Arm B achieves >= 98.5% twin win rate & >= 0.990 AUROC on All 218, 19/19 (100.0%) & >= 0.990 AUROC on Singles-19, 7/7 on Hall-7, 6/6 on Inter-6, and 0/218 impossible E=0 FP"

@@ -1,0 +1,1562 @@
+{
+  "timestamp_utc": "2027-01-01T17:28:52.982924+00:00",
+  "prereg_id": "PRE-NANO-021c",
+  "hypothesis": "H-NANO-007",
+  "total_sec": 30.13,
+  "best_arm": "v3c_v2s_E_D4_polish",
+  "standard_splits": {
+    "v3c_v3a": {
+      "sec": 4.78,
+      "id_d2": {
+        "n": 500,
+        "exact_board_acc": 0.996,
+        "valid_board_acc": 0.996,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9983,
+        "mean_violations": 0.008,
+        "avg_branches": 1.07
+      },
+      "ood_hard": {
+        "D0": {
+          "n": 500,
+          "exact_board_acc": 0.448,
+          "valid_board_acc": 0.448,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.817,
+          "mean_violations": 5.358,
+          "avg_branches": 1.0
+        },
+        "D1": {
+          "n": 500,
+          "exact_board_acc": 0.608,
+          "valid_board_acc": 0.608,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.8631,
+          "mean_violations": 2.32,
+          "avg_branches": 2.1
+        },
+        "D2": {
+          "n": 500,
+          "exact_board_acc": 0.758,
+          "valid_board_acc": 0.758,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9067,
+          "mean_violations": 0.988,
+          "avg_branches": 3.67
+        },
+        "D3": {
+          "n": 500,
+          "exact_board_acc": 0.834,
+          "valid_board_acc": 0.834,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9306,
+          "mean_violations": 0.442,
+          "avg_branches": 5.6
+        },
+        "D4": {
+          "n": 500,
+          "exact_board_acc": 0.866,
+          "valid_board_acc": 0.866,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.944,
+          "mean_violations": 0.298,
+          "avg_branches": 8.24
+        },
+        "D4_polish": {
+          "n": 500,
+          "exact_board_acc": 0.868,
+          "valid_board_acc": 0.868,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9417,
+          "mean_violations": 0.27,
+          "avg_branches": 8.24,
+          "polish_extra_solved": 1
+        }
+      }
+    },
+    "v3c_v2s": {
+      "sec": 5.91,
+      "id_d2": {
+        "n": 500,
+        "exact_board_acc": 0.992,
+        "valid_board_acc": 0.992,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9985,
+        "mean_violations": 0.02,
+        "avg_branches": 1.13
+      },
+      "ood_hard": {
+        "D0": {
+          "n": 500,
+          "exact_board_acc": 0.464,
+          "valid_board_acc": 0.464,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.8131,
+          "mean_violations": 6.266,
+          "avg_branches": 1.0
+        },
+        "D1": {
+          "n": 500,
+          "exact_board_acc": 0.594,
+          "valid_board_acc": 0.594,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.8479,
+          "mean_violations": 2.82,
+          "avg_branches": 2.07
+        },
+        "D2": {
+          "n": 500,
+          "exact_board_acc": 0.74,
+          "valid_board_acc": 0.74,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.8951,
+          "mean_violations": 1.038,
+          "avg_branches": 3.7
+        },
+        "D3": {
+          "n": 500,
+          "exact_board_acc": 0.824,
+          "valid_board_acc": 0.824,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9241,
+          "mean_violations": 0.49,
+          "avg_branches": 5.77
+        },
+        "D4": {
+          "n": 500,
+          "exact_board_acc": 0.87,
+          "valid_board_acc": 0.87,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9448,
+          "mean_violations": 0.304,
+          "avg_branches": 8.58
+        },
+        "D4_polish": {
+          "n": 500,
+          "exact_board_acc": 0.878,
+          "valid_board_acc": 0.878,
+          "clue_preserved_acc": 1.0,
+          "blank_cell_acc": 0.9457,
+          "mean_violations": 0.262,
+          "avg_branches": 8.58,
+          "polish_extra_solved": 4
+        }
+      }
+    }
+  },
+  "blind_v1_2_parallax": {
+    "v3c_v3a_E_D0": {
+      "avg_branches_all": 1.0,
+      "sol_avg_branches": 1.0,
+      "imp_avg_branches": 1.0,
+      "branch_ratio_imp_over_sol": 1.0,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 112,
+          "solve_rate": 0.5138,
+          "wins": 172,
+          "ties": 0,
+          "losses": 46,
+          "win_rate_half_ties": 0.789,
+          "auroc": 0.7463
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 106,
+          "solve_rate": 0.5,
+          "wins": 166,
+          "ties": 0,
+          "losses": 46,
+          "win_rate_half_ties": 0.783,
+          "auroc": 0.7411
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 4,
+          "solve_rate": 0.2105,
+          "wins": 12,
+          "ties": 0,
+          "losses": 7,
+          "win_rate_half_ties": 0.6316,
+          "auroc": 0.6343
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 2,
+          "solve_rate": 0.2857,
+          "wins": 5,
+          "ties": 0,
+          "losses": 2,
+          "win_rate_half_ties": 0.7143,
+          "auroc": 0.6939
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 2,
+          "solve_rate": 0.3333,
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8333,
+          "auroc": 0.75
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": false,
+          "sol_score": 5.58314,
+          "imp_score": 20.62565,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": false,
+          "sol_score": 22.05216,
+          "imp_score": 17.76906,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": false
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.32008,
+          "imp_score": 12.20287,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 14.97219,
+          "imp_score": 15.87707,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": false,
+          "sol_score": 15.17038,
+          "imp_score": 9.54097,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": false
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.28517,
+          "imp_score": 9.59879,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": false,
+          "sol_score": 11.91561,
+          "imp_score": 16.46896,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v3a_E_D1": {
+      "avg_branches_all": 2.49,
+      "sol_avg_branches": 1.97,
+      "imp_avg_branches": 3.0,
+      "branch_ratio_imp_over_sol": 1.52,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 162,
+          "solve_rate": 0.7431,
+          "wins": 192,
+          "ties": 0,
+          "losses": 26,
+          "win_rate_half_ties": 0.8807,
+          "auroc": 0.8413
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 156,
+          "solve_rate": 0.7358,
+          "wins": 186,
+          "ties": 0,
+          "losses": 26,
+          "win_rate_half_ties": 0.8774,
+          "auroc": 0.838
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 13,
+          "solve_rate": 0.6842,
+          "wins": 16,
+          "ties": 0,
+          "losses": 3,
+          "win_rate_half_ties": 0.8421,
+          "auroc": 0.8227
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 6,
+          "solve_rate": 0.8571,
+          "wins": 6,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8571,
+          "auroc": 0.8571
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 5,
+          "solve_rate": 0.8333,
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8333,
+          "auroc": 0.8333
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.35567,
+          "imp_score": 10.81317,
+          "sol_branches": 3,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 1.31446,
+          "imp_score": 8.30628,
+          "sol_branches": 3,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.15341,
+          "imp_score": 7.4598,
+          "sol_branches": 1,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 14.97219,
+          "imp_score": 7.73545,
+          "sol_branches": 3,
+          "imp_branches": 3,
+          "imp_gt_sol": false
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.52109,
+          "imp_score": 9.54097,
+          "sol_branches": 3,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.1185,
+          "imp_score": 4.45448,
+          "sol_branches": 1,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": true,
+          "sol_score": 1.25348,
+          "imp_score": 5.97947,
+          "sol_branches": 3,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v3a_E_D2": {
+      "avg_branches_all": 5.0,
+      "sol_avg_branches": 3.0,
+      "imp_avg_branches": 7.0,
+      "branch_ratio_imp_over_sol": 2.33,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 187,
+          "solve_rate": 0.8578,
+          "wins": 199,
+          "ties": 0,
+          "losses": 19,
+          "win_rate_half_ties": 0.9128,
+          "auroc": 0.8863
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 181,
+          "solve_rate": 0.8538,
+          "wins": 193,
+          "ties": 0,
+          "losses": 19,
+          "win_rate_half_ties": 0.9104,
+          "auroc": 0.8845
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 17,
+          "solve_rate": 0.8947,
+          "wins": 18,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.9474,
+          "auroc": 0.9058
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 6,
+          "solve_rate": 0.8571,
+          "wins": 7,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 0.9184
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 5,
+          "solve_rate": 0.8333,
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 0.9167
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.21281,
+          "imp_score": 6.60842,
+          "sol_branches": 3,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 1.1716,
+          "imp_score": 3.68166,
+          "sol_branches": 3,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.10579,
+          "imp_score": 5.73033,
+          "sol_branches": 1,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 5.53953,
+          "imp_score": 6.45835,
+          "sol_branches": 7,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.37824,
+          "imp_score": 4.0818,
+          "sol_branches": 3,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.07088,
+          "imp_score": 4.45448,
+          "sol_branches": 1,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": true,
+          "sol_score": 1.11062,
+          "imp_score": 4.26541,
+          "sol_branches": 3,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v3a_E_D3": {
+      "avg_branches_all": 9.57,
+      "sol_avg_branches": 4.14,
+      "imp_avg_branches": 15.0,
+      "branch_ratio_imp_over_sol": 3.63,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 197,
+          "solve_rate": 0.9037,
+          "wins": 209,
+          "ties": 0,
+          "losses": 9,
+          "win_rate_half_ties": 0.9587,
+          "auroc": 0.9189
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 191,
+          "solve_rate": 0.9009,
+          "wins": 203,
+          "ties": 0,
+          "losses": 9,
+          "win_rate_half_ties": 0.9575,
+          "auroc": 0.9175
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 18,
+          "solve_rate": 0.9474,
+          "wins": 18,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.9474,
+          "auroc": 0.9086
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 6,
+          "solve_rate": 0.8571,
+          "wins": 7,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 1.0
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 5,
+          "solve_rate": 0.8333,
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 1.0
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.15567,
+          "imp_score": 3.86039,
+          "sol_branches": 3,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 1.11446,
+          "imp_score": 3.68166,
+          "sol_branches": 3,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.08674,
+          "imp_score": 4.0447,
+          "sol_branches": 1,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 2.76703,
+          "imp_score": 5.91688,
+          "sol_branches": 15,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.32109,
+          "imp_score": 4.0818,
+          "sol_branches": 3,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.05183,
+          "imp_score": 3.63289,
+          "sol_branches": 1,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": true,
+          "sol_score": 1.05348,
+          "imp_score": 3.05928,
+          "sol_branches": 3,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v3a_E_D4": {
+      "avg_branches_all": 18.34,
+      "sol_avg_branches": 5.68,
+      "imp_avg_branches": 31.0,
+      "branch_ratio_imp_over_sol": 5.46,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 199,
+          "solve_rate": 0.9128,
+          "wins": 202,
+          "ties": 0,
+          "losses": 16,
+          "win_rate_half_ties": 0.9266,
+          "auroc": 0.9108
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 193,
+          "solve_rate": 0.9104,
+          "wins": 196,
+          "ties": 0,
+          "losses": 16,
+          "win_rate_half_ties": 0.9245,
+          "auroc": 0.9094
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 18,
+          "solve_rate": 0.9474,
+          "wins": 16,
+          "ties": 0,
+          "losses": 3,
+          "win_rate_half_ties": 0.8421,
+          "auroc": 0.8172
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 6,
+          "solve_rate": 0.8571,
+          "wins": 7,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 1.0
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 5,
+          "solve_rate": 0.8333,
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 1.0
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.12986,
+          "imp_score": 3.80663,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 1.08865,
+          "imp_score": 3.01882,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.07814,
+          "imp_score": 3.77814,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 2.76703,
+          "imp_score": 2.79676,
+          "sol_branches": 31,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.29529,
+          "imp_score": 3.45237,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.04323,
+          "imp_score": 3.3214,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": true,
+          "sol_score": 1.02767,
+          "imp_score": 3.05928,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v3a_E_D4_polish": {
+      "avg_branches_all": 18.34,
+      "sol_avg_branches": 5.68,
+      "imp_avg_branches": 31.0,
+      "branch_ratio_imp_over_sol": 5.46,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 199,
+          "solve_rate": 0.9128,
+          "wins": 190,
+          "ties": 0,
+          "losses": 28,
+          "win_rate_half_ties": 0.8716,
+          "auroc": 0.8869
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 193,
+          "solve_rate": 0.9104,
+          "wins": 184,
+          "ties": 0,
+          "losses": 28,
+          "win_rate_half_ties": 0.8679,
+          "auroc": 0.8842
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 18,
+          "solve_rate": 0.9474,
+          "wins": 13,
+          "ties": 0,
+          "losses": 6,
+          "win_rate_half_ties": 0.6842,
+          "auroc": 0.7285
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 6,
+          "solve_rate": 0.8571,
+          "wins": 6,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8571,
+          "auroc": 0.9796
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 5,
+          "solve_rate": 0.8333,
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8333,
+          "auroc": 0.9722
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.12986,
+          "imp_score": 2.95522,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 1.08865,
+          "imp_score": 2.84584,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.07814,
+          "imp_score": 2.6319,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 2.61074,
+          "imp_score": 2.60598,
+          "sol_branches": 31,
+          "imp_branches": 31,
+          "imp_gt_sol": false
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.29529,
+          "imp_score": 2.63343,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.04323,
+          "imp_score": 3.18633,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": true,
+          "sol_score": 1.02767,
+          "imp_score": 2.62025,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v2s_E_D0": {
+      "avg_branches_all": 1.0,
+      "sol_avg_branches": 1.0,
+      "imp_avg_branches": 1.0,
+      "branch_ratio_imp_over_sol": 1.0,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 134,
+          "solve_rate": 0.6147,
+          "wins": 175,
+          "ties": 0,
+          "losses": 43,
+          "win_rate_half_ties": 0.8028,
+          "auroc": 0.7737
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 128,
+          "solve_rate": 0.6038,
+          "wins": 169,
+          "ties": 0,
+          "losses": 43,
+          "win_rate_half_ties": 0.7972,
+          "auroc": 0.7694
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 6,
+          "solve_rate": 0.3158,
+          "wins": 12,
+          "ties": 0,
+          "losses": 7,
+          "win_rate_half_ties": 0.6316,
+          "auroc": 0.5789
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 4,
+          "solve_rate": 0.5714,
+          "wins": 7,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 1.0
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 3,
+          "solve_rate": 0.5,
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 1.0
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": false,
+          "sol_score": 9.48436,
+          "imp_score": 20.60243,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 4.33175,
+          "imp_score": 12.4827,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.25318,
+          "imp_score": 15.2481,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 8.34933,
+          "imp_score": 22.2793,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.28128,
+          "imp_score": 17.08287,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.38333,
+          "imp_score": 16.00544,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": false,
+          "sol_score": 6.78457,
+          "imp_score": 10.28948,
+          "sol_branches": 1,
+          "imp_branches": 1,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v2s_E_D1": {
+      "avg_branches_all": 2.39,
+      "sol_avg_branches": 1.77,
+      "imp_avg_branches": 3.0,
+      "branch_ratio_imp_over_sol": 1.69,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 163,
+          "solve_rate": 0.7477,
+          "wins": 188,
+          "ties": 0,
+          "losses": 30,
+          "win_rate_half_ties": 0.8624,
+          "auroc": 0.8484
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 157,
+          "solve_rate": 0.7406,
+          "wins": 182,
+          "ties": 0,
+          "losses": 30,
+          "win_rate_half_ties": 0.8585,
+          "auroc": 0.8455
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 10,
+          "solve_rate": 0.5263,
+          "wins": 16,
+          "ties": 0,
+          "losses": 3,
+          "win_rate_half_ties": 0.8421,
+          "auroc": 0.7812
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 5,
+          "solve_rate": 0.7143,
+          "wins": 7,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 0.9592
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 4,
+          "solve_rate": 0.6667,
+          "wins": 6,
+          "ties": 0,
+          "losses": 0,
+          "win_rate_half_ties": 1.0,
+          "auroc": 0.9444
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.28839,
+          "imp_score": 6.63583,
+          "sol_branches": 3,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 4.16508,
+          "imp_score": 10.68369,
+          "sol_branches": 1,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.08652,
+          "imp_score": 15.2481,
+          "sol_branches": 1,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 8.34933,
+          "imp_score": 22.003,
+          "sol_branches": 3,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.11462,
+          "imp_score": 17.08287,
+          "sol_branches": 1,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.21666,
+          "imp_score": 9.60234,
+          "sol_branches": 1,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": false,
+          "sol_score": 5.74032,
+          "imp_score": 6.74516,
+          "sol_branches": 3,
+          "imp_branches": 3,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v2s_E_D2": {
+      "avg_branches_all": 4.89,
+      "sol_avg_branches": 2.78,
+      "imp_avg_branches": 7.0,
+      "branch_ratio_imp_over_sol": 2.52,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 181,
+          "solve_rate": 0.8303,
+          "wins": 201,
+          "ties": 0,
+          "losses": 17,
+          "win_rate_half_ties": 0.922,
+          "auroc": 0.8905
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 175,
+          "solve_rate": 0.8255,
+          "wins": 195,
+          "ties": 0,
+          "losses": 17,
+          "win_rate_half_ties": 0.9198,
+          "auroc": 0.8883
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 14,
+          "solve_rate": 0.7368,
+          "wins": 16,
+          "ties": 0,
+          "losses": 3,
+          "win_rate_half_ties": 0.8421,
+          "auroc": 0.8144
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 6,
+          "solve_rate": 0.8571,
+          "wins": 6,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8571,
+          "auroc": 0.9184
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 5,
+          "solve_rate": 0.8333,
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8333,
+          "auroc": 0.8889
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.14553,
+          "imp_score": 6.63583,
+          "sol_branches": 3,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 4.11746,
+          "imp_score": 4.1289,
+          "sol_branches": 1,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.0389,
+          "imp_score": 5.23896,
+          "sol_branches": 1,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": true,
+          "sol_score": 0.2581,
+          "imp_score": 11.78445,
+          "sol_branches": 7,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.067,
+          "imp_score": 7.73036,
+          "sol_branches": 1,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.16904,
+          "imp_score": 5.1112,
+          "sol_branches": 1,
+          "imp_branches": 7,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": false,
+          "sol_score": 5.74032,
+          "imp_score": 5.60161,
+          "sol_branches": 7,
+          "imp_branches": 7,
+          "imp_gt_sol": false
+        }
+      }
+    },
+    "v3c_v2s_E_D3": {
+      "avg_branches_all": 9.57,
+      "sol_avg_branches": 4.14,
+      "imp_avg_branches": 15.0,
+      "branch_ratio_imp_over_sol": 3.63,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 198,
+          "solve_rate": 0.9083,
+          "wins": 204,
+          "ties": 0,
+          "losses": 14,
+          "win_rate_half_ties": 0.9358,
+          "auroc": 0.9279
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 192,
+          "solve_rate": 0.9057,
+          "wins": 198,
+          "ties": 0,
+          "losses": 14,
+          "win_rate_half_ties": 0.934,
+          "auroc": 0.9269
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 16,
+          "solve_rate": 0.8421,
+          "wins": 16,
+          "ties": 0,
+          "losses": 3,
+          "win_rate_half_ties": 0.8421,
+          "auroc": 0.8975
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 6,
+          "solve_rate": 0.8571,
+          "wins": 6,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8571,
+          "auroc": 0.9388
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 5,
+          "solve_rate": 0.8333,
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8333,
+          "auroc": 0.9167
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.08839,
+          "imp_score": 3.6841,
+          "sol_branches": 3,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 4.09841,
+          "imp_score": 3.66121,
+          "sol_branches": 1,
+          "imp_branches": 15,
+          "imp_gt_sol": false
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.01985,
+          "imp_score": 4.7497,
+          "sol_branches": 1,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": true,
+          "sol_score": 0.12476,
+          "imp_score": 4.2611,
+          "sol_branches": 7,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.04795,
+          "imp_score": 4.34484,
+          "sol_branches": 1,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.14999,
+          "imp_score": 4.16397,
+          "sol_branches": 1,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": false,
+          "sol_score": 3.44281,
+          "imp_score": 3.67047,
+          "sol_branches": 15,
+          "imp_branches": 15,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v2s_E_D4": {
+      "avg_branches_all": 18.3,
+      "sol_avg_branches": 5.61,
+      "imp_avg_branches": 31.0,
+      "branch_ratio_imp_over_sol": 5.53,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 203,
+          "solve_rate": 0.9312,
+          "wins": 208,
+          "ties": 0,
+          "losses": 10,
+          "win_rate_half_ties": 0.9541,
+          "auroc": 0.9369
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 197,
+          "solve_rate": 0.9292,
+          "wins": 202,
+          "ties": 0,
+          "losses": 10,
+          "win_rate_half_ties": 0.9528,
+          "auroc": 0.9355
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 17,
+          "solve_rate": 0.8947,
+          "wins": 17,
+          "ties": 0,
+          "losses": 2,
+          "win_rate_half_ties": 0.8947,
+          "auroc": 0.9169
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 6,
+          "solve_rate": 0.8571,
+          "wins": 6,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8571,
+          "auroc": 0.8571
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 5,
+          "solve_rate": 0.8333,
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8333,
+          "auroc": 0.8333
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.06258,
+          "imp_score": 3.46207,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 4.08981,
+          "imp_score": 3.09865,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": false
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.01125,
+          "imp_score": 3.87314,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": true,
+          "sol_score": 0.06455,
+          "imp_score": 3.37201,
+          "sol_branches": 7,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.03935,
+          "imp_score": 4.04489,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.14139,
+          "imp_score": 4.16397,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": false,
+          "sol_score": 3.31661,
+          "imp_score": 3.67047,
+          "sol_branches": 31,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3c_v2s_E_D4_polish": {
+      "avg_branches_all": 18.3,
+      "sol_avg_branches": 5.61,
+      "imp_avg_branches": 31.0,
+      "branch_ratio_imp_over_sol": 5.53,
+      "imp_zero_energy_fp": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 203,
+          "solve_rate": 0.9312,
+          "wins": 202,
+          "ties": 0,
+          "losses": 16,
+          "win_rate_half_ties": 0.9266,
+          "auroc": 0.9183
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 197,
+          "solve_rate": 0.9292,
+          "wins": 196,
+          "ties": 0,
+          "losses": 16,
+          "win_rate_half_ties": 0.9245,
+          "auroc": 0.9161
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 17,
+          "solve_rate": 0.8947,
+          "wins": 18,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.9474,
+          "auroc": 0.9141
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 6,
+          "solve_rate": 0.8571,
+          "wins": 6,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8571,
+          "auroc": 0.8571
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 5,
+          "solve_rate": 0.8333,
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8333,
+          "auroc": 0.8333
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 0.06258,
+          "imp_score": 2.61259,
+          "sol_branches": 3,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": true,
+          "sol_score": 4.08981,
+          "imp_score": 2.63015,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": false
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.01125,
+          "imp_score": 2.63029,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": true,
+          "sol_score": 0.06455,
+          "imp_score": 2.63886,
+          "sol_branches": 7,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "405": {
+          "solved": true,
+          "sol_score": 0.03935,
+          "imp_score": 2.63583,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.14139,
+          "imp_score": 2.63098,
+          "sol_branches": 1,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": false,
+          "sol_score": 2.6096,
+          "imp_score": 2.6235,
+          "sol_branches": 31,
+          "imp_branches": 31,
+          "imp_gt_sol": true
+        }
+      }
+    }
+  },
+  "gates": {
+    "gate1_monotonic_depth_no_d3_collapse": true,
+    "gate1_v3a_mono": false,
+    "gate1_v2s_mono": true,
+    "gate2_ood_hard_sota": false,
+    "gate3_blind_v1_2_solve_sota": false,
+    "gate4_blind_parallax_sota": false,
+    "all_pass": false
+  }
+}

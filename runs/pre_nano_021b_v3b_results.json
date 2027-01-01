@@ -1,0 +1,571 @@
+{
+  "timestamp_utc": "2027-01-01T17:26:38.207647+00:00",
+  "prereg_id": "PRE-NANO-021b",
+  "hypothesis": "H-NANO-007",
+  "total_sec": 70.4,
+  "stage1_exact_discovery": {
+    "steps": 1200,
+    "sec": 6.2,
+    "true_edges": 14580,
+    "tp": 14580,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "min_true_weight": 0.134842,
+    "max_non_weight": 0.0,
+    "mean_true_weight": 1.0058,
+    "unseen_id_valid_max_energy": 0.0
+  },
+  "standard_splits": {
+    "id": {
+      "cold_cram": {
+        "n": 500,
+        "exact_board_acc": 0.418,
+        "valid_board_acc": 0.418,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.8526,
+        "mean_violations": 1.84,
+        "sec": 10.86,
+        "mean_halt_steps": 2792.9,
+        "median_halt_steps": 4000.0,
+        "mean_e_min": 1.21697
+      },
+      "v3b_neural_warm": {
+        "n": 500,
+        "exact_board_acc": 0.984,
+        "valid_board_acc": 0.984,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.9918,
+        "mean_violations": 0.034,
+        "warmstart_sec": 0.43,
+        "descent_sec": 6.64,
+        "total_sec": 7.07,
+        "mean_halt_steps": 65.3,
+        "median_halt_steps": 0.0,
+        "mean_e_min": 0.02239
+      }
+    },
+    "ood_hard": {
+      "cold_cram": {
+        "n": 500,
+        "exact_board_acc": 0.004,
+        "valid_board_acc": 0.004,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.4596,
+        "mean_violations": 6.276,
+        "sec": 10.79,
+        "mean_halt_steps": 3997.4,
+        "median_halt_steps": 4000.0,
+        "mean_e_min": 4.12216
+      },
+      "v3b_neural_warm": {
+        "n": 500,
+        "exact_board_acc": 0.62,
+        "valid_board_acc": 0.62,
+        "clue_preserved_acc": 1.0,
+        "blank_cell_acc": 0.8392,
+        "mean_violations": 0.794,
+        "warmstart_sec": 0.42,
+        "descent_sec": 10.79,
+        "total_sec": 11.21,
+        "mean_halt_steps": 1636.1,
+        "median_halt_steps": 50.0,
+        "mean_e_min": 0.51935
+      }
+    }
+  },
+  "blind_v1_2_parallax": {
+    "cram_cold_N64": {
+      "n_chains": 64,
+      "max_steps": 4000,
+      "eval_sec": 9.42,
+      "sol_mean_steps": 3997.8,
+      "imp_mean_steps": 4000.0,
+      "work_ratio_imp_over_sol": 1.0,
+      "imp_zero_energy_false_positives": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 1,
+          "solve_rate": 0.0046,
+          "wins": 129,
+          "ties": 0,
+          "losses": 89,
+          "win_rate_half_ties": 0.5917,
+          "auroc": 0.5412
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 1,
+          "solve_rate": 0.0047,
+          "wins": 126,
+          "ties": 0,
+          "losses": 86,
+          "win_rate_half_ties": 0.5943,
+          "auroc": 0.5445
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 1,
+          "solve_rate": 0.0526,
+          "wins": 8,
+          "ties": 0,
+          "losses": 11,
+          "win_rate_half_ties": 0.4211,
+          "auroc": 0.3961
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 1,
+          "solve_rate": 0.1429,
+          "wins": 4,
+          "ties": 0,
+          "losses": 3,
+          "win_rate_half_ties": 0.5714,
+          "auroc": 0.449
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 1,
+          "solve_rate": 0.1667,
+          "wins": 3,
+          "ties": 0,
+          "losses": 3,
+          "win_rate_half_ties": 0.5,
+          "auroc": 0.3889
+        }
+      },
+      "signal_ablation": {
+        "composite": {
+          "all_218_win": 0.5917,
+          "all_218_auroc": 0.5412,
+          "singles_19_win": 0.4211,
+          "singles_19_auroc": 0.3961,
+          "hall_7_wins": 4,
+          "inter_6_wins": 3
+        },
+        "e_min_only": {
+          "all_218_win": 0.5872,
+          "all_218_auroc": 0.5407,
+          "singles_19_win": 0.4211,
+          "singles_19_auroc": 0.4017,
+          "hall_7_wins": 4,
+          "inter_6_wins": 3
+        },
+        "work_frac_only": {
+          "all_218_win": 0.5023,
+          "all_218_auroc": 0.5023,
+          "singles_19_win": 0.5263,
+          "singles_19_auroc": 0.5263,
+          "hall_7_wins": 1,
+          "inter_6_wins": 1
+        },
+        "e_mean_only": {
+          "all_218_win": 0.578,
+          "all_218_auroc": 0.5365,
+          "singles_19_win": 0.2632,
+          "singles_19_auroc": 0.3906,
+          "hall_7_wins": 2,
+          "inter_6_wins": 2
+        },
+        "chain_var_only": {
+          "all_218_win": 0.4954,
+          "all_218_auroc": 0.5014,
+          "singles_19_win": 0.3684,
+          "singles_19_auroc": 0.4875,
+          "hall_7_wins": 2,
+          "inter_6_wins": 2
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": true,
+          "sol_score": 1.33899,
+          "imp_score": 3.40665,
+          "sol_steps": 3525,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": false,
+          "sol_score": 6.2241,
+          "imp_score": 5.11589,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": false
+        },
+        "136": {
+          "solved": false,
+          "sol_score": 4.6635,
+          "imp_score": 6.91575,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 6.80589,
+          "imp_score": 4.65948,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": false
+        },
+        "405": {
+          "solved": false,
+          "sol_score": 5.80947,
+          "imp_score": 6.58676,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": false,
+          "sol_score": 5.21204,
+          "imp_score": 6.21415,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": false,
+          "sol_score": 6.38381,
+          "imp_score": 3.28014,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": false
+        }
+      }
+    },
+    "v3b_warm_N16": {
+      "n_chains": 16,
+      "max_steps": 4000,
+      "eval_sec": 5.1,
+      "sol_mean_steps": 1581.8,
+      "imp_mean_steps": 4000.0,
+      "work_ratio_imp_over_sol": 2.53,
+      "imp_zero_energy_false_positives": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 134,
+          "solve_rate": 0.6147,
+          "wins": 175,
+          "ties": 0,
+          "losses": 43,
+          "win_rate_half_ties": 0.8028,
+          "auroc": 0.8208
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 128,
+          "solve_rate": 0.6038,
+          "wins": 169,
+          "ties": 0,
+          "losses": 43,
+          "win_rate_half_ties": 0.7972,
+          "auroc": 0.8196
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 7,
+          "solve_rate": 0.3684,
+          "wins": 10,
+          "ties": 0,
+          "losses": 9,
+          "win_rate_half_ties": 0.5263,
+          "auroc": 0.7119
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 3,
+          "solve_rate": 0.4286,
+          "wins": 4,
+          "ties": 0,
+          "losses": 3,
+          "win_rate_half_ties": 0.5714,
+          "auroc": 0.8571
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 3,
+          "solve_rate": 0.5,
+          "wins": 4,
+          "ties": 0,
+          "losses": 2,
+          "win_rate_half_ties": 0.6667,
+          "auroc": 0.8889
+        }
+      },
+      "signal_ablation": {
+        "composite": {
+          "all_218_win": 0.8028,
+          "all_218_auroc": 0.8208,
+          "singles_19_win": 0.5263,
+          "singles_19_auroc": 0.7119,
+          "hall_7_wins": 4,
+          "inter_6_wins": 4
+        },
+        "e_min_only": {
+          "all_218_win": 0.8394,
+          "all_218_auroc": 0.8557,
+          "singles_19_win": 0.5789,
+          "singles_19_auroc": 0.6704,
+          "hall_7_wins": 5,
+          "inter_6_wins": 5
+        },
+        "work_frac_only": {
+          "all_218_win": 0.8073,
+          "all_218_auroc": 0.8073,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.6842,
+          "hall_7_wins": 3,
+          "inter_6_wins": 3
+        },
+        "e_mean_only": {
+          "all_218_win": 0.7569,
+          "all_218_auroc": 0.7443,
+          "singles_19_win": 0.5789,
+          "singles_19_auroc": 0.6593,
+          "hall_7_wins": 4,
+          "inter_6_wins": 4
+        },
+        "chain_var_only": {
+          "all_218_win": 0.7202,
+          "all_218_auroc": 0.7077,
+          "singles_19_win": 0.6316,
+          "singles_19_auroc": 0.6454,
+          "hall_7_wins": 5,
+          "inter_6_wins": 4
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": false,
+          "sol_score": 2.12951,
+          "imp_score": 2.63871,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": false,
+          "sol_score": 2.30346,
+          "imp_score": 2.28397,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": false
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.10535,
+          "imp_score": 2.51281,
+          "sol_steps": 25,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 2.01426,
+          "imp_score": 1.68631,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": false
+        },
+        "405": {
+          "solved": false,
+          "sol_score": 2.23711,
+          "imp_score": 2.19265,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": false
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.01023,
+          "imp_score": 2.44111,
+          "sol_steps": 0,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": true,
+          "sol_score": 0.272,
+          "imp_score": 2.74517,
+          "sol_steps": 750,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        }
+      }
+    },
+    "v3b_warm_N64": {
+      "n_chains": 64,
+      "max_steps": 4000,
+      "eval_sec": 9.32,
+      "sol_mean_steps": 1466.6,
+      "imp_mean_steps": 4000.0,
+      "work_ratio_imp_over_sol": 2.73,
+      "imp_zero_energy_false_positives": 0,
+      "strata": {
+        "all_218": {
+          "n": 218,
+          "solved": 142,
+          "solve_rate": 0.6514,
+          "wins": 183,
+          "ties": 0,
+          "losses": 35,
+          "win_rate_half_ties": 0.8394,
+          "auroc": 0.8348
+        },
+        "review_212": {
+          "n": 212,
+          "solved": 136,
+          "solve_rate": 0.6415,
+          "wins": 177,
+          "ties": 0,
+          "losses": 35,
+          "win_rate_half_ties": 0.8349,
+          "auroc": 0.8333
+        },
+        "singles_19": {
+          "n": 19,
+          "solved": 7,
+          "solve_rate": 0.3684,
+          "wins": 12,
+          "ties": 0,
+          "losses": 7,
+          "win_rate_half_ties": 0.6316,
+          "auroc": 0.7396
+        },
+        "hall_7": {
+          "n": 7,
+          "solved": 3,
+          "solve_rate": 0.4286,
+          "wins": 6,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8571,
+          "auroc": 0.898
+        },
+        "intersection_6": {
+          "n": 6,
+          "solved": 3,
+          "solve_rate": 0.5,
+          "wins": 5,
+          "ties": 0,
+          "losses": 1,
+          "win_rate_half_ties": 0.8333,
+          "auroc": 0.9167
+        }
+      },
+      "signal_ablation": {
+        "composite": {
+          "all_218_win": 0.8394,
+          "all_218_auroc": 0.8348,
+          "singles_19_win": 0.6316,
+          "singles_19_auroc": 0.7396,
+          "hall_7_wins": 6,
+          "inter_6_wins": 5
+        },
+        "e_min_only": {
+          "all_218_win": 0.8853,
+          "all_218_auroc": 0.8759,
+          "singles_19_win": 0.7368,
+          "singles_19_auroc": 0.7091,
+          "hall_7_wins": 5,
+          "inter_6_wins": 4
+        },
+        "work_frac_only": {
+          "all_218_win": 0.8257,
+          "all_218_auroc": 0.8257,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.6842,
+          "hall_7_wins": 3,
+          "inter_6_wins": 3
+        },
+        "e_mean_only": {
+          "all_218_win": 0.789,
+          "all_218_auroc": 0.742,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.7036,
+          "hall_7_wins": 6,
+          "inter_6_wins": 5
+        },
+        "chain_var_only": {
+          "all_218_win": 0.7339,
+          "all_218_auroc": 0.7139,
+          "singles_19_win": 0.5789,
+          "singles_19_auroc": 0.6981,
+          "hall_7_wins": 5,
+          "inter_6_wins": 4
+        }
+      },
+      "hall7_per_source": {
+        "44": {
+          "solved": false,
+          "sol_score": 2.10721,
+          "imp_score": 2.61557,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "52": {
+          "solved": false,
+          "sol_score": 2.25873,
+          "imp_score": 2.25904,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "136": {
+          "solved": true,
+          "sol_score": 0.08585,
+          "imp_score": 2.49539,
+          "sol_steps": 25,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "221": {
+          "solved": false,
+          "sol_score": 1.95554,
+          "imp_score": 1.60801,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": false
+        },
+        "405": {
+          "solved": false,
+          "sol_score": 2.17825,
+          "imp_score": 2.21898,
+          "sol_steps": 4000,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "411": {
+          "solved": true,
+          "sol_score": 0.00241,
+          "imp_score": 2.32434,
+          "sol_steps": 0,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        },
+        "473": {
+          "solved": true,
+          "sol_score": 0.33423,
+          "imp_score": 2.60292,
+          "sol_steps": 875,
+          "imp_steps": 4000,
+          "imp_gt_sol": true
+        }
+      }
+    }
+  },
+  "gates": {
+    "gate1_exact_constraint_discovery": true,
+    "gate2_ood_hard_sota": false,
+    "gate3_blind_v1_2_solve_sota": false,
+    "gate4_blind_parallax_sota": false,
+    "all_pass": false
+  }
+}

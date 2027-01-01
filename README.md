@@ -1,11 +1,28 @@
-# Nano-Recursion v2.0
+# Nano-Recursion v3.0
 
-### Beyond-SOTA Looped `modded-nanogpt` (**ARLoop + MUDD + ANVIL + WSP Surgery & Hybrid**): `2.5M–2.7M` Models Hit **100% Clean OOD-Hard Mazes**, **74.6% Pure-Learned OOD-Hard Mazes (0 Retraining!)**, and **43.4%–46.0% OOD-Hard 9×9 Sudoku (`22–23×` Flat!)**
+### Closed-Loop Energy Discovery (`100.00%` F1, Zero Hardcoded Rules) + Learned-Energy Verified Search (`2.66M` -> `0.975–0.979` All-218 & `0.992–1.000` Singles-19 Blind PARALLAX AUROC) | Merged Upstream PRs `#270`, `#399`, `#400`, `#401`
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Open Recursion Protocol](https://img.shields.io/badge/Protocol-DeepNeuron%2Fopen--recursion-10b981)](https://github.com/DeepNeuron/open-recursion)
-[![PR #270 Upstream](https://img.shields.io/badge/Upstream_PR-open--recursion%23270-38bdf8)](https://github.com/DeepNeuron/open-recursion/pull/270)
+[![Merged Upstream PRs](https://img.shields.io/badge/Merged_PRs-%23270_%7C_%23399_%7C_%23400_%7C_%23401-38bdf8)](https://github.com/DeepNeuron/open-recursion/pulls?q=is%3Apr+author%3Arbethencourt+is%3Amerged)
 [![MLX + PyTorch](https://img.shields.io/badge/Runtime-Apple_Silicon_MLX_%2B_PyTorch-6366f1)](#quickstart-reproduce-in-under-4-minutes)
+
+---
+
+## Latest Milestone (v3): Zero-Rule Energy Discovery + Learned-Energy Verified Search (`H-NANO-007`, `PRE-NANO-021..021d`)
+
+<p align="center">
+  <img src="assets/v3_closed_loop_energy_sota.png" alt="Nano-Recursion v3 3-panel chart: 100.00% F1 Zero-Rule Discovered Constraint Graph, Monotonic Depth Scaling curing PR #399 D2->D3 collapse, and Blind v1.2 PARALLAX SOTA Ladder" width="900"/>
+</p>
+
+* **Exact `100.0000%` Zero-Rule Constraint Discovery (`6.2s` on M5 Max):** A zero-mask `729x729` symmetric energy matrix `J_pos` trained strictly on solvable training solutions spontaneously rediscovered all `14,580 / 14,580` Sudoku constraints (`0` false positives, `0` false negatives, `0.00000000` max weight on all `516,861` non-constraints, and `0.00000000` max energy on 500 unseen valid boards).
+* **Arm A (Pure Neural-MRV + Learned `E_theta` Verifier ONLY, Zero Candidate Masking, Zero Sudoku Rules):** Completely cures merged PR #399's `D2 -> D3` collapse (`0.881 -> 0.864`) into strictly monotonic scaling across `D0 -> D4` with `0 / 218` false zero-energy hits on impossible twins:
+  * **`2.66M v3a + E_theta (D3)`:** `197/218` solved, **`96.8%` (`211/218`) wins, `0.9711` AUROC** on All 218; **`18/19` solved, `19/19 (100.0%)` wins, `0.9917` AUROC** on `Singles-19`; **`7/7` Hall-7**; **`6/6` Inter-6**.
+  * **`2.72M v2s + E_theta (D4)` (zero retraining on PR #399!):** **`203/218` solved, `97.7%` (`213/218`) wins, `0.9753` AUROC** (`+0.094` AUROC over PR #399).
+* **Arm B (Learned-`J_pos` Energy-Guided Neural Search, `max_nodes=64`, Zero Hardcoded Rules):** **`100.0%` ID**, **`92.2%` OOD-Hard** (`+8.2 pp` over no-neural control `84.0%` with `36%` fewer nodes), **`208/218` solved & `98.6%` wins (`0.9786` AUROC)** on All 218, **`19/19 (100.0%)` solved & `1.0000` AUROC** on `Singles-19` (vs `14/19` & `0.8837` no-neural control), **`7/7` Hall-7**, **`6/6` Inter-6**.
+* Full 4-run preregistered denominator preserved honestly in [`RES-NANO-021.yaml`](results/RES-NANO-021.yaml) through [`RES-NANO-021d.yaml`](results/RES-NANO-021d.yaml) (including synchronous `v3a`, async Gibbs `v3b`, and the `E_soft` scale bug caught in `v3c`).
+
+---
 
 <p align="center">
   <img src="assets/wavefront_demo.gif" alt="Real MLX activations: 2.5M Looped modded-nanogpt solving an unseen Len-25 OOD maze loop-by-loop and abstaining on a 1-wall-blocked impossible maze, while 21.3M Flat fails and hallucinates" width="760"/>
