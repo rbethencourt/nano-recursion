@@ -1,0 +1,29 @@
+id: PRE-NANO-023
+hypothesis: H-NANO-008
+title: "Experiments B & C: Titans-Scaffold x Learned-E_theta Synergy + Memory-Horizon Dial (K_cut Sweep, Zero Retraining)"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  experiment_b_synergy: >-
+    Plug our frozen PRE-NANO-022 Titans-Loop Sudoku checkpoint (2.85M, with
+    M_k=0 causal scaffold mode giving 56.0% single-pass D0 OOD-Hard, plus
+    M_k=ON comparison) directly into our 100.0000%-F1 zero-rule learned E_theta
+    verifier (Arm A pure Neural-MRV D=0..4, ZERO candidate masking; and Arm B
+    Learned-J_pos guided search at max_nodes=64, ZERO hardcoded Sudoku rules).
+    Evaluate on ID(500), OOD-Hard(500), and blind isolated 436-board v1.2 PARALLAX.
+  experiment_c_memory_horizon_dial: >-
+    Mechanistically test WHY M_k=0 outperformed M_k=ON at OOD horizons in
+    PRE-NANO-022 by sweeping a continuous Memory-Horizon Dial:
+      (1) Loop cutoff K_cut in {0, 4, 8, 12, 16, 24, 32, 48, 64} on Sudoku
+          (run M_k active for k < K_cut, then zero/stop M_k for k >= K_cut;
+          also test reverse: M_k OFF early, ON late) and K_cut in {0,1,2,4,8,12,16,24}
+          on Rocket MPC;
+      (2) Continuous gain dial g_mem in {0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5}
+          scaling the memory read residual g_mem * gate * W_out(r) — directly
+          analogous to PR #400's Attention-Head Horizon Dial!
+gates:
+  gate1_synergy_arm_a_record: "Titans-Scaffold (M=0) + Learned E_theta (Arm A, zero candidate masking) beats both armA_v3a_E_D4 (86.8% OOD-Hard, 199/218 v1.2) and armA_v2s_E_D4 (87.8% OOD-Hard, 203/218 v1.2) -> >= 90.0% OOD-Hard AND >= 206/218 solved / >= 0.980 AUROC on blind v1.2"
+  gate2_synergy_arm_b_record: "Titans-Scaffold (M=0) + Arm B (64 nodes) beats v3a Arm B (92.2% OOD-Hard, 208/218 v1.2) -> >= 94.0% OOD-Hard AND >= 211/218 solved on blind v1.2"
+  gate3_memory_horizon_dial_structure: "Sweeping K_cut and g_mem reveals a smooth, non-random horizon transition curve separating ID vs OOD-Hard accuracy on at least one domain (confirming structured horizon interference rather than random noise)"

@@ -1,0 +1,23 @@
+id: PRE-NANO-024
+hypothesis: H-NANO-008
+title: "Experiment A: 3-Seed Publication Replication (seeds 42, 123, 777) Across Zero-Rule Energy Discovery, Titans-Loop Rocket MPC, and Titans-Loop Sudoku + Causal Ablation + Arm A/B Blind PARALLAX"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  motivation: >-
+    Eliminate single-seed risk before Hexagon / arXiv / peer-reviewed submission
+    by running full independent training from scratch for seeds 123 and 777
+    (combining with existing seed 42) across all three flagship systems:
+      1. Stage-1 Zero-Rule Energy Discovery J_pos (729x729, zero peer mask)
+      2. Titans-Loop 2D Rocket MPC (2.64M, 1600 steps, K=1..24 + Physical PARALLAX + M=0 ablation)
+      3. Titans-Loop Hard 9x9 Sudoku (2.85M, 2000 steps, D0 K=8..64 + M=0 causal ablation
+         + blind v1.2 D0 surprise + Arm A pure Neural-MRV verified by that seed's own
+         learned J_pos + Arm B 64-node search verified by that seed's own learned J_pos!)
+  statistical_reporting: "Report exact per-seed values plus 3-seed mean +/- sample std across every headline metric."
+gates:
+  gate1_energy_discovery_3seed: "All 3 seeds (42, 123, 777) achieve >= 99.9% F1 with 0 false positives on zero-rule J_pos discovery"
+  gate2_rocket_3seed: "3-seed mean OOD-Med >= 98.5%, OOD-Hard (K=16) >= 92.0%, K=24 >= 91.0%, and Physical PARALLAX abort AUROC >= 0.995 on all 3 seeds"
+  gate3_sudoku_scaffold_3seed: "3-seed mean Titans-Loop D0 OOD-Hard beats v2 (43.4%) by >= +6.0 pp (>= 49.4%) AND M_k=0 outperforms M_k=ON on OOD-Hard in at least 2 of 3 seeds (confirming reproducible Training-Scaffold vs Horizon-Drag!)"
+  gate4_synergy_parallax_3seed: "3-seed mean Arm A (pure Neural-MRV + seed-own learned E_theta, zero masking) achieves >= 0.975 All-218 AUROC & >= 0.970 Singles-19 AUROC with 0/218 impossible E=0 FP on all 3 seeds"

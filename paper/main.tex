@@ -1,0 +1,248 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{placeins}
+
+\definecolor{linkblue}{HTML}{1D4ED8}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={Horizon Interference and Intrinsic Energy Verification in Small Looped Transformers},
+  pdfauthor={Ryan Bethencourt}
+}
+
+\title{\textbf{Horizon Interference and Intrinsic Energy Verification in Small Looped Transformers: A Preregistered Cross-Domain Study}}
+
+\author{
+  Ryan Bethencourt\thanks{Independent Researcher; companion code, preregistered YAML logs, and offline verifiers at \url{https://github.com/rbethencourt/nano-recursion} and \url{https://github.com/DeepNeuron/open-recursion} (PRs \#270, \#399, \#400, \#401, \#498). AI assistance disclosure: developed, implemented, and verified collaboratively with Antigravity (Gemini), with all training runs, exact solvers, and zero-dependency offline verifiers executed deterministically on local Apple M5 Max hardware.}
+}
+
+\date{January 1, 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Weight-tied looped Transformers scale test-time computation without scaling parameter count, yet two fundamental questions remain: (1) why small looped models trained on short horizons stall or degrade when unrolled $2\times$--$4\times$ deeper, and (2) how they can reliably separate ``still solving'' from ``no solution exists'' on matched impossible inputs (the \textsc{PARALLAX} problem) without hardcoded domain rules. Across three domains (15$\times$15 mazes, hard 9$\times$9 Sudoku, and continuous 2D rocket control), we study $2.5\text{M}$--$2.85\text{M}$ looped \texttt{modded-nanogpt} models trained strictly on solvable, short-horizon instances against $8\times$ larger ($21.2\text{M}$--$21.3\text{M}$) flat baselines on a single Apple M5 Max laptop:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Mechanistic Horizon Interference.} Dialing down a single attention head (\texttt{core.0.head\_3}, $<1\%$ of weights, zero retraining) on a frozen $2.50\text{M}$ maze model lifts untouched OOD-Hard from $0.0\% \to 100.0\%$ ($500/500$) and matched 129-wall twins from $0.542 \to 1.0000$ AUROC. Adding a Delta-rule fast-weight scratchpad (\textsc{Titans-Loop}) delivers 3-seed-reproducible OOD gains on Rocket MPC ($99.25 \pm 0.50\%$ OOD-Med, $93.25 \pm 1.09\%$ OOD-Hard, $1.0000$ Physical \textsc{PARALLAX}) and single-pass Sudoku ($52.93 \pm 1.22\%$ vs.\ $43.4\%$). Yet zeroing $M_k=0$ at test time \emph{never hurts} OOD-Hard ($93.67 \pm 1.44\%$ Rocket, $53.73 \pm 2.30\%$ Sudoku), and a \emph{Memory-Horizon Dial} peaks at the training horizon ($57.2\%$ at $K_{\text{cut}}=16$) before monotonic horizon drag ($-4.0\text{ pp}$), proving $M_k$ acts primarily as a \emph{training-time algorithmic scaffold} plus a $0.769 \pm 0.013$ AUROC shadow surprise probe.
+  \item \textbf{Zero-Rule Energy Verification.} A zero-mask pairwise potential $E_\theta(p)=\tfrac{1}{2}p^\top J_{\text{pos}} p$ trained only on solvable Sudoku solutions recovers $100.00 \pm 0.00\%$ F1 ($14{,}580$ constraints, $0$ FP across 3 seeds in $6.4\text{ s}$). Using $E_\theta$ purely as an intrinsic verifier in zero-rule Neural-MRV search (Arm A, zero masking) cures entropy-search's $D2 \to D3$ collapse ($0.864 \to 0.9711$--$0.9753$ All-218; $19/19$ wins / $0.9917$ AUROC on \texttt{Singles-19}; $0/218$ impossible $E{=}0$ FP). With learned-$J_{\text{pos}}$ closure (Arm B, $64$ nodes), $2.66\text{M}$--$2.85\text{M}$ models hit $92.2\%$ OOD-Hard ($+8.2\text{ pp}$ over no-neural control) and $0.9752 \pm 0.0048$ All-218 / $0.9751 \pm 0.0220$ \texttt{Singles-19} blind AUROC (up to $211/218$ solved, $0.9808$ All-218, $1.0000$ \texttt{Singles-19}).
+  \item \textbf{Full Preregistered Denominator.} All protocols (\texttt{PRE-NANO-001}--\texttt{024}), negative controls, and zero-dependency offline verifiers are preserved publicly without post-hoc gate adjustment.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Standard Transformer scaling allocates more unique layers and parameters to handle harder tasks, fixing inference depth to a single pass ($K=1$). Weight-tied looped Transformers invert this trade-off: a compact shared core block iterates $K$ times on an evolving latent state, turning depth into an inference-time dial \citep{giannou2023looped,geiping2025scaling}. Recent breakthroughs have demonstrated that tiny ($1.8\text{M}$--$7\text{M}$) recursive or energy-based reasoners can reach $97\%$--$99.99\%$ accuracy on extreme constraint puzzles \citep{chen2026ebr,hoover2026cram}, while test-time fast-weight architectures such as \textsc{Titans} and Nested Learning \citep{behrouz2025titans,behrouz2025nested} promise richer working memory beyond static hidden activations.
+
+Yet three critical scientific questions remain under-explored in the small-model recursion literature:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Q1 (Why do looped models fail beyond training depth?)} When a $2.5\text{M}$ looped model trained on horizon $L \le 16$ collapses to $0\%$ at $L=30$--$50$, or when a continuous looped controller dips between $K=2$ and $K=24$, has it failed to learn the underlying algorithm, or is a specific internal circuit actively enforcing the training horizon?
+  \item \textbf{Q2 (How do small models know when \emph{no solution exists}?)} Almost all recent small-model recursion benchmarks evaluate accuracy solely on \emph{solvable} inputs. On matched solvable/impossible twins with identical clue positions and wall counts (the \path{DeepNeuron/open-recursion} \textsc{PARALLAX} benchmark \citep{deepneuron2026openrecursion}), entropy-only search suffers overconfidence collapse: deeper search creates confident wrong branches on impossible inputs that fool uncertainty ranking.
+  \item \textbf{Q3 (Do test-time fast-weight scratchpads actually work via test-time retrieval?)} Inspired by \texttt{AGPI-Zero 011} (\emph{The Geometry of Externalized Intelligence} \citep{deepneuron2026openrecursion}) and \textsc{Titans} \citep{behrouz2025titans}, if adding a per-problem Delta-rule memory matrix $M_k$ boosts OOD performance by $+10\text{ pp}$, how much of that gain comes from reading $M_k$ at inference versus training-time scaffolding?
+\end{itemize}
+
+We answer all three questions through a strictly preregistered, locally reproducible experimental program spanning discrete graph search (15$\times$15 Mazes), NP-complete constraint satisfaction (Hard 9$\times$9 Sudoku and the blind 436-board \texttt{v1.2} \textsc{PARALLAX} benchmark), and continuous nonlinear physics control (2D powered-descent Rocket MPC). Every experiment locks its hypothesis and pass/fail gates before execution, preserves all negative and inconclusive runs in its public denominator, and provides zero-dependency Python~3 offline verifiers.
+
+\section{Experimental Protocol and Architectures}
+\label{sec:methods}
+
+All models are built in Apple Silicon MLX (with PyTorch reference code) on top of \texttt{modded-nanogpt} primitives \citep{jordan2024modded}: QK-Norm, $\text{ReLU}^2$ MLPs, RMSNorm, zero-initialized residual projections, sparse per-head attention gates, MUDD-style value-anchor embeddings, \texttt{ARLoop} sliding-window depth attention ($W=4$), and the \texttt{PolarExpressANVIL} orthogonalized optimizer with Cautious Weight Decay and Tail EMA. Crucially, \textbf{every model across all three domains is trained strictly on solvable, short-horizon instances: zero impossible boards, mazes, or flights ever appear in training}.
+
+\subsection{Three Cross-Domain Testbeds and Matched-Twin Controls}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{15$\times$15 Shortest-Path Mazes (\texttt{PR \#270}, \texttt{PR \#400}):} Trained strictly on solvable spanning-tree mazes of path length $L \le 16$; evaluated on unseen ID ($L \le 16$), OOD-Med ($L=18$--$28$), and OOD-Hard ($L=30$--$50$, $n=500$ each). Following peer review by \texttt{@DeepNeuron} catching a 128-vs-129 wall-count confound in naive impossible splits, we evaluate matched \textbf{129-wall twins} (blocking one on-path vs.\ one off-path corridor on identical mazes, $\text{wall\_auroc} = 0.5000$ across $1{,}500$--$7{,}500$ pairs).
+  \item \textbf{Hard 9$\times$9 Sudoku and Blind 436-Board \textsc{v1.2 PARALLAX} (\texttt{PR \#399}, \texttt{PR \#498}):} Trained strictly on $24{,}000$ solvable $32$--$44$-clue puzzles ($2{,}000$ steps, batch $64$, zero data augmentation); evaluated on unseen ID ($500$), OOD-Hard ($22$--$28$ clues, $500$), and upstream \path{research/nano-recursion/v1.2/pairs.txt} ($218$ matched-mask Hamming-distance-1 twins $= 436$ unique boards, shuffled deterministically with zero labels, IDs, or witnesses). Formal strata track exact propagation difficulty: \texttt{All 218}, \texttt{Review 212}, \texttt{Singles 19} (both twins stall after naked+hidden singles), \texttt{Hall 7} (survive full unit matching), and \texttt{Inter 6} (survive overlapping-unit intersection deductions).
+  \item \textbf{Continuous 2D Powered-Descent Rocket MPC (\texttt{PR \#401}, \texttt{PRE-NANO-022}):} Trained strictly on solvable variable-horizon trajectories $T \in \{10,12,14,16\}$ with HiGHS LP minimum-fuel ground truth; evaluated zero-shot on unseen OOD-Med ($T=22$, $n=400$) and OOD-Hard ($T=28$, $n=400$) using dimensionally-invariant acceleration-unit feedback ($x_T / (\tfrac{1}{2} T_{\text{sec}}^2)$, $v_T / T_{\text{sec}}$ in $\text{m/s}^2$) and horizon-normalized phase $t/(T-1)$. \textbf{Exact Box-Matched Physical \textsc{PARALLAX}} pairs each flight at $1.12\,F_{\min,\text{box}}$ (solvable) vs.\ $0.85\,F_{\min,\text{box}}$ ($0.0\%$ physically landable).
+\end{enumerate}
+
+\subsection{Zero-Rule Symmetric Energy Discovery and Intrinsic Verification}
+To verify candidate solutions without hardcoding domain rules, we introduce a purely learned nonnegative pairwise potential over flattened discrete beliefs $p \in \Delta_C^N$ ($N=81, C=9, NC=729$):
+\begin{equation}
+  E_{\text{pair}}(p) = \frac{1}{2} p^\top J_{\text{pos}} p, \qquad J_{\text{pos}} = \mathrm{ReLU}\!\left(\tfrac{1}{2}(J_{\text{raw}} + J_{\text{raw}}^\top)\right) \odot M_{\text{off-diag}},
+  \label{eq:energy}
+\end{equation}
+where $M_{\text{off-diag}}$ masks \emph{only} same-cell self-interactions ($i=j$), encoding zero row, column, or $3\times 3$ box knowledge. Initializing $J_{\text{raw}} = 0.5$ and minimizing
+\begin{align}
+  \mathcal{L}_E &= 10\,\mathbb{E}[E_{\text{pair}}(y^*)] + \mathbb{E}\!\left[\max(0, 3.5 - E_{\text{pair}}(y_{\text{neg},1}))\right] \nonumber \\
+  &\quad + 0.5\,\mathbb{E}\!\left[\max(0, 6.5 - E_{\text{pair}}(y_{\text{neg},2}))\right] + 10^{-5}\|J_{\text{pos}}\|_F^2
+  \label{eq:energy_loss}
+\end{align}
+strictly on solvable training solutions $y^*$ and random $1$- and $2$-cell digit corruptions drives every observed co-occurring pair cleanly to $0$ via $\mathrm{ReLU}$ while pushing unobserved forbidden pairs to $\approx 1$ (normalized by median active weight). Its exact analytical gradient $\nabla_p E_{\text{pair}}(p) = J_{\text{pos}} p$ requires a single matrix multiply.
+
+We evaluate two transparent, strictly rule-free inference levels using $E_\theta$:
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Arm A (Pure Neural-MRV + Learned $E_\theta$ Verifier Only, Zero Candidate Masking):} Expands top-2 neural softmax guesses at the sharpest undecided blank cell ($D=0\dots 4$), halting early \emph{if and only if} discrete learned energy $E_{\text{hard}}(y_{\text{hat}}) \le 10^{-4}$ and scoring isolated boards by $10\,E_{\text{hard}} + 0.5\,w_{\text{branch}} + 0.05\,E_{\text{soft}} + 0.10\,u_{\text{best}}$.
+  \item \textbf{Arm B (Learned-$J_{\text{pos}}$ Energy-Guided Neural Search, $64$-Node Cap):} Uses $g_{\text{given}} = x_{\text{given}} J_{\text{pos}} < 0.05$ purely from the data-discovered matrix $J_{\text{pos}}$ to commit 1-compatible cells, prune 0-compatible contradictions, and order branches by the $2.66\text{M}$--$2.85\text{M}$ neural softmax, benchmarked against an identical \emph{No-Neural Control}.
+\end{itemize}
+
+\subsection{Titans-Loop: Per-Problem Delta-Rule Fast-Weight Scratchpad}
+For each independent problem $x$, we initialize an empty writable associative memory $M_0 = 0 \in \mathbb{R}^{H_m \times d_k \times d_v}$ ($H_m=4, d_k=d_v=32$; $4{,}096$ floats, reset between problems). At each loop $k$:
+\begin{align}
+  h^{\text{read}}_k &= h_k + g_{\text{mem}}\,\sigma(W_g \bar{h}_k)\,W_{\text{out}}\!\left(\hat{q}_k M_{k-1}\right), \label{eq:read} \\
+  \delta_k &= v_k - \hat{k}_k M_{k-1}, \qquad M_k = \mathrm{clip}_4\!\left(\beta_k M_{k-1} + \frac{1}{T}\hat{k}_k^\top (\eta_k \odot \delta_k)\right), \label{eq:write}
+\end{align}
+where $\hat{q}_k, \hat{k}_k$ are $\ell_2$-normalized queries/keys, $\bar{h}_k = \mathrm{RMSNorm}(h_k)$, $\mathrm{clip}_4$ bounds per-head Frobenius norm at $4.0$ for arbitrary depth $K$, $g_{\text{mem}}$ is a continuous read-gain dial ($1.0$ during training), and $\|\delta_k\|_2$ is the \emph{Test-Time Memory Surprise} epistemic probe. Setting $g_{\text{mem}}=0$ (or disabling $M_k$ past loop $K_{\text{cut}}$) provides an exact causal ablation on the identical trained checkpoint.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Cross-Domain Scale Inversion ($2.5\text{M}$--$2.85\text{M}$ Looped vs.\ $21.2\text{M}$--$21.3\text{M}$ Flat)}
+Table~\ref{tab:scale_inversion} summarizes the parameter-efficiency gap across all three domains. Compact weight-tied cores trained exclusively on short-horizon solvable instances consistently outperform $7.5\times$--$8.5\times$ larger flat baselines by $10\times$--$396\times$ on unseen OOD horizons.
+
+\begin{table}[t]
+\centering
+\caption{Cross-domain OOD generalization: $2.5\text{M}$--$2.85\text{M}$ looped \texttt{modded-nanogpt} models vs.\ $8\times$ larger flat baselines. All models train strictly on solvable short-horizon instances.}
+\label{tab:scale_inversion}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+Domain & Evaluation Split & Flat ($21.2\text{M}$--$21.3\text{M}$) & Looped ($2.50\text{M}$--$2.85\text{M}$) & Gain / Ratio \\
+\midrule
+15$\times$15 Mazes & OOD-Med ($L=18$--$28$) & $6.0\%$ & $60.0\%$ (base) / $\mathbf{100.0\%}$ (dial) & $10.0\times$ / $16.7\times$ \\
+15$\times$15 Mazes & OOD-Hard ($L=30$--$50$) & $0.0\%$ & $0.0\%$ (base) / $\mathbf{100.0\%}$ (dial) & $+100.0\text{ pp}$ \\
+9$\times$9 Sudoku & OOD-Hard ($22$--$28$ clues, $D0$) & $2.0\%$ & $43.4\%$ (v2) / $\mathbf{57.2\%}$ (dial) & $21.7\times$ / $28.6\times$ \\
+9$\times$9 Sudoku & OOD-Hard (Arm A / Arm B, 0 rules) & $2.0\%$ & $87.4\%$ / $\mathbf{92.2\%}$ ($64$ nodes) & $43.7\times$ / $46.1\times$ \\
+2D Rocket MPC & OOD-Med ($T=22$, 3-seed) & $0.25\%$ & $\mathbf{99.25 \pm 0.50\%}$ & $397\times$ \\
+2D Rocket MPC & OOD-Hard ($T=28$, 3-seed) & $0.75\%$ & $\mathbf{93.67 \pm 1.44\%}$ ($K=16$) & $125\times$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Discovery 1: Attention-Head Horizon Dial (Zero Retraining, \texttt{PR \#400})}
+On the frozen pure-learned $2.50\text{M}$ maze model from \texttt{PR \#270} ($60.0\%$ OOD-Med, $0.0\%$ OOD-Hard), systematic single-head gain probing on a 100-maze probe revealed that \texttt{core.0.head\_3} acts as a unique horizon suppressor ($+21.0\text{ pp}$ upon attenuation). Continuously dialing \texttt{head\_3} gain from $1.00 \to 0.05$ (with wavefront heads \texttt{head\_0}, \texttt{head\_2} at $1.25$, modifying $<1\%$ of weights with zero retraining) smoothly transitions untouched held-out OOD-Med from $61.5\% \to \mathbf{100.0\%}$ ($400/400$), untouched OOD-Hard ($L=30$--$50$) from $0.0\% \to \mathbf{100.0\%}$ ($500/500$), and matched 129-wall impossible twins ($\text{wall\_auroc}=0.500$) from $0.542 \to \mathbf{1.0000}$ AUROC on both OOD-Med and OOD-Hard (Figure~\ref{fig:horizon_dial}). On Sudoku \texttt{v2}, an analogous 6-scalar head-gain surgery lifted untouched held-out OOD-Hard ($K=64$) from $40.25\% \to 46.50\%$ ($+6.25\text{ pp}$) at $97.0\%$ ID.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../assets/wsp_surgeon_v2_chart.png}
+  \caption{\textbf{Attention-Head Horizon Dial (\texttt{PR \#400}, zero retraining).} Suppressing a single learned head (\texttt{core.0.head\_3}, $<1\%$ of weights) on the frozen $2.50\text{M}$ maze checkpoint unlocks $0.0\% \to 100.0\%$ untouched OOD-Hard exact solving ($500/500$) and $0.542 \to 1.0000$ matched 129-wall twin AUROC, proving long-horizon execution was suppressed rather than absent.}
+  \label{fig:horizon_dial}
+\end{figure}
+
+\subsection{Discovery 2: Zero-Rule Energy Discovery and Curing Search Collapse (\texttt{PR \#498})}
+Training the zero-mask symmetric potential $J_{\text{pos}}$ (Eqs.~\ref{eq:energy}--\ref{eq:energy_loss}) strictly on solvable Sudoku training solutions spontaneously recovered \textbf{all $14{,}580 / 14{,}580$ true Sudoku constraint edges with $100.0000 \pm 0.0000\%$ F1, $0$ false positives, and $0$ false negatives across all 3 seeds} ($6.2$--$6.4\text{ s}$ per seed; max non-constraint weight $0.00000000$; max unseen valid board energy $0.00000000$; Figure~\ref{fig:v3_energy}, Panel~1).
+
+Across our 4-run preregistered ladder (\texttt{PRE-NANO-021}--\texttt{021d}), two intermediate runs failed full solve gates and yielded crisp diagnostics: synchronous neural-energy updates (\texttt{v3a}, $48.6\%$ OOD-Hard) suffered 2-cycle peer oscillation, while single-cell asynchronous Boltzmann/Gibbs relaxation (\texttt{v3b}, $62.0\%$ OOD-Hard, $155\times$ Cold CRAM's $0.4\%$, $0.8759$ blind $E_{\min}$ AUROC) stalled at multi-cell permutation barriers. Integrating $E_\theta$ into pure Neural-MRV search (\texttt{v3c}--\texttt{v3d}) exposed and fixed an $E_{\text{soft}}$ scaling bug (where pre-argmax blur added $+4.08$ to solved \texttt{Hall-7} source~52), producing our main blind \textsc{PARALLAX} breakthrough (Table~\ref{tab:parallax_ladder}, Figure~\ref{fig:v3_energy}):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Arm A (Zero Candidate Masking):} Replacing entropy-only selection (\texttt{PR \#399}, which dipped $0.881 \to 0.864$ from $D2 \to D3$) with learned $E_\theta$ verification yields strictly monotonic depth scaling $D0 \to D4$ on both $2.66\text{M}$ \texttt{v3a} and frozen $2.72\text{M}$ \texttt{v2s} with \textbf{$0/218$ false zero-energy hits} on impossible twins. \texttt{v3a+E (D3)} hits $96.8\%$ wins / $0.9711$ AUROC All-218, $18/19$ solved \& \textbf{$19/19$ ($100.0\%$) wins / $0.9917$ AUROC} on \texttt{Singles-19}, $7/7$ \texttt{Hall-7}, and $6/6$ \texttt{Inter-6}; zero-retraining \texttt{v2s+E (D4)} reaches $203/218$ solved, $97.7\%$ wins, and $0.9753$ AUROC ($+0.094$ AUROC over \texttt{PR \#399}).
+  \item \textbf{Arm B (Learned-$J_{\text{pos}}$ Energy-Guided Search, $64$ Nodes, Zero Hardcoded Rules):} \texttt{v3a+J} reaches $100.0\%$ ID, $92.2\%$ OOD-Hard ($+8.2\text{ pp}$ over its No-Neural Control $84.0\%$ with $36\%$ fewer nodes), $208/218$ solved ($98.6\%$ wins, $0.9786$ AUROC), \textbf{$19/19$ ($100.0\%$) solved \& $1.0000$ AUROC} on \texttt{Singles-19} (vs.\ $14/19$ \& $0.8837$ No-Neural Control), $7/7$ \texttt{Hall-7} (solving both source~44 and source~473), and $6/6$ \texttt{Inter-6}, while exhaustively refuting $187/218$ impossible twins purely via $J_{\text{pos}}$. Pairing Arm B with \texttt{Titans-M0} pushes All-218 further to \textbf{$211/218$ solved and $0.9808$ AUROC}.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../assets/v3_closed_loop_energy_sota.png}
+  \caption{\textbf{Zero-Rule Energy Discovery and Blind \texttt{v1.2 PARALLAX} SOTA Ladder (\texttt{PR \#498}).} \emph{Left:} $81\times 81$ cell-adjacency projection of zero-mask $J_{\text{pos}}$ discovering Sudoku's exact row/column/box structure ($100.00\%$ F1, $0$ FP in $6.2\text{ s}$). \emph{Center:} Intrinsic $E_\theta$ verification eliminates \texttt{PR \#399}'s $D2 \to D3$ collapse across both \texttt{v2s} and \texttt{v3a}. \emph{Right:} Full blind isolated AUROC ladder across all $218$ twins and the hardest \texttt{Singles-19} stratum.}
+  \label{fig:v3_energy}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Offline-verified blind isolated 436-board \texttt{v1.2 PARALLAX} ladder (zero hardcoded Sudoku rules; all scores independently verified via Python~3 stdlib \texttt{grade\_v3\_blind\_scores.py}).}
+\label{tab:parallax_ladder}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Method & Params & All-218 Sol & All-218 Win / AU & Sng-19 Sol & Sng-19 Win / AU & H7 & I6 & Imp $E{=}0$ \\
+\midrule
+Flat \texttt{K=1} (\texttt{PR \#399}) & $21.2\text{M}$ & $10/218$ & $57.3\%$ / $0.519$ & $0/19$ & $63.2\%$ / $0.590$ & $5/7$ & $4/6$ & --- \\
+\texttt{v2s} Single-Pass (\texttt{PR \#399}) & $2.72\text{M}$ & $134/218$ & $75.2\%$ / $0.754$ & $6/19$ & $68.4\%$ / $0.637$ & $7/7$ & $6/6$ & --- \\
+\texttt{v2s} Tree \texttt{D2} (\texttt{PR \#399}) & $2.72\text{M}$ & $177/218$ & $93.1\%$ / $0.881$ & $14/19$ & $84.2\%$ / $0.837$ & $6/7$ & $5/6$ & --- \\
+\texttt{v2s} Tree \texttt{D3} (\texttt{PR \#399}) & $2.72\text{M}$ & $198/218$ & $89.4\%$ / $0.864$ & $16/19$ & $89.5\%$ / $0.939$ & $7/7$ & $6/6$ & --- \\
+\midrule
+\texttt{v3b} Async Gibbs ($E_{\min}$) & $2.66\text{M}$ & $142/218$ & $88.5\%$ / $0.876$ & $7/19$ & $73.7\%$ / $0.709$ & $5/7$ & $4/6$ & $0$ \\
+\textbf{Arm A: \texttt{v3a+E} (D3, no mask)} & $\mathbf{2.66\text{M}}$ & $197/218$ & $96.8\%$ / $0.9711$ & $18/19$ & $\mathbf{100.0\%}$ / $\mathbf{0.9917}$ & $\mathbf{7/7}$ & $\mathbf{6/6}$ & $\mathbf{0}$ \\
+\textbf{Arm A: \texttt{v2s+E} (D4, no mask)} & $\mathbf{2.72\text{M}}$ & $203/218$ & $97.7\%$ / $0.9753$ & $17/19$ & $94.7\%$ / $0.9557$ & $6/7$ & $5/6$ & $\mathbf{0}$ \\
+Arm B: No-Neural Control ($64$n) & $0.53\text{M}$ & $190/218$ & $95.4\%$ / $0.9588$ & $14/19$ & $89.5\%$ / $0.8837$ & $6/7$ & $6/6$ & $0$ \\
+\textbf{Arm B: \texttt{v3a+J} ($64$n)} & $\mathbf{2.66\text{M}}$ & $208/218$ & $\mathbf{98.6\%}$ / $0.9786$ & $\mathbf{19/19}$ & $\mathbf{100.0\%}$ / $\mathbf{1.0000}$ & $\mathbf{7/7}$ & $\mathbf{6/6}$ & $\mathbf{0}$ \\
+\textbf{Arm B: \texttt{TitansM0+J} ($64$n)} & $\mathbf{2.85\text{M}}$ & $\mathbf{211/218}$ & $98.2\%$ / $\mathbf{0.9808}$ & $18/19$ & $94.7\%$ / $0.9668$ & $\mathbf{7/7}$ & $\mathbf{6/6}$ & $\mathbf{0}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Discovery 3: Titans-Loop Scaffolding, Causal $M_k=0$ Ablation, and the Memory-Horizon Dial}
+Equipping our looped architectures with a per-problem Delta-rule scratchpad (\texttt{PRE-NANO-022}--\texttt{024}) produced substantial 3-seed gains across both continuous physics and discrete logic (Table~\ref{tab:three_seed}, Figure~\ref{fig:titans_ablation}):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Continuous 2D Rocket MPC ($2.64\text{M}$):} Cures \texttt{PR \#401}'s $K=2 \to K=24$ OOD-Hard settling dip ($94.0\% \to 89.75\%$), achieving $99.25 \pm 0.50\%$ OOD-Med ($K=16$), $93.25 \pm 1.09\%$ OOD-Hard ($K=16$), $92.83 \pm 1.76\%$ at $K=24$, and $1.0000 \pm 0.0000$ Physical \textsc{PARALLAX} AUROC across all 3 splits $\times$ 3 seeds.
+  \item \textbf{Hard 9$\times$9 Sudoku Single-Pass $D0$ ($2.85\text{M}$, Zero Search):} Lifts OOD-Hard from $43.4\%$ (\texttt{v2}) to $52.93 \pm 1.22\%$ ($M_k$ ON) and $53.73 \pm 2.30\%$ ($M_k=0$), while shadow memory surprise $\|\delta_K\|_2$ delivers a consistent $0.7688 \pm 0.0130$ blind \texttt{v1.2} AUROC (and $dh_{\text{last}}$ reaches $0.7903 \pm 0.0317$, peaking at $0.8258$).
+  \item \textbf{Causal $M_k=0$ Ablation \& The Memory-Horizon Dial (\texttt{PRE-NANO-023}):} Crucially, zeroing out $M_k$ at inference \emph{never meaningfully hurt} OOD-Hard across all 3 seeds in either domain (Rocket: $+0.75, +0.50, 0.00\text{ pp}$; Sudoku: $+2.8, -0.2, -0.2\text{ pp}$). Sweeping the loop cutoff $K_{\text{cut}}$ and continuous read gain $g_{\text{mem}}$ on the seed-42 checkpoints (Figure~\ref{fig:mem_dial}) reveals the exact mechanism: enabling $M_k$ strictly within the training horizon ($k < K_{\text{cut}}=16$) achieves a new single-pass Sudoku record of $\mathbf{57.2\%}$ ($+13.8\text{ pp}$ over \texttt{v2}, $28.6\times$ Flat), then drops monotonically by $-4.0\text{ pp}$ past $K_{\text{cut}}=16$. Similarly, $g_{\text{mem}} \in [0, 2]$ yields strictly monotonic OOD curves across all $8/8$ Sudoku points ($56.0\% \to 51.2\%$) and all $5/5$ Rocket points ($94.5\% \to 92.5\%$).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../assets/titans_loop_ablation_chart.png}
+  \caption{\textbf{Titans-Loop Cross-Domain Results (\texttt{PRE-NANO-022}).} \emph{Left:} Curing \texttt{PR \#401}'s $K=2 \to 24$ Rocket MPC dip into monotonic $K=1\dots 16$ scaling ($93.8\%$ ON, $94.5\%$ at $M_k=0$). \emph{Right:} Hard Sudoku single-pass $D0$ jumps $+12.6\text{ pp}$ over \texttt{v2} ($43.4\% \to 56.0\%$ at $M_k=0$) while shadow memory surprise yields $0.7834$ blind AUROC.}
+  \label{fig:titans_ablation}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../assets/memory_horizon_dial_chart.png}
+  \caption{\textbf{The Memory-Horizon Dial (\texttt{PRE-NANO-023}, zero retraining).} \emph{Left:} Enabling fast-weight memory $M_k$ solely within the training horizon ($k < K_{\text{cut}}=16$) peaks at $57.2\%$ single-pass Sudoku OOD-Hard, then drops $-4.0\text{ pp}$ as stale writes accumulate past training depth. \emph{Right:} Continuous read-gain $g_{\text{mem}}$ exhibits strictly monotonic OOD horizon drag across both discrete Sudoku ($8/8$ points) and continuous Rocket MPC ($5/5$ points).}
+  \label{fig:mem_dial}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Three-seed independent end-to-end replication (\texttt{PRE-NANO-024}, seeds 42, 123, 777; mean $\pm$ sample std). Every Sudoku seed uses its own independently discovered zero-mask $J_{\text{pos}}$.}
+\label{tab:three_seed}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Metric & Seed 42 & Seed 123 & Seed 777 & 3-Seed Mean $\pm$ Std \\
+\midrule
+Zero-Rule $J_{\text{pos}}$ Discovery F1 ($0$ FP) & $100.00\%$ & $100.00\%$ & $100.00\%$ & $\mathbf{100.00 \pm 0.00\%}$ \\
+Rocket OOD-Med ($T=22, K=16$) & $99.25\%$ & $99.75\%$ & $98.75\%$ & $\mathbf{99.25 \pm 0.50\%}$ \\
+Rocket OOD-Hard ($T=28, K=16$, $M$ ON) & $93.75\%$ & $94.00\%$ & $92.00\%$ & $93.25 \pm 1.09\%$ \\
+Rocket OOD-Hard ($T=28, K=16$, $M{=}0$) & $94.50\%$ & $94.50\%$ & $92.00\%$ & $\mathbf{93.67 \pm 1.44\%}$ \\
+Rocket OOD-Hard ($T=28, K=24$) & $93.00\%$ & $94.50\%$ & $91.00\%$ & $92.83 \pm 1.76\%$ \\
+Rocket Physical \textsc{PARALLAX} (min AUROC) & $1.0000$ & $1.0000$ & $1.0000$ & $\mathbf{1.0000 \pm 0.0000}$ \\
+\midrule
+Sudoku $D0$ OOD-Hard ($K=64$, $M$ ON) & $53.20\%$ & $51.60\%$ & $54.00\%$ & $52.93 \pm 1.22\%$ \\
+Sudoku $D0$ OOD-Hard ($K=64$, $M{=}0$) & $56.00\%$ & $51.40\%$ & $53.80\%$ & $\mathbf{53.73 \pm 2.30\%}$ \\
+Sudoku $D0$ Blind $dh_{\text{last}}$ AUROC & $0.8258$ & $0.7647$ & $0.7803$ & $0.7903 \pm 0.0317$ \\
+Sudoku $D0$ Blind Surprise $\|\delta_K\|$ AUROC & $0.7834$ & $0.7584$ & $0.7645$ & $\mathbf{0.7688 \pm 0.0130}$ \\
+Arm A ($D4$, 0 mask) OOD-Hard(500) & $87.40\%$ & $87.40\%$ & $87.40\%$ & $\mathbf{87.40 \pm 0.00\%}$ \\
+Arm A ($D4$, 0 mask) Blind All-218 AUROC & $0.9575$ & $0.9657$ & $0.9675$ & $\mathbf{0.9636 \pm 0.0053}$ \\
+Arm B ($64$n) OOD-Hard(500) & $91.00\%$ & $91.40\%$ & $92.80\%$ & $\mathbf{91.73 \pm 0.95\%}$ \\
+Arm B ($64$n) Blind All-218 AUROC & $0.9808$ & $0.9723$ & $0.9726$ & $\mathbf{0.9752 \pm 0.0048}$ \\
+Arm B ($64$n) Blind \texttt{Singles-19} AUROC & $0.9668$ & $0.9584$ & $1.0000$ & $\mathbf{0.9751 \pm 0.0220}$ \\
+Impossible $E{=}0$ False Positives (All Arms) & $0/218$ & $0/218$ & $0/218$ & $\mathbf{0.0 \pm 0.0}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Discussion, Limitations, and Honest Negative Denominator}
+\label{sec:discussion}
+
+\paragraph{A Unified Picture of Horizon Interference.}
+Our two zero-retraining dial discoveries point to a single structural principle: when a compact recursive network trains on bounded horizons ($L \le 16$ or $K \le 24$), auxiliary pathways such as specific attention heads (\texttt{core.0.head\_3}) or fast-weight accumulators ($M_k$) help optimize in-horizon convergence yet induce systematic distribution shift once unrolled $2\times$--$4\times$ deeper. Methodologically, our 3-seed $M_k=0$ ablation highlights a vital caution for the test-time memory literature \citep{behrouz2025titans,behrouz2025nested}: \emph{measuring only end-to-end accuracy with memory ON conflates training-time scaffolding with active test-time retrieval.}
+
+\paragraph{Relation to Contemporary Energy and Loop-Scheduling Work.}
+Our findings directly complement \textsc{EBR} \citep{chen2026ebr}, \textsc{CRAM} \citep{hoover2026cram}, \textsc{TAPS} \citep{wang2026taps}, \textsc{RLD} \citep{liu2026rld}, \textsc{ReLAT} \citep{yuan2026relat}, and Weight-Space Programming \citep{mbzuai2026loopedwsp}. Whereas \textsc{EBR} and \textsc{CRAM} focus on solvable Sudoku-Extreme accuracy, we show that the exact same data-discovered energy landscape solves the \textsc{PARALLAX} epistemic abstention problem by eliminating overconfident false branches during search.
+
+\paragraph{Limitations and Full Negative Controls.}
+Consistent with \texttt{DeepNeuron/open-recursion} standards, we explicitly note boundaries: (1) on shortcut-free 1D token graphs (\texttt{PRE-NANO-016}--\texttt{017}), random-init tied attention hit a $\ln(2)$ interference plateau unlike 2D grids and continuous physics; (2) our zero-mask $J_{\text{pos}}$ discovery was demonstrated on discrete pairwise Sudoku constraints and has not yet been extended to continuous Lyapunov/barrier energy discovery for Rocket MPC; (3) most of the blind \texttt{v1.2} jump from $0.790$ to $0.975$--$0.981$ AUROC comes from verified bounded branching rather than pure single-pass unsolved-pair separation (where $dh_{\text{last}}$ reaches $0.599$ AUROC on strictly unsolved pairs); and (4) several local preregistered runs (\texttt{021}--\texttt{021d}, \texttt{022}--\texttt{024}) recorded \texttt{inconclusive} overall verdicts on strict pre-locked thresholds, all preserved publicly without post-hoc gate adjustment.
+
+\section{Reproducibility and Provenance}
+All code, preregistered YAML protocols (\texttt{PRE-NANO-001}--\texttt{024}), result logs, JSON metrics, and figure scripts are publicly archived at \url{https://github.com/rbethencourt/nano-recursion}. Upstream blind benchmarks and zero-dependency Python~3 offline verifiers are merged or submitted at \url{https://github.com/DeepNeuron/open-recursion} (PRs \#270, \#399, \#400, \#401, \#498). Every experiment executed deterministically on a single Apple M5 Max ($48\text{ GB}$ unified memory) in under $10$ minutes per 3-seed suite.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

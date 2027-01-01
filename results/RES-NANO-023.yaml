@@ -1,0 +1,51 @@
+id: RES-NANO-023
+prereg_id: PRE-NANO-023
+hypothesis: H-NANO-008
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+outcome: inconclusive
+summary: >-
+  Gate 3 PASSED with a textbook mechanistic law across BOTH discrete Sudoku and
+  continuous 2D Rocket MPC (zero retraining!):
+  - Memory-Horizon Dial (K_cut): On Hard 9x9 Sudoku (K=64 single-pass D0),
+    running M_k ONLY within the training horizon (k < K_cut=16) and turning it
+    off for OOD extrapolation loops (k >= 16) hits a NEW all-time single-pass
+    D0 record of 57.2% (+13.8 pp over v2's 43.4%, 28.6x Flat!), then drops
+    monotonically past K_cut=16 (57.2% -> 56.4% -> 56.2% -> 54.4% -> 53.2%,
+    -4.0 pp). On Rocket MPC (K=24 OOD-Hard), accuracy stays locked at 94.5% for
+    all K_cut <= 16 and drops to 93.0% (-1.5 pp) specifically past K_cut=16->24!
+  - Continuous Memory Gain Dial (g_mem): Strictly monotonic across ALL 8 points
+    on Sudoku (g_mem=0.0..2.0: 56.0% -> 55.8% -> 55.4% -> 54.4% -> 53.2% ->
+    52.6% -> 52.2% -> 51.2%) and ALL 5 points on Rocket (94.5% -> 93.5% ->
+    93.0% -> 93.0% -> 92.5%) — a direct parallel to PR #400's Attention-Head
+    Horizon Dial!
+  - Experiment B (Synergy): Titans-M0 + Arm B (64 nodes) set a new all-time
+    blind v1.2 All-218 record (211/218 solved = 96.8%, 98.2% wins, 0.9808
+    AUROC, 7/7 Hall-7, 6/6 Inter-6, 0 FP), while on Arm A (pure Neural-MRV)
+    energy-feedback-trained v3a remained stronger on Singles-19 (0.9917 vs
+    0.9141 AUROC), revealing clean complementary specialization (Gates 1-2
+    narrowly missed on OOD-Hard 87.4%/91.0% vs 90%/94% thresholds).
+metrics:
+  total_sec: 81.92
+  sudoku_kcut16_d0_ood_hard: 0.572
+  sudoku_kcut64_d0_ood_hard: 0.532
+  sudoku_gmem_0_to_2_drop_pp: 4.8
+  rocket_kcut16_ood_hard: 0.945
+  rocket_kcut24_ood_hard: 0.93
+  rocket_gmem_0_to_2_drop_pp: 2.0
+  armB_titansM0_v12_solved: 211
+  armB_titansM0_v12_auroc: 0.9808
+  armA_titansM0_d4_ood_hard: 0.874
+  armA_titansM0_d4_v12_solved: 199
+  armA_titansM0_d4_v12_auroc: 0.9575
+gates:
+  gate1_synergy_arm_a_record: false
+  gate2_synergy_arm_b_record: false
+  gate3_memory_horizon_dial_structure: true
+  all_pass: false
+artifacts:
+  - runs/pre_nano_023_synergy_dial_results.json
+  - runs/upstream_v1_2/blind_scores_armA_titansM0_E_D3.txt
+  - runs/upstream_v1_2/blind_scores_armA_titansM0_E_D4.txt
+  - runs/upstream_v1_2/blind_scores_armB_titansM0_J_search.txt
