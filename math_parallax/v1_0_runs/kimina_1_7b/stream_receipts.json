@@ -1,0 +1,135 @@
+[
+  {
+    "mode": "PROVE",
+    "family": "modular_quadratic_residue",
+    "statement": "\u2200 n : Nat, (n * n) % 107 \u2260 28",
+    "proof": "  intro n\n  have hred : (n * n) % 107 = ((n % 107) * (n % 107)) % 107 := by rw [Nat.mul_mod]\n  rw [hred]\n  have hlt : n % 107 < 107 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 107, (k.val * k.val) % 107 \u2260 28 := by decide\n  exact hall \u27e8n % 107, hlt\u27e9",
+    "uid": "st_modqr_02_T"
+  },
+  {
+    "mode": "PROVE",
+    "family": "oblong_modular_residue",
+    "statement": "\u2200 n : Nat, (n * n + n) % 149 \u2260 27",
+    "proof": "  intro n\n  have hred : (n * n + n) % 149 = ((n % 149) * (n % 149) + (n % 149)) % 149 := by\n    rw [Nat.add_mod, Nat.mul_mod, Nat.add_mod ((n % 149) * (n % 149)), Nat.mod_mod]\n  rw [hred]\n  have hlt : n % 149 < 149 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 149, (k.val * k.val + k.val) % 149 \u2260 27 := by decide\n  exact hall \u27e8n % 149, hlt\u27e9",
+    "uid": "st_obmod_02_T"
+  },
+  {
+    "mode": "REFUTE",
+    "family": "scaled_quadratic_bound",
+    "statement": "\u00ac (\u2200 n : Int, 3 * n * n - 372 * n + 11532 > 0)",
+    "proof": "  intro h\n  have h0 := h 62\n  omega",
+    "uid": "st_scq_02_F"
+  },
+  {
+    "mode": "REFUTE",
+    "family": "perfect_square_barrier",
+    "statement": "\u00ac (\u2200 n : Int, n * n \u2260 5041)",
+    "proof": "  intro h\n  exact h 71 (by omega)",
+    "uid": "st_psq_03_F"
+  },
+  {
+    "mode": "REFUTE",
+    "family": "two_var_sum_of_squares",
+    "statement": "\u00ac (\u2200 x y : Int, x * x - 124 * x + y * y - 148 * y + 9320 > 0)",
+    "proof": "  intro h\n  have h0 := h 62 74\n  omega",
+    "uid": "st_sos2_03_F"
+  },
+  {
+    "mode": "PROVE",
+    "family": "oblong_modular_residue",
+    "statement": "\u2200 n : Nat, (n * n + n) % 149 \u2260 45",
+    "proof": "  intro n\n  have hred : (n * n + n) % 149 = ((n % 149) * (n % 149) + (n % 149)) % 149 := by\n    rw [Nat.add_mod, Nat.mul_mod, Nat.add_mod ((n % 149) * (n % 149)), Nat.mod_mod]\n  rw [hred]\n  have hlt : n % 149 < 149 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 149, (k.val * k.val + k.val) % 149 \u2260 45 := by decide\n  exact hall \u27e8n % 149, hlt\u27e9",
+    "uid": "st_obmod_04_T"
+  },
+  {
+    "mode": "PROVE",
+    "family": "oblong_modular_residue",
+    "statement": "\u2200 n : Nat, (n * n + n) % 149 \u2260 40",
+    "proof": "  intro n\n  have hred : (n * n + n) % 149 = ((n % 149) * (n % 149) + (n % 149)) % 149 := by\n    rw [Nat.add_mod, Nat.mul_mod, Nat.add_mod ((n % 149) * (n % 149)), Nat.mod_mod]\n  rw [hred]\n  have hlt : n % 149 < 149 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 149, (k.val * k.val + k.val) % 149 \u2260 40 := by decide\n  exact hall \u27e8n % 149, hlt\u27e9",
+    "uid": "st_obmod_03_T"
+  },
+  {
+    "mode": "PROVE",
+    "family": "modular_quadratic_residue",
+    "statement": "\u2200 n : Nat, (n * n) % 107 \u2260 26",
+    "proof": "  intro n\n  have hred : (n * n) % 107 = ((n % 107) * (n % 107)) % 107 := by rw [Nat.mul_mod]\n  rw [hred]\n  have hlt : n % 107 < 107 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 107, (k.val * k.val) % 107 \u2260 26 := by decide\n  exact hall \u27e8n % 107, hlt\u27e9",
+    "uid": "st_modqr_01_T"
+  },
+  {
+    "mode": "PROVE",
+    "family": "modular_quadratic_residue",
+    "statement": "\u2200 n : Nat, (n * n) % 149 \u2260 18",
+    "proof": "  intro n\n  have hred : (n * n) % 149 = ((n % 149) * (n % 149)) % 149 := by rw [Nat.mul_mod]\n  rw [hred]\n  have hlt : n % 149 < 149 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 149, (k.val * k.val) % 149 \u2260 18 := by decide\n  exact hall \u27e8n % 149, hlt\u27e9",
+    "uid": "st_modqr_04_T"
+  },
+  {
+    "mode": "REFUTE",
+    "family": "quadratic_completion",
+    "statement": "\u00ac (\u2200 n : Int, n * n - 104 * n + 2704 > 0)",
+    "proof": "  intro h\n  have h0 := h 52\n  omega",
+    "uid": "st_sq_01_F"
+  },
+  {
+    "mode": "REFUTE",
+    "family": "quadratic_completion",
+    "statement": "\u00ac (\u2200 n : Int, n * n - 188 * n + 8836 > 0)",
+    "proof": "  intro h\n  have h0 := h 94\n  omega",
+    "uid": "st_sq_05_F"
+  },
+  {
+    "mode": "PROVE",
+    "family": "modular_quadratic_residue",
+    "statement": "\u2200 n : Nat, (n * n) % 149 \u2260 21",
+    "proof": "  intro n\n  have hred : (n * n) % 149 = ((n % 149) * (n % 149)) % 149 := by rw [Nat.mul_mod]\n  rw [hred]\n  have hlt : n % 149 < 149 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 149, (k.val * k.val) % 149 \u2260 21 := by decide\n  exact hall \u27e8n % 149, hlt\u27e9",
+    "uid": "st_modqr_05_T"
+  },
+  {
+    "mode": "REFUTE",
+    "family": "perfect_square_barrier",
+    "statement": "\u00ac (\u2200 n : Int, n * n \u2260 10201)",
+    "proof": "  intro h\n  exact h 101 (by omega)",
+    "uid": "st_psq_05_F"
+  },
+  {
+    "mode": "PROVE",
+    "family": "quadratic_completion",
+    "statement": "\u2200 n : Int, n * n - 104 * n + 2705 > 0",
+    "proof": "  intro n\n  have h := sq_nonneg (n - 52)\n  have eq : n * n - 104 * n + 2705 = (n - 52) * (n - 52) + 1 := by grind\n  omega",
+    "uid": "st_sq_01_T"
+  },
+  {
+    "mode": "PROVE",
+    "family": "two_var_sum_of_squares",
+    "statement": "\u2200 x y : Int, x * x - 104 * x + y * y - 116 * y + 6069 > 0",
+    "proof": "  intro x y\n  have h := sq_nonneg (x - 52)\n  have h' := sq_nonneg (y - 58)\n  have eq : x * x - 104 * x + y * y - 116 * y + 6069 = (x - 52) * (x - 52) + (y - 58) * (y - 58) + 1 := by grind\n  omega",
+    "uid": "st_sos2_01_T"
+  },
+  {
+    "mode": "PROVE",
+    "family": "oblong_modular_residue",
+    "statement": "\u2200 n : Nat, (n * n + n) % 109 \u2260 35",
+    "proof": "  intro n\n  have hred : (n * n + n) % 109 = ((n % 109) * (n % 109) + (n % 109)) % 109 := by\n    rw [Nat.add_mod, Nat.mul_mod, Nat.add_mod ((n % 109) * (n % 109)), Nat.mod_mod]\n  rw [hred]\n  have hlt : n % 109 < 109 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 109, (k.val * k.val + k.val) % 109 \u2260 35 := by decide\n  exact hall \u27e8n % 109, hlt\u27e9",
+    "uid": "st_obmod_01_T"
+  },
+  {
+    "mode": "REFUTE",
+    "family": "perfect_square_barrier",
+    "statement": "\u00ac (\u2200 n : Int, n * n \u2260 4489)",
+    "proof": "  intro h\n  exact h 67 (by omega)",
+    "uid": "st_psq_02_F"
+  },
+  {
+    "mode": "PROVE",
+    "family": "oblong_modular_residue",
+    "statement": "\u2200 n : Nat, (n * n + n) % 149 \u2260 52",
+    "proof": "  intro n\n  have hred : (n * n + n) % 149 = ((n % 149) * (n % 149) + (n % 149)) % 149 := by\n    rw [Nat.add_mod, Nat.mul_mod, Nat.add_mod ((n % 149) * (n % 149)), Nat.mod_mod]\n  rw [hred]\n  have hlt : n % 149 < 149 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 149, (k.val * k.val + k.val) % 149 \u2260 52 := by decide\n  exact hall \u27e8n % 149, hlt\u27e9",
+    "uid": "st_obmod_05_T"
+  },
+  {
+    "mode": "PROVE",
+    "family": "modular_quadratic_residue",
+    "statement": "\u2200 n : Nat, (n * n) % 107 \u2260 32",
+    "proof": "  intro n\n  have hred : (n * n) % 107 = ((n % 107) * (n % 107)) % 107 := by rw [Nat.mul_mod]\n  rw [hred]\n  have hlt : n % 107 < 107 := Nat.mod_lt n (by omega)\n  have hall : \u2200 k : Fin 107, (k.val * k.val) % 107 \u2260 32 := by decide\n  exact hall \u27e8n % 107, hlt\u27e9",
+    "uid": "st_modqr_03_T"
+  }
+]
