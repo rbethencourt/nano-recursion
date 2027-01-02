@@ -1,4 +1,4 @@
-\begin{thebibliography}{15}
+\begin{thebibliography}{13}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -7,35 +7,35 @@
 
 \bibitem[Assran et~al.(2023)Assran, Duval, Misra, Bojanowski, Vincent, Rabbat,
   LeCun, and Ballas]{assran2023ijepa}
-Mahmoud Assran, Quentin Duval, Ishan Misra, Piotr Bojanowski, Pascal Vincent,
-  Michael Rabbat, Yann LeCun, and Nicolas Ballas.
+M.~Assran, Q.~Duval, I.~Misra, P.~Bojanowski, P.~Vincent, M.~Rabbat, Y.~LeCun,
+  and N.~Ballas.
 \newblock Self-supervised learning from images with a joint-embedding
   predictive architecture.
 \newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
   and Pattern Recognition (CVPR)}, 2023.
 
 \bibitem[Bardes et~al.(2022)Bardes, Ponce, and LeCun]{bardes2022vicreg}
-Adrien Bardes, Jean Ponce, and Yann LeCun.
+A.~Bardes, J.~Ponce, and Y.~LeCun.
 \newblock {VICReg}: Variance-invariance-covariance regularization for
   self-supervised learning.
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2022.
 
 \bibitem[Bethencourt(2027{\natexlab{a}})]{bethencourt2027horizon}
-Ryan Bethencourt.
+R.~Bethencourt.
 \newblock Horizon interference and intrinsic energy verification in small
   looped transformers: A preregistered cross-domain study, 2027{\natexlab{a}}.
 \newblock URL \url{https://doi.org/10.5281/zenodo.25881492}.
 
 \bibitem[Bethencourt(2027{\natexlab{b}})]{bethencourt2027mathparallax}
-Ryan Bethencourt.
+R.~Bethencourt.
 \newblock Math-parallax: Zero-error certified mathematical verdicts with
   abstention via dual-sided prover-refuter loops and verifier-gated test-time
   training, 2027{\natexlab{b}}.
 \newblock URL \url{https://doi.org/10.5281/zenodo.25897813}.
 
 \bibitem[Bianconi(2021)]{bianconi2021topological}
-Ginestra Bianconi.
+G.~Bianconi.
 \newblock The topological {Dirac} equation of networks and simplicial
   complexes.
 \newblock \emph{Journal of Physics: Complexity}, 2\penalty0 (3):\penalty0
@@ -43,15 +43,14 @@ Ginestra Bianconi.
 
 \bibitem[Bodnar et~al.(2022)Bodnar, Di~Giovanni, Chamberlain, Li{\`o}, and
   Bronstein]{bodnar2022sheaf}
-Cristian Bodnar, Francesco Di~Giovanni, Benjamin~Paul Chamberlain, Pietro
-  Li{\`o}, and Michael~M. Bronstein.
+C.~Bodnar, F.~Di~Giovanni, B.~P. Chamberlain, P.~Li{\`o}, and M.~M. Bronstein.
 \newblock Neural sheaf diffusion: A topological perspective on heterophily and
   oversmoothing in {GNNs}.
 \newblock In \emph{Advances in Neural Information Processing Systems
   (NeurIPS)}, 2022.
 
 \bibitem[Brouard et~al.(2020)Brouard, de~Givry, and Schiex]{brouard2020cp}
-C{\'e}line Brouard, Simon de~Givry, and Thomas Schiex.
+C.~Brouard, S.~de~Givry, and T.~Schiex.
 \newblock Pushing data into {CP} models using graphical model learning and
   solving.
 \newblock In \emph{Principles and Practice of Constraint Programming (CP)},
@@ -59,42 +58,28 @@ C{\'e}line Brouard, Simon de~Givry, and Thomas Schiex.
 
 \bibitem[Calmon et~al.(2022)Calmon, Restrepo, Torres, and
   Bianconi]{calmon2022dirac}
-Lucille Calmon, Juan~G. Restrepo, Joaqu{\'i}n~J. Torres, and Ginestra Bianconi.
+L.~Calmon, J.~G. Restrepo, J.~J. Torres, and G.~Bianconi.
 \newblock Dirac synchronization is rhythmic and discontinuous at the onset.
 \newblock \emph{Communications Physics}, 5:\penalty0 253, 2022.
 
 \bibitem[de~Moura and Ullrich(2021)]{moura2021lean4}
-Leonardo de~Moura and Sebastian Ullrich.
+L.~de~Moura and S.~Ullrich.
 \newblock The {Lean 4} theorem prover and programming language.
 \newblock In \emph{Conference on Automated Deduction (CADE)}, pages 625--635,
   2021.
 
-\bibitem[{DeepNeuron} and Contributors(2026)]{deepneuron2026openrecursion}
-{DeepNeuron} and Contributors.
-\newblock Open-recursion: Preregistered research on looped transformers and
-  parallax matched-twin abstention.
-\newblock \url{https://github.com/DeepNeuron/open-recursion}, 2026.
-
-\bibitem[Dehghani et~al.(2019)Dehghani, Gouws, Vinyals, Uszkoreit, and
-  Kaiser]{dehghani2019universal}
-Mostafa Dehghani, Stephan Gouws, Oriol Vinyals, Jakob Uszkoreit, and {\L}ukasz
-  Kaiser.
-\newblock Universal transformers.
-\newblock In \emph{International Conference on Learning Representations
-  (ICLR)}, 2019.
-
 \bibitem[LeCun(2022)]{lecun2022path}
-Yann LeCun.
+Y.~LeCun.
 \newblock A path towards autonomous machine intelligence.
 \newblock OpenReview Preprint, 2022.
 
 \bibitem[Lim(2020)]{lim2020hodge}
-Lek-Heng Lim.
+L.-H. Lim.
 \newblock Hodge {Laplacians} on graphs.
 \newblock \emph{SIAM Review}, 62\penalty0 (3):\penalty0 685--715, 2020.
 
 \bibitem[Pocklington(1914)]{pocklington1914}
-Henry~Cabourn Pocklington.
+H.~C. Pocklington.
 \newblock The determination of the prime or composite nature of large numbers
   by {Fermat's} theorem.
 \newblock \emph{Proceedings of the Cambridge Philosophical Society},
@@ -102,8 +87,7 @@ Henry~Cabourn Pocklington.
 
 \bibitem[Xin et~al.(2024)Xin, Guo, Shao, Ren, Zhu, Liu, Ruan, Li, and
   Liang]{xin2024deepseekprover}
-Huajian Xin, Daya Guo, Zhihong Shao, Zhizhou Ren, Qihao Zhu, Bo~Liu, Chong
-  Ruan, Wenda Li, and Xiaodan Liang.
+H.~Xin, D.~Guo, Z.~Shao, Z.~Ren, Q.~Zhu, B.~Liu, C.~Ruan, W.~Li, and X.~Liang.
 \newblock {DeepSeek-Prover}: Advancing theorem proving in {LLMs} through
   large-scale synthetic data, 2024.
 
