@@ -1,0 +1,22 @@
+id: PRE-NANO-028
+hypothesis: H-NANO-011
+title: "Math-PARALLAX v1.0 (100 Twins = 200 Propositions, 8 Families): Balanced Replay-Buffer VG-TTT and 1.7B -> 4B -> 8B Multi-Model Scaling Study"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: preregistered
+design:
+  held_out_test: "math_parallax/math_parallax_v1_0_test.json (100 minimal-edit twins = 200 shuffled standalone zero-import Lean v4.37.1 propositions across 8 families; 100% stall omega, grind, decide, and |x|<=50 brute force)"
+  disjoint_stream: "math_parallax/math_parallax_v1_0_stream.json (40 disjoint twins = 80 unlabeled propositions, 0% overlap with test; ZERO ground-truth labels exposed)"
+  syntax_anchors: "16 tiny (constants <= 5) generic standalone Lean v4.37.1 idioms (1 proof + 1 refutation per family), identical across all frozen 8-shot prompts and Balanced VG-TTT replay buffers"
+  models_4bit_mlx:
+    - "Kimina-Prover-Distill-1.7B-4bit (1.7B Lean specialist)"
+    - "mlx-community/Qwen3-4B-Instruct-2507-4bit (4B general instruct)"
+    - "Goedel-Prover-V2-8B-4bit (8B Lean specialist)"
+  budget: "<= 4 Lean v4.37.1 calls per proposition across all Lean-verified arms; exact header injection; sorry/admit/axiom/native_decide/unsafe forbidden"
+gates:
+  gate1_zero_soundness_error: "0/200 soundness errors across EVERY Lean-verified arm and EVERY model scale (1.7B, 4B, 8B)"
+  gate2_qwen4b_dual_beats_one_sided: "Qwen3-4B Balanced VG-TTT Dual-Sided beats equal-budget One-Sided by >= +20.0 pp total certified accuracy on the 200 held-out props"
+  gate3_qwen4b_balanced_beats_frozen: "Qwen3-4B Balanced VG-TTT Dual-Sided beats Frozen 8-Shot Dual-Sided on total certified accuracy AND full-twin resolution without forgetting modular families"
+  gate4_break_mathlib_lockin: "Balanced VG-TTT lifts BOTH Kimina-1.7B and Goedel-8B from near-zero frozen standalone Lean accuracy to >= +20.0 pp higher certified accuracy on Math-PARALLAX v1.0"
+  gate5_positive_scale_or_frontier: "Best 4B or 8B Balanced VG-TTT Dual-Sided arm achieves >= 55% total certified accuracy (>= 110/200) and >= 40/100 full-twin mechanical resolution at 0.0% soundness errors"

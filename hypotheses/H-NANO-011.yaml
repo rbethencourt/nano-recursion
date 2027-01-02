@@ -1,0 +1,31 @@
+id: H-NANO-011
+title: "Balanced Replay-Buffer Verifier-Gated LoRA TTT + Dual-Sided Prover-Refuter Loops Scale Across 1.7B, 4B, and 8B Local Models on 100-Twin Math-PARALLAX v1.0 Without Mathlib or Soundness Errors"
+date: "2027-01-01"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+status: active
+claim: >-
+  Scaling Math-PARALLAX from 24 twins (5 families) to 100 Lean-certified
+  anti-shortcut minimal-edit twins (200 standalone zero-import Lean v4.37.1
+  propositions across 8 algebraic and number-theoretic families) plus a 100%
+  disjoint 40-twin (80-proposition) unlabeled stream:
+    (a) Balanced Replay-Buffer VG-TTT (combining 16 tiny <=5 generic syntax
+        anchors with ALL self-discovered Lean-verified stream receipts under
+        gentle lr=3e-5 4-layer MLX LoRA) cures the replay-buffer forgetting
+        observed in RES-NANO-027b while lifting certified accuracy and full-twin
+        mechanical resolution over Frozen 8-Shot prompting at lower or equal
+        verifier compute,
+    (b) Dual-Sided Prover-Refuter + PARALLAX strictly dominates equal-budget
+        One-Sided Recursive Lean Provers by >= +20.0 pp total certified accuracy
+        across all 200 held-out propositions while slashing Single-Pass small-
+        LLM mathematical hallucinations to 0.0% soundness errors, and
+    (c) Balanced VG-TTT breaks "Mathlib Dependency Lock-In" on specialist Lean
+        provers (Kimina-Prover-Distill-1.7B-4bit and Goedel-Prover-V2-8B-4bit),
+        unlocking a positive 1.7B -> 4B -> 8B certified scaling curve in
+        standalone zero-import Lean v4.37.1.
+falsification: >-
+  Falsified if (1) ANY Lean-verified arm emits a false proof or false refutation
+  (soundness errors > 0), OR (2) Balanced VG-TTT Dual-Sided fails to beat
+  equal-budget Balanced VG-TTT One-Sided by >= +20.0 pp on the 200 held-out
+  propositions, OR (3) Balanced VG-TTT fails to beat Frozen 8-Shot Dual-Sided
+  on at least 2 of the 3 model scales (1.7B, 4B, 8B).
