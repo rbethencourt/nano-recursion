@@ -1,0 +1,71 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bethencourt(2027)]{bethencourt2027horizon}
+Ryan Bethencourt.
+\newblock Horizon interference and intrinsic energy verification in small
+  looped transformers: A preregistered cross-domain study.
+\newblock \url{https://doi.org/10.5281/zenodo.25881492}, 2027.
+
+\bibitem[de~Moura and Ullrich(2021)]{moura2021lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {Lean 4} theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- {CADE 28}}, pages 625--635. Springer,
+  2021.
+
+\bibitem[{DeepNeuron Contributors}(2026)]{deepneuron2026openrecursion}
+{DeepNeuron Contributors}.
+\newblock Open recursion: Preregistered scientific protocols, {PARALLAX}, and
+  {AGPI-Zero}.
+\newblock \url{https://github.com/DeepNeuron/open-recursion}, 2026.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock \emph{arXiv preprint arXiv:2106.09685}, 2021.
+
+\bibitem[Lin et~al.(2025)Lin, Tang, Lyu, Yang, Chung, Zhao, Jiang, Geng, Ge,
+  Sun, Wu, Gesi, Lu, Acuna, Yang, Lin, Choi, Chen, Arora, and
+  Jin]{lin2025goedel}
+Yong Lin, Shange Tang, Bohan Lyu, Ziran Yang, Jui-Hui Chung, Haoyu Zhao, Lai
+  Jiang, Yihan Geng, Jiawei Ge, Jingruo Sun, Jiayun Wu, Jiri Gesi, Ximing Lu,
+  David Acuna, Kaiyu Yang, Hongzhou Lin, Yejin Choi, Danqi Chen, Sanjeev Arora,
+  and Chi Jin.
+\newblock {Goedel-Prover-V2}: Scaling formal theorem proving with scaffolded
+  data synthesis and self-correction.
+\newblock \emph{arXiv preprint arXiv:2508.03613}, 2025.
+
+\bibitem[{Qwen Team}(2025)]{qwen2025qwen3}
+{Qwen Team}.
+\newblock {Qwen3} technical report.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Wang et~al.(2025)Wang, Unsal, Lin, Baksys, Liu, Dos~Santos, Sung,
+  Vinyes, Ying, Zhu, Lu, de~Saxc{\'e}, Bailey, Song, Xiao, Zhang, Zhang, Pu,
+  Zhu, Liu, Bayer, Michel, Yu, Dreyfus-Schmidt, Tunstall, Pagani, Machado,
+  Bourigault, Wang, Polu, Barroyer, Li, Niu, Fleureau, Hu, Yu, Wang, Yang, Liu,
+  and Li]{wang2025kimina}
+Haiming Wang, Mert Unsal, Xiaohan Lin, Mantas Baksys, Junqi Liu, Marco
+  Dos~Santos, Flood Sung, Marina Vinyes, Zhenzhe Ying, Zekai Zhu, Jianqiao Lu,
+  Hugues de~Saxc{\'e}, Bolton Bailey, Chendong Song, Chenjun Xiao, Dehao Zhang,
+  Ebony Zhang, Frederick Pu, Han Zhu, Jiawei Liu, Jonas Bayer, Julien Michel,
+  Longhui Yu, L{\'e}o Dreyfus-Schmidt, Lewis Tunstall, Luigi Pagani, Moreira
+  Machado, Pauline Bourigault, Ran Wang, Stanislas Polu, Thibaut Barroyer,
+  Wen-Ding Li, Yazhe Niu, Yann Fleureau, Yangyang Hu, Zhouliang Yu, Zihan Wang,
+  Zhilin Yang, Zhengying Liu, and Jia Li.
+\newblock {Kimina-Prover} preview: Towards large formal reasoning models with
+  reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:2504.11354}, 2025.
+
+\bibitem[Zelikman et~al.(2022)Zelikman, Wu, Mu, and Goodman]{zelikman2022star}
+Eric Zelikman, Yuhuai Wu, Jesse Mu, and Noah~D. Goodman.
+\newblock {STaR}: Bootstrapping reasoning with reasoning.
+\newblock \emph{arXiv preprint arXiv:2203.14465}, 2022.
+
+\end{thebibliography}

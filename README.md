@@ -25,13 +25,18 @@
 
 ---
 
-## Latest Milestone (Paper 2 Pilot): Math-PARALLAX + Verifier-Gated In-Place LoRA TTT (`H-NANO-009/010`, `PRE-NANO-026..027b`)
+## Latest Milestone (Paper 2 Ready): Math-PARALLAX v1.0 (`100` Twins / `200` Lean v4.37.1 Props, `8` Families) + Balanced VG-TTT `1.7B -> 4B -> 8B` Scaling (`H-NANO-009..011`, `PRE-NANO-026..028`)
 
 <p align="center">
-  <img src="math_parallax/math_parallax_v0_2b_vgttt_chart.png" alt="Math-PARALLAX v0.2b: 19.2s Zero-Label Verifier-Gated LoRA TTT doubles full-twin resolution on 48 held-out Lean v4.37.1 propositions at 0.0% soundness errors" width="900"/>
+  <img src="paper2/figs/fig1_scaling_mathlib_unlock.png" alt="Math-PARALLAX v1.0: Breaking Mathlib Lock-In (0% -> 35% on Kimina-1.7B, 0% -> 59% on Goedel-8B) and Equal-Budget Dominance at 0.0% Soundness Errors" width="900"/>
 </p>
 
-* **5/5 Preregistered Gates Passed ([`RES-NANO-027b.yaml`](results/RES-NANO-027b.yaml)):** On 48 shuffled held-out standalone zero-import Lean v4.37.1 minimal-edit theorem twins (100% stalling `omega`, `grind`, `decide`, and `|x| <= 50` brute force), **19.2 seconds** of zero-label Verifier-Gated In-Place LoRA TTT on `Qwen3-4B-Instruct-2507-4bit` paired with our Dual-Sided Recursive Prover-Refuter loop reached **`52.1%` (`25/48`) certified accuracy**, **`10/24` full twins mechanically resolved (`2.0x` frozen 5-shot)**, **`2.50x` equal-budget One-Sided Prover (`20.8%`)**, **lowest compute (`2.79` avg Lean calls)**, and **`0.0%` (`0/48`) soundness errors**.
+* **Full Paper 2 Preprint Bundle Ready:** [`paper2/main.pdf`](paper2/main.pdf) | [`paper2/hexagon_submission.zip`](paper2/hexagon_submission.zip) | [`paper2/tmlr_anonymous.pdf`](paper2/tmlr_anonymous.pdf) | Full Result Ledger: [`RES-NANO-028.yaml`](results/RES-NANO-028.yaml).
+* **Zero Soundness Errors (`0 / 1,400` Lean-Verified Verdicts):** Across all 100 held-out minimal-edit theorem twins (200 standalone zero-import Lean v4.37.1 propositions across 8 families; 100% stalling `omega`, `grind`, `decide`, and `|x| <= 50` brute force), header-locked Dual-Sided Prover-Refuter loops slash Single-Pass `Qwen3-4B`'s **`25.0%` (`25/100`) false-TRUE hallucinations** to **`0.0%`**.
+* **Shattering Mathlib Dependency Lock-In & Monotonic `1.7B -> 4B -> 8B` Scaling (4-bit MLX on Apple M5 Max, `<=4` Lean Calls):**
+  * **`Kimina-Prover-1.7B`:** Frozen `0.0%` (`0/200`) -> **`35.0%` (`70/200`, `11/100` full twins, `3.08` calls, `0` err)** via `36s` Balanced VG-TTT LoRA.
+  * **`Qwen3-4B-Instruct`:** Frozen `45.5%` (`91/200`) / One-Sided `30.5%` -> **`52.0%` (`104/200`, `27/100` full twins, `2.66` calls, `0` err)** via `61s` Balanced VG-TTT LoRA (curing modular forgetting `0% -> 92.9%`).
+  * **`Goedel-Prover-V2-8B`:** Frozen `0.0%` (`0/200`) / One-Sided `32.0%` (`64/100` proved) -> **`59.0%` (`118/200`: `64/100` proved + `54/100` refuted, `34/100` full twins, `2.50` calls, `0` err)** via `129s` Balanced VG-TTT LoRA (`+27.0 pp` over equal-budget One-Sided at `18%` fewer Lean calls!).
 
 ---
 
