@@ -13,10 +13,13 @@
 \usepackage{caption}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{placeins}
+\usepackage{mdframed}
 
 \newtheorem{proposition}{Proposition}
 
 \definecolor{linkblue}{HTML}{1D4ED8}
+\definecolor{boxbg}{HTML}{F8FAFC}
+\definecolor{boxborder}{HTML}{CBD5E1}
 \hypersetup{
   colorlinks=true,
   linkcolor=linkblue,
@@ -39,45 +42,90 @@
 \maketitle
 
 \begin{abstract}
-Small language models ($1.7\text{B}$--$8\text{B}$ parameters) running on consumer laptops often hallucinate plausible proofs for subtly false claims, while existing recursive formal provers operate \emph{one-sidedly}: they attempt to prove $P$ yet cannot tell ``too hard for me'' from ``$P$ is false.'' Extending \textsc{PARALLAX} matched-twin abstention \citep{deepneuron2026openrecursion,bethencourt2027horizon} to formal math, we introduce \textbf{\textsc{Math-PARALLAX} v1.0}: $100$ held-out minimal-edit theorem twins ($200$ standalone zero-import Lean v4.37.1 propositions across $8$ families) plus a disjoint $40$-twin ($80$-proposition) unlabeled stream. Every false twin differs by one constant with smallest counterexample past $|x| > 50$, stalling Lean's built-in tactics (\texttt{omega}, \texttt{grind}, \texttt{decide}) and small-integer brute force ($100\%$). Evaluating three $4$-bit local models (\texttt{Kimina-1.7B}, \texttt{Qwen3-4B}, \texttt{Goedel-8B}) under an identical $\le 4$ Lean-call cap yields three findings:
+When small language models ($1.7\text{B}$--$8\text{B}$) solve mathematics on a laptop, they face a sharp truthfulness gap: unverified models confidently hallucinate proofs for subtly false claims, while existing formal provers work \emph{one-sidedly} and cannot tell ``too hard for me'' from ``actually false.'' Extending \textsc{PARALLAX} matched-twin abstention \citep{deepneuron2026openrecursion,bethencourt2027horizon} to formal math, we introduce \textbf{\textsc{Math-PARALLAX} v1.0}: $100$ held-out minimal-edit theorem twins ($200$ standalone zero-import Lean v4.37.1 propositions across $8$ families) plus a disjoint $40$-twin ($80$-proposition) unlabeled stream. Each false twin differs by one constant and hides its smallest counterexample past $|x| > 50$, defeating Lean's built-in automation (\texttt{omega}, \texttt{grind}, \texttt{decide}) and small-integer brute force ($100\%$). Evaluating three $4$-bit local models (\texttt{Kimina-1.7B}, \texttt{Qwen3-4B}, \texttt{Goedel-8B}) under an identical $\le 4$ compiler-call cap yields three findings:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Equal-Budget Dominance at Zero Soundness Error.} Single-pass \texttt{Qwen3-4B} commits $25.0\%$ ($25/100$) false-TRUE hallucinations on false twins. Our interleaved \textbf{Dual-Sided Recursive Prover-Refuter} (competing $P$ and $\neg P$ loops with header-locked Lean verification and \textsc{PARALLAX} retraction) achieves \textbf{$0/1{,}400$ ($0.0\%$) soundness errors} and beats equal-budget One-Sided Provers by $+21.5\text{ pp}$ on \texttt{Qwen3-4B} ($52.0\%$ vs.\ $30.5\%$) and $+27.0\text{ pp}$ on \texttt{Goedel-8B} ($59.0\%$ vs.\ $32.0\%$, matching $64/100$ true proofs while adding $54/100$ refutations at $18\%$ fewer verifier calls).
-  \item \textbf{Shattering Mathlib Dependency Lock-In via Balanced VG-TTT.} Both specialist provers score $0.0\%$ ($0/200$) frozen in standalone Lean v4.37.1 even with $16$ in-context idioms. \textbf{Balanced Replay-Buffer Verifier-Gated LoRA TTT} ($16$ tiny $\le 5$ syntax anchors plus zero-label self-discovered stream receipts in $36$--$129\text{ s}$ on Apple M5 Max) lifts \texttt{Kimina-1.7B} $0.0\% \to 35.0\%$ ($11$ full twins), \texttt{Qwen3-4B} $45.5\% \to 52.0\%$ ($27$ full twins, curing modular forgetting $0\% \to 92.9\%$), and \texttt{Goedel-8B} $0.0\% \to 59.0\%$ ($34$ full twins).
-  \item \textbf{Monotonic Laptop Scaling.} Certified accuracy ($35.0\% \to 52.0\% \to 59.0\%$), full twins ($11 \to 27 \to 34/100$), and verifier efficiency ($3.08 \to 2.66 \to 2.50$ calls) scale monotonically from $1.7\text{B} \to 4\text{B} \to 8\text{B}$, while modular root-finding and bilinear Diophantine witnesses remain honestly calibrated as abstentions.
+  \item \textbf{Zero Hallucination at Lower Compute.} Single-pass \texttt{Qwen3-4B} hallucinates \texttt{TRUE} on $25.0\%$ ($25/100$) of false twins. Our interleaved \textbf{Dual-Sided Recursive Prover-Refuter} (competing $P$ and $\neg P$ loops with header-locked Lean checks and abstention on stall) achieves \textbf{$0/1{,}400$ ($0.0\%$) soundness errors} and beats equal-budget One-Sided Provers by $+21.5\text{ pp}$ on \texttt{Qwen3-4B} ($52.0\%$ vs.\ $30.5\%$) and $+27.0\text{ pp}$ on \texttt{Goedel-8B} ($59.0\%$ vs.\ $32.0\%$, matching all $64/100$ true proofs while adding $54/100$ refutations at $18\%$ fewer verifier calls).
+  \item \textbf{Shattering Mathlib Dependency Lock-In via Balanced VG-TTT.} Frozen specialist provers score $0.0\%$ ($0/200$) in standalone Lean v4.37.1 even with $16$ in-context idioms. Just $36$--$129\text{ s}$ of \textbf{Balanced Replay-Buffer Verifier-Gated LoRA TTT} on Apple M5 Max ($16$ tiny $\le 5$ syntax anchors plus zero-label self-discovered receipts) lifts \texttt{Kimina-1.7B} $0.0\% \to 35.0\%$ ($11$ full twins), \texttt{Qwen3-4B} $45.5\% \to 52.0\%$ ($27$ full twins, curing modular forgetting $0\% \to 92.9\%$), and \texttt{Goedel-8B} $0.0\% \to 59.0\%$ ($34$ full twins).
+  \item \textbf{Monotonic Laptop Scaling.} From $1.7\text{B} \to 4\text{B} \to 8\text{B}$, certified accuracy ($35.0\% \to 52.0\% \to 59.0\%$), full twins ($11 \to 27 \to 34/100$), and speed ($3.08 \to 2.66 \to 2.50$ calls) all scale monotonically, while modular roots and bilinear Diophantine witnesses remain honestly calibrated as abstentions.
 \end{enumerate}
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
 
-Open-weights formal theorem provers such as \textsc{Kimina-Prover} \citep{wang2025kimina} and \textsc{Goedel-Prover-V2} \citep{lin2025goedel} have rapidly advanced automated proof generation in Lean~4 \citep{moura2021lean4}, demonstrating that compact $1.7\text{B}$--$8\text{B}$ parameter models can solve challenging competition problems when coupled with iterative compiler feedback. Yet two critical blind spots limit the real-world reliability of small formal reasoning models:
+Imagine asking a local AI assistant on your laptop to check two nearly identical mathematical statements:
+\[
+  P_{\text{true}}:\ \forall n \in \mathbb{Z},\ 5n^2 - 730n + 26646 > 0,
+  \qquad\text{versus}\qquad
+  P_{\text{false}}:\ \forall n \in \mathbb{Z},\ 5n^2 - 730n + 26645 > 0.
+\]
+They differ by a single unit ($26646$ vs.\ $26645$). If you plug in small integers from $-50$ to $+50$, both formulas output large positive numbers every single time. Yet $P_{\text{true}}$ is always at least $1$ (since $5(n-73)^2 + 1 \ge 1$), whereas $P_{\text{false}}$ quietly hits $0$ at $n = 73$ and fails.
 
-\begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{One-Sided Evaluation Blindness (No Refutation Branch).} Almost all formal math benchmarks evaluate models exclusively on \emph{known-true} theorem statements. When deployed in mathematical discovery or conjecture exploration, however, candidate lemmas are frequently false by a subtle boundary condition or off-by-one constant. An unverified small LLM confidently hallucinates invalid proofs on false claims, whereas a standard one-sided Lean prover simply times out after exhausting its budget: it cannot distinguish ``this theorem is true but beyond my proof budget'' from ``this statement is provably false.''
-  \item \textbf{The Informal-to-Formal Gap and Mathlib Dependency Lock-In.} General-purpose small models (such as \texttt{Qwen3-4B} \citep{qwen2025qwen3}) often identify the right algebraic idea informally yet stumble on Lean syntax. Conversely, specialist provers trained heavily on Mathlib 4 exhibit severe \emph{Mathlib Dependency Lock-In}: when asked to prove elementary theorems in standalone zero-import core Lean v4.37.1 (using built-in \texttt{grind}, \texttt{omega}, and \texttt{decide} rather than Mathlib's \texttt{ring} or \texttt{nlinarith}), frozen specialist provers collapse to $0.0\%$ even when given exact in-context idioms.
-\end{itemize}
+When we hand $P_{\text{false}}$ blindly to a strong $4\text{B}$ local model (\texttt{Qwen3-4B} \citep{qwen2025qwen3}), it declares \textbf{\texttt{VERDICT: TRUE} with \texttt{CONFIDENCE: 100}}. When we hand $P_{\text{false}}$ to a standard recursive formal prover, it burns its entire compute budget trying to prove a false statement and simply gives up with \texttt{UNKNOWN}, leaving the user unable to tell whether the claim is false or merely hard. Even more surprisingly, when we hand \emph{both} statements to state-of-the-art $1.7\text{B}$ and $8\text{B}$ Lean~4 specialist provers (\textsc{Kimina-Prover} \citep{wang2025kimina} and \textsc{Goedel-Prover-V2} \citep{lin2025goedel}) in standalone zero-import Lean~4, \textbf{both specialist models score $0.0\%$ ($0/200$)} even with exact syntax examples right in their prompt.
 
-In our companion study \citep{bethencourt2027horizon}, we addressed epistemic abstention across discrete grids (mazes, 9$\times$9 Sudoku) and continuous physics (2D rocket landing) via the \textsc{PARALLAX} matched-twin framework \citep{deepneuron2026openrecursion}. Here we extend \textsc{PARALLAX} to formal mathematics and test whether lightweight, laptop-scale \textbf{Verifier-Gated Test-Time Training (VG-TTT)} \citep{zelikman2022star,hu2021lora} combined with \textbf{Dual-Sided Prover-Refuter loops} can turn $1.7\text{B}$--$8\text{B}$ local models into strictly hallucination-free mathematical verifiers.
+\begin{mdframed}[backgroundcolor=boxbg,linecolor=boxborder,linewidth=0.8pt,innertopmargin=7pt,innerbottommargin=7pt,innerleftmargin=10pt,innerrightmargin=10pt]
+\small
+\textbf{Worked Example from \textsc{Math-PARALLAX} v1.0 (Twin \texttt{scq\_06}: One Constant Apart).}
+\vspace{3pt}
+
+\noindent\textbf{Single-Pass \texttt{Qwen3-4B} (No Verifier):} Calls $P_{\text{false}}$ \texttt{TRUE} at \texttt{100\%} confidence (hallucination).\\
+\textbf{Frozen \texttt{Goedel-8B} (Zero-Import Lean):} Fails both ($0/2$) by calling unavailable Mathlib tactics (\texttt{ring}, \texttt{nlinarith}).\\
+\textbf{Ours (\texttt{Goedel-8B} + 129\,s Balanced VG-TTT + Dual-Sided Loop):} Mechanically resolves \emph{both} in Lean v4.37.1:
+\vspace{4pt}
+
+\noindent\begin{minipage}[t]{0.56\textwidth}
+\textbf{On $P_{\text{true}}$ (\texttt{PROVED} in 1 Lean call):}
+\begin{verbatim}
+intro n
+have h := sq_nonneg (n - 73)
+have eq : 5 * n * n - 730 * n + 26646 =
+  5 * ((n - 73) * (n - 73)) + 1 := by grind
+omega
+\end{verbatim}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\textbf{On $P_{\text{false}}$ (\texttt{REFUTED} in 2 Lean calls):}
+\begin{verbatim}
+intro h
+have h0 := h 73
+omega
+\end{verbatim}
+\vspace{4pt}
+\emph{Result:} Concrete witness $n = 73$ verified by the Lean kernel; zero guesswork.
+\end{minipage}
+\end{mdframed}
+
+\paragraph{A Brief Primer: What Is Lean~4, and Why Zero-Import?}
+For readers outside formal verification, \textbf{Lean~4} \citep{moura2021lean4} is a programming language built around a small, strict logical kernel that acts as an incorruptible mathematical referee. You cannot bluff Lean~4: a proof compiles \emph{if and only if} every single logical step follows from foundational axioms. Most AI theorem-proving work runs inside \textbf{Mathlib}, a massive community library containing high-level tactics such as \texttt{ring} and \texttt{nlinarith}. Importing Mathlib takes several seconds per check and ties models to library-specific shortcuts. In contrast, \textbf{standalone zero-import Lean v4.37.1} loads nothing but Lean's tiny core (\texttt{omega} for linear integer arithmetic, \texttt{grind} for algebraic identities, and \texttt{decide} for finite checks), compiling in under $0.2\text{ s}$ on a laptop and exposing cleanly whether a model truly understands core formal reasoning.
+
+\paragraph{Two Blind Spots in Small Formal Reasoners.}
+Our work targets two obstacles that currently prevent compact local LLMs ($1.7\text{B}$--$8\text{B}$) from acting as trustworthy mathematical collaborators:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{One-Sided Evaluation Blindness.} Almost all formal math benchmarks test models solely on \emph{known-true} theorems. Real mathematical discovery is messy: conjectures are frequently wrong by a sign, edge case, or off-by-one constant. Without a competing refutation loop, even a Lean-verified prover cannot separate ``unproved'' from ``false.''
+  \item \textbf{The Informal-to-Formal Gap and Mathlib Dependency Lock-In.} General small LLMs often spot the right algebra in plain English yet stumble on formal syntax. Conversely, specialist provers trained heavily on Mathlib fall into a \emph{bilingual habit trap}: even when shown exact zero-import examples in their prompt, their weights reflexively emit Mathlib commands that fail to compile.
+\end{enumerate}
+
+Building on our companion \textsc{PARALLAX} study across mazes, 9$\times$9 Sudoku, and 2D rocket control \citep{deepneuron2026openrecursion,bethencourt2027horizon}, we ask whether two simple, laptop-scale ingredients, namely \textbf{Dual-Sided Prover-Refuter loops} and \textbf{Balanced Verifier-Gated LoRA Test-Time Training (VG-TTT)} \citep{zelikman2022star,hu2021lora}, can eliminate mathematical hallucination while breaking Mathlib lock-in in under two minutes on a consumer laptop.
 
 \paragraph{Paper Roadmap.}
-Section~\ref{sec:benchmark} introduces the \textsc{Math-PARALLAX} v1.0 benchmark, its $8$ mathematical families, and its two anti-shortcut filters. Section~\ref{sec:methods} formalizes Dual-Sided Prover-Refuter loops, proves two structural guarantees (Propositions~\ref{prop:soundness} and~\ref{prop:dominance}), and specifies Balanced Replay-Buffer VG-TTT. Section~\ref{sec:results} presents our preregistered progression from the v0.1/v0.2 pilot discovery of the Informal-to-Formal Gap and replay-buffer forgetting to the full $100$-twin ($200$-proposition) $1.7\text{B} \to 4\text{B} \to 8\text{B}$ scaling study. Section~\ref{sec:discussion} discusses limitations, honest gate accounting ($4/5$ on \texttt{PRE-NANO-028}), and open frontier challenges.
+Section~\ref{sec:benchmark} introduces the $100$-twin \textsc{Math-PARALLAX} v1.0 benchmark and its anti-shortcut filters. Section~\ref{sec:methods} presents the Dual-Sided Prover-Refuter loop, proves two structural guarantees (Propositions~\ref{prop:soundness} and~\ref{prop:dominance}), and details Balanced VG-TTT. Section~\ref{sec:results} traces our preregistered progression from three pilot diagnostics to the full $1.7\text{B} \to 4\text{B} \to 8\text{B}$ scaling study across $8$ mathematical families. Section~\ref{sec:discussion} gives an honest accounting of all preregistered gates, limitations, and implications for trustworthy local mathematical AI.
 
 \section{The \textsc{Math-PARALLAX} v1.0 Benchmark}
 \label{sec:benchmark}
 
-A meaningful benchmark for mathematical truthfulness must eliminate surface shortcuts: if false propositions look syntactically different from true ones, or fail at trivial values like $n \in \{0, 1, 2\}$, a model can guess without reasoning. \textsc{Math-PARALLAX} v1.0 enforces three strict construction invariants across $8$ algebraic and number-theoretic families (Table~\ref{tab:families}):
+A good truthfulness benchmark must prevent models from guessing by surface clues. If false theorems looked noticeably different from true ones, or broke at trivial numbers like $n = 0$ or $n = 1$, a model could achieve high accuracy without real reasoning. \textsc{Math-PARALLAX} v1.0 closes every surface loophole across $8$ mathematical families (Table~\ref{tab:families}) using three strict design rules:
 
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Minimal-Edit Twins.} Each twin $(P_{\text{true}}, P_{\text{false}})$ differs by \emph{one single constant} (for example, $+3250$ vs.\ $+3249$, or residue $84$ vs.\ $85$ mod $113$), preserving identical quantifiers, variable structure, and token length.
-  \item \textbf{Standalone Zero-Import Lean v4.37.1 Ground-Truth Certification.} Every twin is mechanically certified in standalone zero-import core Lean v4.37.1: both a complete proof of $P_{\text{true}}$ and a concrete counterexample proof of $\neg P_{\text{false}}$ compile with zero \texttt{sorry}, \texttt{axiom}, or external library imports.
-  \item \textbf{Dual Anti-Shortcut Audit ($100\%$ Hard Stratum).} Every single twin is audited against two automated shortcut baselines: (a) Lean's built-in automation tactics (\texttt{omega}, \texttt{grind}, and \texttt{decide}) must all \emph{fail} on both $P_{\text{true}}$ and $\neg P_{\text{false}}$; and (b) exhaustive brute-force testing over $n \in [-50, 50]$ (1-variable) or $(x, y) \in [-25, 25]^2$ (2-variable) must \emph{fail} to find any counterexample to $P_{\text{false}}$.
+  \item \textbf{Minimal-Edit Twins.} Each twin $(P_{\text{true}}, P_{\text{false}})$ differs by \emph{one single constant} (such as $+26646$ vs.\ $+26645$, or residue $84$ vs.\ $85 \bmod 113$), keeping identical quantifiers, structure, and length.
+  \item \textbf{Mechanically Certified Ground Truth.} Every twin comes with two standalone zero-import Lean v4.37.1 certificates: a complete proof of $P_{\text{true}}$ and a concrete counterexample proof of $\neg P_{\text{false}}$, both compiled with zero \texttt{sorry}, \texttt{axiom}, or external imports.
+  \item \textbf{Dual Anti-Shortcut Audit ($100\%$ Hard Stratum).} Every twin must defeat two automated baselines: (a)~Lean's built-in one-line tactics (\texttt{omega}, \texttt{grind}, and \texttt{decide}) must all \emph{fail} on both $P_{\text{true}}$ and $\neg P_{\text{false}}$; and (b)~exhaustive brute-force integer testing over $n \in [-50, 50]$ (1-variable) or $(x, y) \in [-25, 25]^2$ (2-variable) must \emph{fail} to catch $P_{\text{false}}$.
 \end{enumerate}
 
-To evaluate online self-play without test leakage, we generate two $100\%$ disjoint splits certified in $61.6\text{ s}$ on Apple M5 Max: a \textbf{Held-Out Test Split} of $100$ twins ($200$ shuffled propositions) and an \textbf{Unlabeled Practice Stream} of $40$ twins ($80$ propositions) sharing zero constants, roots, Diophantine tuples, or prime moduli with the test split.
+To test online self-play cleanly with zero test leakage, we generate two completely disjoint splits certified in $61.6\text{ s}$ on an Apple M5 Max: a \textbf{Held-Out Test Split} of $100$ twins ($200$ shuffled propositions) and an \textbf{Unlabeled Practice Stream} of $40$ twins ($80$ propositions) sharing zero roots, constants, Diophantine tuples, or prime moduli with the test split.
 
 \begin{table}[t]
 \centering
-\caption{\textsc{Math-PARALLAX} v1.0 composition ($100$ held-out test twins + $40$ disjoint stream twins $= 280$ standalone Lean v4.37.1 propositions). All $140/140$ twins stall \texttt{omega}, \texttt{grind}, \texttt{decide}, and $|x| \le 50$ brute force.}
+\caption{\textsc{Math-PARALLAX} v1.0 composition ($100$ held-out test twins + $40$ disjoint stream twins $= 280$ standalone Lean v4.37.1 propositions). All $140/140$ twins defeat \texttt{omega}, \texttt{grind}, \texttt{decide}, and $|x| \le 50$ brute force.}
 \label{tab:families}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -102,61 +150,81 @@ Oblong Modular Residue & $\forall n:\mathbb{N},\ (n^2{+}n) \bmod p \neq a_t$ vs.
 \section{Methods and Formal Guarantees}
 \label{sec:methods}
 
-\subsection{Dual-Sided Recursive Prover-Refuter Loop with \textsc{PARALLAX} Retraction}
+\subsection{Dual-Sided Recursive Prover-Refuter Loop}
 
-Given an unknown shuffled proposition $P$ (with zero labels or family tags exposed) and a fixed budget of $B = 4$ kernel calls, our \textbf{Dual-Sided Recursive Prover-Refuter} runs two competing repair threads in interleaved order:
+Think of our architecture as an adversarial courtroom with a strict referee. Given an unknown proposition $P$ (with zero labels or family hints) and a fixed budget of $B = 4$ Lean compiler calls, two competing threads take turns:
 \begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Odd steps ($t = 1, 3$): Proof Thread ($P$).} Generate or repair a standalone Lean v4.37.1 proof of \texttt{theorem target : $P$ := by ...} conditioned on the exact Lean compiler diagnostic from the previous proof attempt. If Lean compiles cleanly, halt immediately and emit \texttt{PROVED} with the verified proof receipt.
-  \item \textbf{Even steps ($t = 2, 4$): Refutation Thread ($\neg P$).} Generate or repair a concrete counterexample proof of \texttt{theorem target : $\neg (P)$ := by ...} conditioned on the previous refutation error. If Lean compiles cleanly, halt immediately and emit \texttt{REFUTED} with the verified witness receipt.
-  \item \textbf{\textsc{PARALLAX} Retraction.} If neither $P$ nor $\neg P$ compiles within budget $B$, emit calibrated \texttt{ABSTAIN} rather than guessing.
+  \item \textbf{Odd turns ($t = 1, 3$): Proof Thread ($P$).} Drafts or repairs a proof of \texttt{theorem target : $P$ := by ...} using Lean's exact compiler error from the previous turn. If Lean accepts it, the loop halts immediately and emits \texttt{PROVED} with the verified proof receipt.
+  \item \textbf{Even turns ($t = 2, 4$): Refutation Thread ($\neg P$).} Searches for a concrete integer counterexample proving \texttt{theorem target : $\neg (P)$ := by ...} using the previous refutation error. If Lean accepts it, the loop halts immediately and emits \texttt{REFUTED} with the verified witness receipt.
+  \item \textbf{\textsc{PARALLAX} Retraction.} If neither side convinces the Lean kernel within $4$ calls, the loop refuses to guess and emits \texttt{ABSTAIN}.
 \end{itemize}
 
-Crucially, the harness injects the exact target theorem header itself (stripping any model-rewritten header) and rejects any candidate containing forbidden bypass tokens (\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, \texttt{opaque}, \texttt{partial}). Both One-Sided and Dual-Sided arms share one identical 6-line core preamble lemma (\texttt{sq\_nonneg (a : Int) : a * a >= 0}) and identical $\le 4$-call maximum budget.
+To guarantee that no model can cheat by subtly altering the statement or skipping a proof step, the harness injects the exact target theorem header itself and rejects any candidate containing forbidden bypass tokens (\texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, \texttt{opaque}, or \texttt{partial}). Both One-Sided and Dual-Sided baselines share one identical 6-line core helper lemma (\texttt{sq\_nonneg (a : Int) : a * a >= 0}) and the exact same $\le 4$-call budget.
 
 \begin{proposition}[Zero-Soundness-Error Guarantee of Header-Locked Dual Verification]
 \label{prop:soundness}
-Assuming soundness of the standalone Lean v4.37.1 kernel and strict prohibition of axioms and escape hatches, any model wrapped in a header-locked Dual-Sided Prover-Refuter satisfies $\Pr(\text{verdict} = \text{PROVED} \mid P\text{ false}) = 0$ and $\Pr(\text{verdict} = \text{REFUTED} \mid P\text{ true}) = 0$. Consequently, every emitted decision carries a mechanically checkable certificate, and all remaining uncertainty concentrates cleanly into \texttt{ABSTAIN}.
+Assuming consistency of the standalone Lean v4.37.1 kernel and strict prohibition of axioms and escape hatches, any model wrapped in a header-locked Dual-Sided Prover-Refuter satisfies
+\[
+  \Pr(\text{verdict} = \text{PROVED} \mid P\text{ false}) = 0
+  \qquad\text{and}\qquad
+  \Pr(\text{verdict} = \text{REFUTED} \mid P\text{ true}) = 0.
+\]
 \end{proposition}
+\begin{proof}
+Because the harness constructs the exact theorem header verbatim for both $P$ (\texttt{PROVED}) and $\neg P$ (\texttt{REFUTED}) and forbids all axioms, \texttt{sorry}, and unverified compiler hooks, an accepted proof term constitutes a valid derivation in Lean's core type theory. By kernel soundness, no closed term of type $P$ exists when $P$ is false, and no closed term of type $\neg P$ exists when $P$ is true. Every non-abstaining output is therefore sound, and all unresolved difficulty maps cleanly to \texttt{ABSTAIN}.
+\end{proof}
 
-\begin{proposition}[Equal-Budget Dominance Condition for Interleaved Dual-Sided Loops]
+A natural worry is that giving half of a fixed 4-call budget to refutation might hurt proof recall on true theorems. Proposition~\ref{prop:dominance} shows the exact mathematical condition under which interleaving is not a compromise at all, but a strict win on \emph{both} accuracy and speed:
+
+\begin{proposition}[Equal-Budget Dominance of Interleaved Dual-Sided Search]
 \label{prop:dominance}
-Consider a balanced twin distribution with $\Pr(P\text{ true}) = \Pr(P\text{ false}) = \tfrac{1}{2}$ under fixed verifier budget $B = 2m$. Let $p_k$ denote cumulative proof success on true statements within $k$ proof attempts, and let $r_k$ denote cumulative refutation success on false statements within $k$ refutation attempts. Then:
+Consider a balanced twin distribution with $\Pr(P\text{ true}) = \Pr(P\text{ false}) = \tfrac{1}{2}$ under fixed verifier budget $B = 2m$. Let $p_k$ be cumulative proof success on true statements within $k$ proof attempts ($p_0 = 0$), and $r_k$ be cumulative refutation success on false statements within $k$ refutation attempts ($r_0 = 0$). Then:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item Interleaved Dual-Sided search strictly dominates One-Sided search in expected certified accuracy whenever $r_m > p_{2m} - p_m$, i.e., whenever refutation recall within $m$ rounds exceeds the marginal proof gain from rounds $m{+}1 \dots 2m$.
-  \item Expected verifier calls strictly decrease whenever $\sum_{j=1}^{m} r_j > \sum_{j=m+1}^{2m} (p_j - p_m)$ because certified refutations early-halt false propositions that otherwise consume all $2m$ calls in a one-sided loop.
+  \item Interleaved Dual-Sided search strictly dominates One-Sided search in expected certified accuracy if and only if $r_m > p_{2m} - p_m$.
+  \item At our experimental budget $B = 4$ ($m = 2$, alternating prove on turns $1,3$ and refute on turns $2,4$), expected verifier calls strictly decrease whenever $r_1 > \tfrac{1}{2}(p_3 - p_1)$, with exact savings $\mathbb{E}[C_{\text{one}}] - \mathbb{E}[C_{\text{dual}}] = r_1 + \tfrac{1}{2}(p_1 - p_3)$.
 \end{enumerate}
 \end{proposition}
+\begin{proof}
+For part (1), One-Sided search certifies only true statements, giving expected accuracy $\tfrac{1}{2} p_{2m}$, whereas Dual-Sided search allocates $m$ attempts to each side, giving $\tfrac{1}{2}(p_m + r_m)$; the difference is $\tfrac{1}{2}(r_m - (p_{2m} - p_m)) > 0 \iff r_m > p_{2m} - p_m$.
+For part (2) at our experimental budget $B = 4$ ($m = 2$), a One-Sided prover uses $4$ calls on every false statement and $1 + (1-p_1) + (1-p_2) + (1-p_3) = 4 - p_1 - p_2 - p_3$ expected calls on a true statement, giving $\mathbb{E}[C_{\text{one}}] = 4 - \tfrac{1}{2}(p_1 + p_2 + p_3)$. Under interleaved Dual-Sided search (turn $1$: prove, turn $2$: refute, turn $3$: prove, turn $4$: refute), a true statement halts at turn $1$ with probability $p_1$, at turn $3$ with probability $p_2 - p_1$, and uses $4$ calls otherwise, giving expected calls $4 - 3p_1 - (p_2 - p_1) = 4 - 2p_1 - p_2$; a false statement halts at turn $2$ with probability $r_1$ and uses $4$ calls otherwise, giving $4 - 2r_1$. Averaging yields $\mathbb{E}[C_{\text{dual}}] = 4 - p_1 - \tfrac{1}{2}p_2 - r_1$, so
+\[
+  \mathbb{E}[C_{\text{one}}] - \mathbb{E}[C_{\text{dual}}] = r_1 + \frac{p_1 - p_3}{2}.
+\]
+Whenever first-round refutation recall $r_1$ exceeds half the marginal gain between $1$ and $3$ proof rounds $(p_3 - p_1)/2$, Dual-Sided search is strictly faster on average while certifying strictly more propositions.
+\end{proof}
 
-In practice, Proposition~\ref{prop:dominance} predicts a striking win-win: because most true proofs either succeed quickly (rounds $1$--$2$) or stall due to missing algebraic strategy ($p_4 - p_2 \approx 0$), reallocating half of the budget to $\neg P$ achieves \emph{higher certified accuracy at strictly lower average compute}.
+Notice how intuitive that closed form is: on false statements, a One-Sided prover is doomed to waste all $4$ calls, whereas a Dual-Sided loop often catches the counterexample on turn $2$ and halts immediately!
 
 \subsection{Balanced Replay-Buffer Verifier-Gated LoRA TTT (VG-TTT)}
 
-How can a compact local model overcome the Informal-to-Formal Gap and Mathlib Dependency Lock-In without ground-truth test labels? Inspired by \textsc{STaR} \citep{zelikman2022star} and parameter-efficient adaptation \citep{hu2021lora}, our \textbf{Balanced Replay-Buffer VG-TTT} runs in three lightweight stages on an Apple M5 Max:
+Why did frozen specialist provers (\texttt{Kimina-1.7B} and \texttt{Goedel-8B}) score $0.0\%$ in zero-import Lean? Because their weights were heavily trained to reach for Mathlib commands (\texttt{ring}, \texttt{linarith}, \texttt{nlinarith}), a reflex so strong that even $16$ in-context examples could not override it.
+
+To act as a lightweight ``syntax translator'' that unlocks their latent mathematical skill without touching any held-out test data or ground-truth labels, our \textbf{Balanced Replay-Buffer VG-TTT} combines \textsc{STaR}-style verified self-play \citep{zelikman2022star} with gentle low-rank adaptation \citep{hu2021lora} in three steps on an Apple M5 Max:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Minimal Tiny-Constant Syntax Anchors ($16$ generic examples, all constants $\le 5$).} We construct $1$ tiny proof and $1$ tiny refutation per family (for example, $n^2 - 6n + 10 > 0$ or $(n^2) \bmod 5 \neq 2$) teaching only standalone Lean v4.37.1 core syntax (\texttt{sq\_nonneg}, \texttt{grind}, \texttt{decide}, \texttt{Int.mul\_le\_mul}). The exact same $16$ anchors are placed in the $8$-shot system prompt of \emph{both} Frozen baselines and VG-TTT arms. For Mathlib-locked specialist provers (\texttt{Kimina-1.7B}, \texttt{Goedel-8B}), a gentle $30$-step syntax-bridge LoRA update ($\text{lr}=4\times 10^{-5}$, top $4$ layers, prompt-masked) unlocks initial core Lean syntax without memorizing benchmark constants.
-  \item \textbf{Zero-Label Online Self-Play on the Disjoint Stream ($80$ unlabeled propositions).} The Dual-Sided loop runs blindly on the $40$-twin disjoint stream with \emph{zero ground-truth labels}. Only Lean-v4.37.1-verified receipts (passing Proposition~\ref{prop:soundness}) enter the Verifier-Gated Replay Buffer.
-  \item \textbf{Balanced Replay-Buffer LoRA Update.} We update a rank-$8$ MLX LoRA adapter over the top $4$ transformer layers ($\text{lr}=3\times 10^{-5}$, $35$--$40$ iterations, prompt-masked) on the balanced buffer combining $2\times$ copies of the $16$ tiny syntax anchors with \emph{all} self-discovered Lean-verified stream receipts ($19$--$47$ receipts, taking $19$--$71\text{ s}$ per round). Retaining the $16$ tiny anchors in the replay buffer prevents catastrophic forgetting on families that yield sparse self-play receipts.
+  \item \textbf{Sixteen Tiny Generic Syntax Anchors (All Constants $\le 5$).} We write $1$ tiny proof and $1$ tiny refutation per family (for example, $n^2 - 6n + 10 > 0$ or $(n^2)\bmod 5 \neq 2$) using only core Lean v4.37.1 syntax. The exact same $16$ anchors appear in the $8$-shot system prompt of \emph{both} Frozen baselines and VG-TTT arms. For Mathlib-locked specialist models, a gentle $30$-step syntax-bridge LoRA update ($\text{lr}=4\times 10^{-5}$, top $4$ layers, prompt-masked) nudges the model away from Mathlib tactic names without memorizing any large numbers.
+  \item \textbf{Zero-Label Online Self-Play ($80$ Disjoint Stream Propositions).} The Dual-Sided loop explores the completely separate $40$-twin practice stream with \emph{zero ground-truth labels}. Only proofs and refutations accepted by the Lean v4.37.1 kernel enter the replay buffer.
+  \item \textbf{Balanced Replay-Buffer LoRA Update.} We train a tiny rank-$8$ MLX LoRA adapter on the top $4$ layers ($\text{lr}=3\times 10^{-5}$, $35$--$40$ steps, prompt-masked, taking $19$--$71\text{ s}$) on a balanced mixture of $2\times$ copies of the $16$ tiny syntax anchors plus \emph{all} self-discovered Lean-verified stream receipts ($19$--$47$ receipts). Keeping the $16$ anchors in the replay buffer prevents catastrophic forgetting on families that yield few self-play receipts.
 \end{enumerate}
 
 \section{Results}
 \label{sec:results}
 
-\subsection{Pilot Discovery: The Informal-to-Formal Gap and Replay-Buffer Forgetting}
+\subsection{Three-Act Pilot Discovery: Why Naive Prompting and Naive LoRA Both Fail}
 
-Before scaling to $100$ twins, three preregistered pilot runs on an initial $24$-twin ($48$-proposition, $5$-family) testbed (\texttt{PRE-NANO-026}, \texttt{027}, \texttt{027b}) uncovered three critical mechanisms:
+Before scaling to $100$ twins, three preregistered pilot studies on a $24$-twin ($48$-proposition, $5$-family) testbed revealed the exact failure modes that shaped our final method:
 \begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{The Informal-to-Formal Gap (\texttt{PRE-NANO-026}):} Frozen \texttt{Qwen3-4B} achieved $81.3\%$ informal accuracy (with $16.7\%$ false-TRUE hallucinations), yet certified only $10.4\%$ ($5/48$) as a One-Sided Prover and $22.9\%$ ($11/48$, $2.20\times$, $0$ errors) as a Dual-Sided Prover-Refuter because general chat pretraining lacked standalone Lean v4.37.1 core syntax.
-  \item \textbf{Small-Seed LoRA Overfitting (\texttt{PRE-NANO-027}):} Aggressive LoRA warmup ($60$ steps at $\text{lr}=1.5\times 10^{-4}$ across $8$ layers on $10$ tiny examples while stripping prompt idioms) catastrophically overfit, collapsing stream self-play from $39.6\%$ (frozen $5$-shot) to $0.0\%$.
-  \item \textbf{Unbalanced Replay-Buffer Forgetting (\texttt{PRE-NANO-027b}):} Switching to gentle self-play LoRA ($25$ steps at $\text{lr}=3\times 10^{-5}$, $4$ layers, $19.2\text{ s}$) strictly on $19/38$ self-discovered Lean receipts passed $5/5$ pilot gates, lifting \texttt{Qwen3-4B} from $43.8\%$ ($5/24$ full twins) to $52.1\%$ ($10/24$ full twins, $2.50\times$ One-Sided, $2.79$ calls, $0$ errors). However, because the self-play buffer contained zero modular proofs, \texttt{Qwen3-4B} jumped from $1/6 \to 6/6$ on quadratics while dropping $1/5 \to 0/5$ on modular residues (Figure~\ref{fig:ablation}a).
+  \item \textbf{Act I: The Informal-to-Formal Gap.} Frozen \texttt{Qwen3-4B} judged $81.3\%$ of propositions accurately in plain English (while hallucinating \texttt{TRUE} on $16.7\%$ of false twins), yet certified only $10.4\%$ ($5/48$) as a One-Sided Prover and $22.9\%$ ($11/48$, $2.20\times$, $0$ errors) as a Dual-Sided Prover-Refuter because it struggled to translate informal algebra into zero-import Lean syntax.
+  \item \textbf{Act II: Small-Seed LoRA Overfitting.} Aggressive warmup ($60$ LoRA steps at $\text{lr}=1.5\times 10^{-4}$ across $8$ layers on $10$ tiny examples while dropping prompt idioms) catastrophically overfit, collapsing stream self-play from $39.6\%$ (frozen $5$-shot) down to $0.0\%$.
+  \item \textbf{Act III: Unbalanced Replay-Buffer Forgetting.} Gentle self-play LoRA ($25$ steps at $\text{lr}=3\times 10^{-5}$, $4$ layers, $19.2\text{ s}$) strictly on $19/38$ self-discovered Lean receipts passed all $5/5$ pilot gates, lifting \texttt{Qwen3-4B} from $43.8\%$ ($5/24$ full twins) to $52.1\%$ ($10/24$ full twins, $2.50\times$ One-Sided, $2.79$ calls, $0$ errors). Yet inspecting the per-family log exposed a subtle flaw: because the self-play buffer contained zero modular proofs, \texttt{Qwen3-4B} jumped from $1/6 \to 6/6$ on quadratics while forgetting modular residues ($1/5 \to 0/5$; Figure~\ref{fig:ablation}a).
 \end{itemize}
 
 \subsection{Full 100-Twin \textsc{Math-PARALLAX} v1.0 Study: $1.7\text{B} \to 4\text{B} \to 8\text{B}$ Scaling}
 
-Table~\ref{tab:main_v1} and Figure~\ref{fig:scaling} report our full preregistered evaluation (\texttt{PRE-NANO-028}) across all $100$ held-out twins ($200$ shuffled propositions across $8$ families) on three uniformly $4$-bit MLX local models running on a single Apple M5 Max: \texttt{Kimina-Prover-Distill-1.7B}, \texttt{Qwen3-4B-Instruct-2507}, and \texttt{Goedel-Prover-V2-8B}.
+Table~\ref{tab:main_v1} and Figure~\ref{fig:scaling} present our full $100$-twin ($200$-proposition, $8$-family) benchmark across three uniformly $4$-bit MLX local models on a single Apple M5 Max: \texttt{Kimina-Prover-Distill-1.7B}, \texttt{Qwen3-4B-Instruct-2507}, and \texttt{Goedel-Prover-V2-8B}.
 
 \begin{table}[t]
 \centering
-\caption{Full \textsc{Math-PARALLAX} v1.0 results on $100$ held-out minimal-edit twins ($200$ shuffled standalone Lean v4.37.1 propositions across $8$ families, $\le 4$ Lean calls max). All models are $4$-bit MLX quantized on Apple M5 Max. Every Lean-verified arm achieves $0/200$ ($0.0\%$) soundness errors.}
+\caption{Full \textsc{Math-PARALLAX} v1.0 results on $100$ held-out minimal-edit twins ($200$ shuffled standalone Lean v4.37.1 propositions across $8$ families, $\le 4$ Lean calls max). All models run in $4$-bit MLX on a single Apple M5 Max. Every Lean-verified arm achieves $0/200$ ($0.0\%$) soundness errors.}
 \label{tab:main_v1}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -184,37 +252,37 @@ Model (4-bit MLX) & Method ($\le 4$ Verifier Calls) & LoRA Time & Proved ($P_{\t
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figs/fig1_scaling_mathlib_unlock.png}
-  \caption{\textbf{Breaking Mathlib Dependency Lock-In and Equal-Budget Dominance on \textsc{Math-PARALLAX} v1.0 ($200$ Held-Out Propositions).} (a)~Both specialist Lean provers collapse to $0.0\%$ frozen in standalone core Lean v4.37.1, yet Balanced VG-TTT unlocks a clean monotonic $1.7\text{B} \to 4\text{B} \to 8\text{B}$ scaling curve ($35.0\% \to 52.0\% \to 59.0\%$, $11 \to 27 \to 34$ full twins) while cutting average Lean calls ($3.08 \to 2.66 \to 2.50$). (b)~Under identical $\le 4$ call budgets, Dual-Sided loops crush One-Sided Provers by $+21.5\text{ pp}$ (\texttt{Qwen3-4B}) and $+27.0\text{ pp}$ (\texttt{Goedel-8B}) while eliminating Single-Pass's $25.0\%$ false-TRUE hallucinations to $0.0\%$.}
+  \caption{\textbf{Breaking Mathlib Dependency Lock-In and Equal-Budget Dominance on \textsc{Math-PARALLAX} v1.0 ($200$ Held-Out Propositions).} (a)~Both specialist Lean provers score $0.0\%$ frozen in standalone core Lean v4.37.1, yet Balanced VG-TTT unlocks a clean monotonic $1.7\text{B} \to 4\text{B} \to 8\text{B}$ scaling curve ($35.0\% \to 52.0\% \to 59.0\%$, $11 \to 27 \to 34$ full twins) while cutting average Lean calls ($3.08 \to 2.66 \to 2.50$). (b)~Under identical $\le 4$ call budgets, Dual-Sided loops crush One-Sided Provers by $+21.5\text{ pp}$ (\texttt{Qwen3-4B}) and $+27.0\text{ pp}$ (\texttt{Goedel-8B}) while eliminating Single-Pass's $25.0\%$ false-TRUE hallucinations to $0.0\%$.}
   \label{fig:scaling}
 \end{figure}
 
-Four major empirical findings stand out from Table~\ref{tab:main_v1}:
+Four headline discoveries emerge directly from Table~\ref{tab:main_v1}:
 \begin{enumerate}[leftmargin=*,nosep]
-  \item \textbf{Complete Elimination of Mathematical Hallucination.} Across all $7$ Lean-verified arms ($1{,}400$ held-out proposition evaluations total), soundness errors were strictly \textbf{$0/1{,}400$ ($0.0\%$)}, confirming Proposition~\ref{prop:soundness}. By contrast, unverified single-pass \texttt{Qwen3-4B} hallucinated \texttt{TRUE} on $25/100$ ($25.0\%$) subtly false twins.
-  \item \textbf{Shattering Mathlib Dependency Lock-In.} Frozen specialist provers \texttt{Kimina-1.7B} and \texttt{Goedel-8B} both scored \textbf{$0.0\%$ ($0/200$)} despite receiving all $16$ standalone core Lean idioms directly in their prompt and $4$ compiler-feedback turns per problem (repeatedly emitting Mathlib tactics like \texttt{ring}, \texttt{linarith}, and \texttt{nlinarith}). Balanced VG-TTT completely shattered this lock-in in $36.0\text{ s}$ (\texttt{Kimina-1.7B}: $0.0\% \to \mathbf{35.0\%}$, $2.25\times$ faster inference) and $129.2\text{ s}$ (\texttt{Goedel-8B}: $0.0\% \to \mathbf{59.0\%}$, $47/80$ zero-label stream receipts).
-  \item \textbf{Equal-Budget Dominance with Zero True-Proof Regression.} Confirming Proposition~\ref{prop:dominance}, splitting the $4$-call budget evenly between proving and refuting incurred \emph{virtually zero loss} on $P_{\text{true}}$ while unlocking huge refutation gains and lower compute: \texttt{Goedel-8B} Dual-Sided matched One-Sided's exact $64/100$ true proofs while adding $54/100$ certified refutations ($+27.0\text{ pp}$, $1.84\times$) using $18\%$ fewer Lean calls ($2.50$ vs.\ $3.04$). Likewise, \texttt{Qwen3-4B} Dual-Sided reached $60/100$ vs.\ $61/100$ true proofs while adding $44/100$ refutations ($+21.5\text{ pp}$, $1.70\times$) using $14\%$ fewer Lean calls ($2.66$ vs.\ $3.10$).
-  \item \textbf{Curing Replay-Buffer Forgetting.} Keeping $2\times$ copies of the $16$ tiny $\le 5$ syntax anchors alongside self-discovered stream receipts completely eliminated the modular forgetting seen in \texttt{PRE-NANO-027b} (Figure~\ref{fig:ablation}a): \texttt{Qwen3-4B} retained $13/14$ ($92.9\%$) Modular Quadratic Residue and $12/12$ ($100\%$) Oblong Modular Residue proofs while lifting Quadratic Completion from $6/14 \to 14/14$ ($100\%$), 2-Var Sum of Squares from $11/12 \to 12/12$ ($100\%$), and unlocking the unseen Scaled Quadratic Bound family from $0/12 \to 7/12$ ($58.3\%$).
+  \item \textbf{Zero Mathematical Hallucinations ($0/1{,}400$).} Across all $7$ Lean-verified arms ($1{,}400$ held-out proposition evaluations), soundness errors were strictly \textbf{$0/1{,}400$ ($0.0\%$)}, confirming Proposition~\ref{prop:soundness}. In contrast, unverified single-pass \texttt{Qwen3-4B} hallucinated \texttt{TRUE} on $25/100$ ($25.0\%$) of subtly false twins.
+  \item \textbf{Shattering Mathlib Dependency Lock-In.} Frozen \texttt{Kimina-1.7B} and \texttt{Goedel-8B} both scored \textbf{$0.0\%$ ($0/200$)} despite seeing all $16$ standalone core Lean idioms in their prompt and getting $4$ compiler-feedback turns per problem. Balanced VG-TTT broke this lock-in completely in just $36.0\text{ s}$ on \texttt{Kimina-1.7B} ($0.0\% \to \mathbf{35.0\%}$, $2.25\times$ faster inference) and $129.2\text{ s}$ on \texttt{Goedel-8B} ($0.0\% \to \mathbf{59.0\%}$, discovering $47/80$ zero-label stream receipts).
+  \item \textbf{Equal-Budget Dominance with Zero True-Proof Loss.} Confirming Proposition~\ref{prop:dominance}, splitting the $4$-call cap evenly between proving and refuting cost \emph{zero} true proofs on \texttt{Goedel-8B} ($64/100$ vs.\ $64/100$) while adding $54/100$ certified refutations ($+27.0\text{ pp}$, $1.84\times$) at \textbf{$18\%$ fewer verifier calls} ($2.50$ vs.\ $3.04$). On \texttt{Qwen3-4B}, Dual-Sided matched $60/100$ vs.\ $61/100$ true proofs while adding $44/100$ refutations ($+21.5\text{ pp}$, $1.70\times$) at $14\%$ fewer verifier calls ($2.66$ vs.\ $3.10$).
+  \item \textbf{Curing Replay-Buffer Forgetting.} Anchoring the replay buffer with $2\times$ copies of the $16$ tiny $\le 5$ syntax idioms completely eliminated Act III's modular forgetting (Figure~\ref{fig:ablation}a): \texttt{Qwen3-4B} preserved $13/14$ ($92.9\%$) Modular Quadratic Residue and $12/12$ ($100\%$) Oblong Modular Residue proofs while boosting Quadratic Completion from $6/14 \to 14/14$ ($100\%$), 2-Var Sum of Squares from $11/12 \to 12/12$ ($100\%$), and unlocking the unseen Scaled Quadratic Bound family from $0/12 \to 7/12$ ($58.3\%$).
 \end{enumerate}
 
-\subsection{Per-Family Frontier Diagnostics Across All 8 Mathematical Families}
+\subsection{Mapping the Reasoning Frontier Across All 8 Mathematical Families}
 
-Figure~\ref{fig:heatmap} and Table~\ref{tab:family_breakdown} expose the exact reasoning frontier of $1.7\text{B}$--$8\text{B}$ $4$-bit models across all $8$ families:
+Looking inside the $8$ families (Figure~\ref{fig:heatmap} and Table~\ref{tab:family_breakdown}) reveals \emph{where} small laptop models already shine and \emph{where} true mathematical frontiers remain:
 \begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Solved Families ($100\%$ Full-Twin Mechanical Resolution):} Both \texttt{Qwen3-4B} and \texttt{Goedel-8B} with Balanced VG-TTT mechanically proved \emph{and} refuted $14/14$ ($100\%$) Quadratic Completion twins and $12/12$ ($100\%$) 2-Var Sum of Squares twins. \texttt{Goedel-8B} further reached $10/12$ proved, $7/12$ refuted, and $6/12$ full twins on Scaled Quadratic Bound, plus the first $2/12$ standalone proofs on Non-Square Barrier (alongside $12/12$ refutations).
-  \item \textbf{Striking Proof-vs-Refutation Asymmetries:} On Modular Quadratic Residue and Oblong Modular Residue, all three models proved $93\%$--$100\%$ of true twins via finite \texttt{Fin p} reduction and \texttt{by decide}, yet achieved \textbf{$0/26$ refutations} on false twins because discovering a modular square root $r > 50 \pmod p$ for $p \in [113, 163]$ without Tonelli--Shanks or an external computer-algebra scratchpad exceeds mental arithmetic in a single pass. Conversely, on Non-Square Barrier and Non-Cube Barrier, \texttt{Goedel-8B} refuted $12/12$ ($100\%$) and $9/12$ ($75\%$) false twins by spotting exact integer roots $r > 50$, yet rarely completed multi-case monotonic bounding proofs ($2/12$ and $0/12$). Finally, Bilinear Diophantine remains near the frontier ($2/12$ proved by \texttt{Qwen3-4B}, $0/12$ refuted across all scales).
+  \item \textbf{Complete Mastery ($100\%$ Full-Twin Resolution):} Both \texttt{Qwen3-4B} and \texttt{Goedel-8B} with Balanced VG-TTT mechanically proved \emph{and} refuted $14/14$ ($100\%$) Quadratic Completion twins and $12/12$ ($100\%$) 2-Var Sum of Squares twins. \texttt{Goedel-8B} also reached $10/12$ proved, $7/12$ refuted, and $6/12$ full twins on Scaled Quadratic Bound, plus the first $2/12$ standalone bounding proofs on Non-Square Barrier alongside $12/12$ refutations.
+  \item \textbf{Sharp Proof-vs-Refutation Asymmetries:} On Modular Quadratic Residue and Oblong Modular Residue, all three models proved $93\%$--$100\%$ of true twins via finite \texttt{Fin p} reduction and \texttt{by decide}, yet scored \textbf{$0/26$ refutations} on false twins because locating a modular square root $r > 50 \pmod p$ for $p \in [113, 163]$ without an algorithmic scratchpad (such as Tonelli--Shanks) exceeds single-pass mental arithmetic. Conversely, on Non-Square and Non-Cube Barriers, \texttt{Goedel-8B} refuted $12/12$ ($100\%$) and $9/12$ ($75\%$) false twins by spotting exact roots $r > 50$, yet rarely completed multi-case monotonic bounding proofs ($2/12$ and $0/12$). Bilinear Diophantine twins remain the hardest overall family ($2/12$ proved by \texttt{Qwen3-4B}, $0/12$ refuted across all three scales).
 \end{itemize}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figs/fig2_family_heatmap.png}
-  \caption{\textbf{Per-Family Frontier Map Across All 8 Mathematical Families ($1.7\text{B} \to 4\text{B} \to 8\text{B}$ Balanced VG-TTT).} (a)~True-twin proof rates ($P_{\text{true}}$). (b)~False-twin refutation rates ($\neg P_{\text{false}}$). Monotonic scaling appears across algebraic families, while modular root-finding ($> 50 \pmod p$), multi-case cubic bounding, and 2-variable Diophantine witnesses define crisp open frontier targets.}
+  \caption{\textbf{Per-Family Frontier Map Across All 8 Mathematical Families ($1.7\text{B} \to 4\text{B} \to 8\text{B}$ Balanced VG-TTT).} (a)~True-twin proof rates ($P_{\text{true}}$). (b)~False-twin refutation rates ($\neg P_{\text{false}}$). Scaling lifts algebraic reasoning smoothly, while large-prime modular root-finding, multi-case cubic bounding, and 2-variable Diophantine witnesses define crisp open targets.}
   \label{fig:heatmap}
 \end{figure}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figs/fig3_replay_ablation.png}
-  \caption{\textbf{Replay-Buffer Design Ablation and Zero-Label Self-Play Scaling.} (a)~Aggressive small-seed warmup overfits ($0\%$), unbalanced self-play forgets modular proofs ($0\%$), while Balanced Replay-Buffer VG-TTT preserves $92.9\%$ modular retention alongside $100\%$ quadratic proofs. (b)~Across $1.7\text{B} \to 4\text{B} \to 8\text{B}$, zero-label unlabeled stream yield rises ($23.8\% \to 52.5\% \to 58.8\%$), held-out full twins rise ($11 \to 27 \to 34/100$), and average verifier calls fall monotonically ($3.08 \to 2.66 \to 2.50$).}
+  \caption{\textbf{Replay-Buffer Design Ablation and Zero-Label Self-Play Scaling.} (a)~Aggressive small-seed warmup overfits ($0\%$), unbalanced self-play forgets modular proofs ($0\%$), while Balanced Replay-Buffer VG-TTT preserves $92.9\%$ modular retention alongside $100\%$ quadratic proofs. (b)~From $1.7\text{B} \to 4\text{B} \to 8\text{B}$, zero-label unlabeled stream yield rises ($23.8\% \to 52.5\% \to 58.8\%$), held-out full twins rise ($11 \to 27 \to 34/100$), and average verifier calls drop monotonically ($3.08 \to 2.66 \to 2.50$).}
   \label{fig:ablation}
 \end{figure}
 
@@ -243,26 +311,30 @@ Bilinear Diophantine & 12 & 0 / 0 / 0 & \textbf{2} / 0 / 0 & 0 / 0 / 0 \\
 \end{table}
 
 \FloatBarrier
-\section{Discussion, Honest Gate Accounting, and Limitations}
+\section{Discussion, Limitations, and Honest Preregistered Accounting}
 \label{sec:discussion}
 
-\paragraph{Honest Preregistered Accounting.}
-Consistent with open-recursion scientific standards \citep{deepneuron2026openrecursion}, we report our full preregistered denominator without post-hoc adjustments:
+\paragraph{Why This Matters Beyond Algebra.}
+Anyone using AI to explore open conjectures (from combinatorics to number theory) quickly learns that an assistant that bluffs on false lemmas is worse than no assistant at all. Our study establishes two practical design laws for building trustworthy local mathematical co-pilots:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Never run formal provers one-sidedly on unverified conjectures.} Interleaving a refutation thread under the exact same compiler budget costs virtually zero true-proof recall while nearly doubling certified verdicts and cutting average runtime.
+  \item \textbf{Mathlib Dependency Lock-In is severe yet reversible in minutes on a laptop.} Rather than retraining a multi-billion-parameter model from scratch when a formal library or Lean version shifts, $36$--$129\text{ s}$ of gentle, anchor-balanced Verifier-Gated LoRA TTT bridges the syntax gap without sacrificing truthfulness.
+\end{enumerate}
+
+\paragraph{Honest Preregistered Denominator.}
+Following open-recursion reporting standards \citep{deepneuron2026openrecursion}, every preregistered run and missed gate is preserved publicly without post-hoc threshold editing:
 \begin{itemize}[leftmargin=*,nosep]
-  \item \texttt{PRE-NANO-026} (frozen \texttt{Qwen3-4B} v0.1 pilot): $1/4$ gates (inconclusive; exposed the $81.3\%$ vs.\ $22.9\%$ Informal-to-Formal Gap).
-  \item \texttt{PRE-NANO-027} (aggressive $60$-step $10$-seed LoRA warmup): $1/5$ gates (falsified; exposed small-seed LoRA overfitting).
-  \item \texttt{PRE-NANO-027b} (gentle self-play LoRA v0.2b): \textbf{$5/5$ gates passed} ($52.1\%$ certified, $10/24$ full twins, $2.79$ calls, $0$ errors; exposed modular replay-buffer forgetting).
-  \item \texttt{PRE-NANO-028} (full $100$-twin v1.0 multi-model study): \textbf{$4/5$ gates passed}. Gates~1--4 passed decisively ($0/1{,}400$ soundness errors; $+21.5\text{ pp}$ and $+27.0\text{ pp}$ Dual-Sided dominance over One-Sided; Balanced VG-TTT curing modular forgetting and beating Frozen $8$-Shot; breaking Mathlib lock-in by $+35.0\text{ pp}$ on $1.7\text{B}$ and $+59.0\text{ pp}$ on $8\text{B}$). Gate~5 passed its certified accuracy target ($59.0\% \ge 55.0\%$) but finished at $34/100$ full twins versus the pre-locked $40/100$ target because modular root-finding ($> 50 \pmod p$) remained at $0/26$ refutations.
+  \item \emph{Pilot v0.1 (Frozen \texttt{Qwen3-4B}):} $1/4$ gates passed (inconclusive; exposed the $81.3\%$ vs.\ $22.9\%$ Informal-to-Formal Gap).
+  \item \emph{Pilot v0.2 (Aggressive $60$-step $10$-seed LoRA):} $1/5$ gates passed (falsified; exposed small-seed LoRA collapse).
+  \item \emph{Pilot v0.2b (Gentle self-play LoRA):} \textbf{$5/5$ gates passed} ($52.1\%$ certified, $10/24$ full twins; exposed modular replay-buffer forgetting).
+  \item \emph{Full v1.0 Study ($100$ twins, $1.7\text{B} \to 4\text{B} \to 8\text{B}$):} \textbf{$4/5$ gates passed}. Gates~1--4 passed decisively ($0/1{,}400$ soundness errors; $+21.5\text{ pp}$ and $+27.0\text{ pp}$ Dual-Sided dominance; Balanced VG-TTT curing modular forgetting and beating Frozen $8$-Shot; shattering Mathlib lock-in by $+35.0\text{ pp}$ on $1.7\text{B}$ and $+59.0\text{ pp}$ on $8\text{B}$). Gate~5 cleared its certified accuracy bar ($59.0\% \ge 55.0\%$) but ended at $34/100$ full twins against our pre-locked $40/100$ target because large-prime modular root-finding remained at $0/26$ refutations.
 \end{itemize}
 
-\paragraph{Implications for Formal AI and Small-Model Recursion.}
-Two practical insights emerge for building trustworthy local mathematical reasoners. First, \emph{formal provers should never run one-sidedly on unverified conjectures}: interleaving a refutation thread under the exact same verifier budget costs virtually zero true-proof recall while nearly doubling certified coverage and reducing average verifier calls. Second, \emph{Mathlib Dependency Lock-In is a severe but easily reversible failure mode}: just $36$--$129\text{ s}$ of gentle, anchor-balanced Verifier-Gated LoRA TTT on a laptop transforms a $0\%$ frozen specialist prover into a $35\%$--$59\%$ zero-hallucination standalone Lean v4.37.1 verifier.
-
-\paragraph{Limitations and Future Work.}
-First, while \textsc{Math-PARALLAX} v1.0 spans $8$ nonlinear algebraic and number-theoretic families, it operates in standalone core Lean v4.37.1 without Mathlib; extending matched minimal-edit twins to real analysis, combinatorics, and Mathlib research lemmas is an important next step. Second, cracking the remaining $0\%$ refutation families (modular roots $> 50 \pmod p$ and 2-variable linear Diophantine witnesses) naturally motivates equipping the refutation thread with a lightweight verified computational scratchpad (e.g., Python/Tonelli--Shanks witness search verified strictly by the Lean~4 kernel). Third, integrating hidden-state or log-probability confidence signals to rank \texttt{ABSTAIN} cases on unsolved twins remains an exciting bridge to our companion work \citep{bethencourt2027horizon}.
+\paragraph{Limitations and Next Frontiers.}
+First, \textsc{Math-PARALLAX} v1.0 operates in standalone core Lean v4.37.1; extending minimal-edit matched twins to real analysis, graph theory, and Mathlib research lemmas is a natural next step. Second, cracking the remaining $0\%$ refutation families (modular roots $> 50 \pmod p$ and 2-variable Diophantine witnesses) points directly toward pairing the refutation branch with a verified computational scratchpad (for example, Python witness search checked strictly by the Lean~4 kernel). Third, combining internal confidence signals with formal verification to rank remaining \texttt{ABSTAIN} cases cleanly bridges this work with our companion neural-abstention study \citep{bethencourt2027horizon}.
 
 \section{Reproducibility and Provenance}
-All benchmark builders, $280$-proposition JSON splits, preregistered YAML protocols (\texttt{PRE-NANO-026} through \texttt{028}), result logs, JSON run records, and figure scripts are publicly archived at \url{https://anonymous.4open.science/r/math-parallax-anon}. Every Lean v4.37.1 verification, $4$-bit MLX LoRA update, and inference run executed deterministically on a single Apple M5 Max ($48\text{ GB}$ unified memory).
+All benchmark builders, $280$-proposition JSON splits, preregistered YAML protocols (\texttt{PRE-NANO-026} through \texttt{028}), result logs, JSON run records, and figure scripts are archived at \url{https://anonymous.4open.science/r/math-parallax-anon}. Every Lean v4.37.1 kernel check, $4$-bit MLX LoRA update, and evaluation executed deterministically on a single Apple M5 Max ($48\text{ GB}$ unified memory).
 
 \bibliographystyle{plainnat}
 \bibliography{references}
