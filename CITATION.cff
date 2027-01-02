@@ -10,14 +10,24 @@ doi: "10.5281/zenodo.25881492"
 url: "https://doi.org/10.5281/zenodo.25881492"
 repository-code: "https://github.com/rbethencourt/nano-recursion"
 license: Apache-2.0
-date-released: 2027-01-01
+date-released: 2027-01-02
 preferred-citation:
   type: article
   authors:
     - family-names: Bethencourt
       given-names: Ryan
       orcid: "https://orcid.org/0009-0002-7295-0796"
-  title: "Horizon Interference and Intrinsic Energy Verification in Small Looped Transformers: A Preregistered Cross-Domain Study"
+  title: "Math-PARALLAX: Dual-Sided Recursive Prover-Refuter Loops and Verifier-Gated Test-Time Training Eliminate Mathematical Hallucination in Small LLMs"
   year: 2027
-  doi: "10.5281/zenodo.25881492"
-  url: "https://zenodo.org/records/25881492"
+  doi: "10.5281/zenodo.25897813"
+  url: "https://zenodo.org/records/25897813"
+references:
+  - type: article
+    authors:
+      - family-names: Bethencourt
+        given-names: Ryan
+        orcid: "https://orcid.org/0009-0002-7295-0796"
+    title: "Horizon Interference and Intrinsic Energy Verification in Small Looped Transformers: A Preregistered Cross-Domain Study"
+    year: 2027
+    doi: "10.5281/zenodo.25881492"
+    url: "https://zenodo.org/records/25881492"

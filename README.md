@@ -1,8 +1,9 @@
 # Nano-Recursion v3.0 & Math-PARALLAX
 
-### Published Paper 1 ([DOI: 10.5281/zenodo.25881492](https://doi.org/10.5281/zenodo.25881492)) | Closed-Loop Energy Discovery (`100.00%` F1) + Titans-Loop Memory-Horizon Dial + Math-PARALLAX Dual-Sided Lean 4 Prover-Refuter & Verifier-Gated LoRA TTT
+### Published Paper 1 ([DOI: 10.5281/zenodo.25881492](https://doi.org/10.5281/zenodo.25881492)) & Paper 2 ([DOI: 10.5281/zenodo.25897813](https://doi.org/10.5281/zenodo.25897813)) | Closed-Loop Energy Discovery (`100.00%` F1) + Titans-Loop + Math-PARALLAX Dual-Sided Lean 4 Prover-Refuter & Verifier-Gated LoRA TTT
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25881492.svg)](https://doi.org/10.5281/zenodo.25881492)
+[![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25881492.svg)](https://doi.org/10.5281/zenodo.25881492)
+[![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25897813.svg)](https://doi.org/10.5281/zenodo.25897813)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--7295--0796-a6ce39)](https://orcid.org/0009-0002-7295-0796)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Open Recursion Protocol](https://img.shields.io/badge/Protocol-DeepNeuron%2Fopen--recursion-10b981)](https://github.com/DeepNeuron/open-recursion)
@@ -23,9 +24,24 @@
 > }
 > ```
 
+> **Published Preprint (Paper 2 — Math-PARALLAX):** Ryan Bethencourt (2027), *"Math-PARALLAX: Dual-Sided Recursive Prover-Refuter Loops and Verifier-Gated Test-Time Training Eliminate Mathematical Hallucination in Small LLMs."*
+> - **Zenodo (Permanent DOI):** https://doi.org/10.5281/zenodo.25897813 ([PDF](paper2/main.pdf) | [Hexagon TeX Bundle](paper2/hexagon_submission.zip))
+> - **Hexagon Identifier:** `hexagon:2701.01666` (submitted for moderation)
+> - **Cite via BibTeX:**
+> ```bibtex
+> @misc{bethencourt2027mathparallax,
+>   author    = {Bethencourt, Ryan},
+>   title     = {Math-PARALLAX: Dual-Sided Recursive Prover-Refuter Loops and Verifier-Gated Test-Time Training Eliminate Mathematical Hallucination in Small LLMs},
+>   year      = {2027},
+>   publisher = {Zenodo},
+>   doi       = {10.5281/zenodo.25897813},
+>   url       = {https://doi.org/10.5281/zenodo.25897813}
+> }
+> ```
+
 ---
 
-## Latest Milestone (Paper 2 Ready): Math-PARALLAX v1.0 (`100` Twins / `200` Lean v4.37.1 Props, `8` Families) + Balanced VG-TTT `1.7B -> 4B -> 8B` Scaling (`H-NANO-009..011`, `PRE-NANO-026..028`)
+## Published Paper 2 (`DOI: 10.5281/zenodo.25897813`): Math-PARALLAX v1.0 (`100` Twins / `200` Lean v4.37.1 Props, `8` Families) + Balanced VG-TTT `1.7B -> 4B -> 8B` Scaling (`H-NANO-009..011`, `PRE-NANO-026..028`)
 
 <p align="center">
   <img src="paper2/figs/fig1_scaling_mathlib_unlock.png" alt="Math-PARALLAX v1.0: Breaking Mathlib Lock-In (0% -> 35% on Kimina-1.7B, 0% -> 59% on Goedel-8B) and Equal-Budget Dominance at 0.0% Soundness Errors" width="900"/>
