@@ -202,9 +202,9 @@ for i in range(3):
     ax1.text(xr[i], mod_p[i] + 2.0, f"{mod_p[i]:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#0c4a6e")
     ax1.text(xr[i] + wr, tot_c[i] + 2.0, f"{tot_c[i]:.1f}%", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#065f46")
 
-ax1.annotate("Cures modular\nforgetting!\n(0% -> 92.9%)", xy=(1.96, 91.0), xytext=(1.18, 74),
+ax1.annotate("High modular retention\n(13/14 = 92.9% vs 14/14 frozen)", xy=(2.0, 95.0), xytext=(1.45, 118),
              arrowprops=dict(arrowstyle="->", color="#0c4a6e", lw=1.3),
-             fontsize=7.8, fontweight="bold", color="#0c4a6e", ha="center")
+             fontsize=7.6, fontweight="bold", color="#0c4a6e", ha="center")
 
 ax1.set_xticks(xr)
 ax1.set_xticklabels(regimes, fontsize=8.0)
