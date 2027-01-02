@@ -85,8 +85,8 @@ def render_hero1_concept_diagram() -> None:
     ax.text(22.95, 13.2, "3.02M Looped Core\nEMA Target + VICReg", ha="center", va="center", fontsize=7.5, color="#334155")
     ax.text(22.95, 10.1, "61.2% @ K=256 (30.6x Flat)", ha="center", va="center", fontsize=7.2, fontweight="bold", color="#2563eb")
 
-    ax.text(15.9, 2.6, "4-for-4 wins vs CE  ·  2.4K JEPA beats 24K 1-view (+8.4 pp)",
-            ha="center", va="center", fontsize=7.2, fontweight="bold", color="#1e40af")
+    ax.text(15.9, 2.6, "5-for-5 wins vs CE (Sudoku+Maze) · 2.4K beats 24K (+8.4 pp)",
+            ha="center", va="center", fontsize=6.9, fontweight="bold", color="#1e40af")
 
     # Connector Arrow 1 -> 2
     ax.annotate("", xy=(34.4, 16.0), xytext=(31.3, 16.0),
@@ -149,8 +149,8 @@ def render_hero1_concept_diagram() -> None:
         ax.text(rx + 4.1, ry + rh * 0.67, t_top, ha="left", va="center", fontsize=8.2, fontweight="bold", color="#064e3b", zorder=3)
         ax.text(rx + 4.1, ry + rh * 0.28, t_bot, ha="left", va="center", fontsize=7.4, color="#334155", zorder=3)
 
-    receipt(70.7, 15.6, 26.7, 6.2, "218 / 218 Blind 9×9 Sudokus (Thm. 2)", "19/19 Sng-19 · 7/7 Hall · 6/6 Inter · 0 FP")
-    receipt(70.7, 7.6, 26.7, 6.2, "11 / 11 Primes up to 10⁹+7 (Thm. 3)", "Pocklington + Euler · 765.7 ms total")
+    receipt(70.7, 15.6, 26.7, 6.2, "218 / 218 Blind 9×9 Sudokus (Thm. 2)", "Active H¹ cuts max 1.86× (943 ms/bd) · 0 FP")
+    receipt(70.7, 7.6, 26.7, 6.2, "12 / 12 Primes -> 10¹⁸ (19 digits, Thm. 3)", "3-Step Pocklington + Euler · 803 ms total")
 
     ax.text(84.05, 4.6, "Zero imports  ·  Zero warnings  ·  Core axioms only",
             ha="center", va="center", fontsize=7.7, fontweight="bold", color="#047857")
@@ -194,25 +194,25 @@ def render_hero2_quad_dashboard() -> None:
     ax.set_title("A. Depth Extrapolation to K=256", fontweight="bold", fontsize=9.0, color="#0f172a")
     ax.legend(loc="lower right", fontsize=6.7, frameon=True, facecolor="white", framealpha=0.95)
 
-    # ---- Panel B: 4-for-4 Matched-View JEPA Sample Efficiency ----
+    # ---- Panel B: 5-for-5 Cross-Domain Matched-View JEPA Wins (Sudoku + Maze!) ----
     ax = axes[1]
-    regs = ["2.4K\nRand", "24K\nRand", "2.4K\nUniq", "24K\nUniq"]
-    ce_v = [31.8, 30.8, 42.8, 52.2]
-    jp_v = [38.0, 45.4, 46.6, 61.2]
-    x = np.arange(4)
+    regs = ["2.4K\nRand", "24K\nRand", "2.4K\nUniq", "24K\nUniq", "Maze\nSym"]
+    ce_v = [31.8, 30.8, 42.8, 52.2, 40.2]
+    jp_v = [38.0, 45.4, 46.6, 61.2, 49.2]
+    x = np.arange(5)
     w = 0.36
     ax.bar(x - w / 2, ce_v, w, color="#cbd5e1", edgecolor="#64748b", lw=0.7, label="Matched CE")
     ax.bar(x + w / 2, jp_v, w, color="#2563eb", edgecolor="#1e3a8a", lw=0.7, label="JEPA-Dirac")
-    ax.axhline(38.2, color="#f97316", ls="--", lw=1.1, label="24K 1-View (38.2%)")
-    for i in range(4):
+    ax.axhline(38.2, color="#f97316", ls="--", lw=1.0, label="24K 1-View (38.2%)")
+    for i in range(5):
         ax.text(x[i] + w / 2, jp_v[i] + 1.2, f"+{jp_v[i]-ce_v[i]:.1f}", ha="center", va="bottom",
-                fontsize=7.3, fontweight="bold", color="#1e3a8a")
+                fontsize=6.9, fontweight="bold", color="#1e3a8a")
     ax.set_xticks(x)
-    ax.set_xticklabels(regs, fontsize=7.6)
+    ax.set_xticklabels(regs, fontsize=7.2)
     ax.set_ylim(0, 72)
-    ax.set_ylabel("OOD-Hard Exact (%)", fontsize=8.2)
-    ax.set_title("B. 4-for-4 JEPA Wins (10× Data)", fontweight="bold", fontsize=9.0, color="#0f172a")
-    ax.legend(loc="upper left", fontsize=6.7, frameon=True, facecolor="white")
+    ax.set_ylabel("OOD Exact Acc (%)", fontsize=8.2)
+    ax.set_title("B. 5-for-5 JEPA Wins (Cross-Domain)", fontweight="bold", fontsize=9.0, color="#0f172a")
+    ax.legend(loc="upper left", fontsize=6.5, frameon=True, facecolor="white")
 
     # ---- Panel C: Active Hodge H^1 vs Scalar Energy on Blind v1.2 ----
     ax = axes[2]
@@ -232,21 +232,21 @@ def render_hero2_quad_dashboard() -> None:
     ax.set_title("C. Active H¹ vs Scalar Energy", fontweight="bold", fontsize=9.0, color="#0f172a")
     ax.legend(loc="lower left", fontsize=6.7, frameon=True, facecolor="white")
 
-    # ---- Panel D: Standalone Lean 4 Prime Scaling + 3-Seed Rigor ----
+    # ---- Panel D: Standalone Lean 4 Prime Scaling to 19-Digit (>10^18!) ----
     ax = axes[3]
-    p_lbls = ["163\n(P2 Cap)", "1,009", "10,007", "65,537", "10⁹+7\n(Thm 3)"]
-    log_ps = [np.log10(p) for p in [163, 1009, 10007, 65537, 1000000007]]
+    p_lbls = ["163\n(P2 Cap)", "10,007", "65,537", "10⁹+7", "10¹⁸\n(19 dig)"]
+    log_ps = [np.log10(p) for p in [163, 10007, 65537, 1000000007, 1000000026333333461]]
     cols = ["#94a3b8", "#3b82f6", "#2563eb", "#1d4ed8", "#059669"]
     x = np.arange(len(p_lbls))
     ax.bar(x, log_ps, 0.58, color=cols, edgecolor="#0f172a", lw=0.7)
     ax.axhline(np.log10(163), color="#dc2626", ls="--", lw=1.0)
-    ax.text(4, log_ps[4] + 0.35, "6.1M×\n765ms", ha="center", va="bottom", fontsize=7.3, fontweight="bold", color="#065f46")
-    ax.text(0.05, 0.92, "Lean 4.37.1 Certified:\n• 218/218 9×9 Sudokus\n• 11/11 Primes -> 10⁹+7\n• 0 False Refutations",
+    ax.text(4, log_ps[4] + 0.45, "6.1×10¹⁵×\n803ms", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color="#065f46")
+    ax.text(0.04, 0.93, "Lean 4.37.1 Certified:\n• 218/218 9×9 Sudokus\n• 12/12 Primes -> 10¹⁸\n• 0 False Refutations",
             transform=ax.transAxes, fontsize=6.8, va="top", color="#064e3b",
             bbox=dict(boxstyle="round,pad=0.25", facecolor="#ecfdf5", edgecolor="#10b981", lw=0.8))
     ax.set_xticks(x)
-    ax.set_xticklabels(p_lbls, fontsize=7.2)
-    ax.set_ylim(0, 11.4)
+    ax.set_xticklabels(p_lbls, fontsize=7.1)
+    ax.set_ylim(0, 22.0)
     ax.set_ylabel("Prime Modulus log₁₀(p)", fontsize=8.2)
     ax.set_title("D. Lean 4 Formal Certification", fontweight="bold", fontsize=9.0, color="#0f172a")
 

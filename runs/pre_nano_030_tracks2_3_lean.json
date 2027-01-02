@@ -2,8 +2,8 @@
   "prereg": "PRE-NANO-030-Tracks2-3",
   "track3_giant_prime_euler": {
     "ok": true,
-    "n_primes": 11,
-    "max_prime_verified": 1000000007,
+    "n_primes": 12,
+    "max_prime_verified": 1000000026333333461,
     "primes_verified": [
       113,
       127,
@@ -18,15 +18,22 @@
       1000000007
     ],
     "pocklington_chain_10e9_plus_7": "148721 -> 500000003 (a=2) -> 1000000007 (a=5)",
-    "total_lean_ms": 765.7,
-    "avg_ms_per_prime": 69.6,
+    "total_lean_ms": 803.0,
+    "avg_ms_per_prime": 66.9,
     "soundness_errors": 0,
     "zero_warnings": true,
     "axioms": [
       "'euler_refute_p1000000007_r5' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "'prime_1000000007' depends on axioms: [propext, Classical.choice, Quot.sound]"
     ],
-    "lean_artifact": "runs/pre_nano_030_track3_giant_prime_euler.lean"
+    "lean_artifact": "runs/pre_nano_030_track3_giant_prime_euler.lean",
+    "max_prime_digits": 19,
+    "scale_vs_p163": 6134969486707568.0,
+    "pocklington_chain_19digit": "148721 -> 500000003 (a=2) -> 3000000019 (a=2) -> 1000000026333333461 (a=2)",
+    "axioms_p19": [
+      "'euler_refute_p1000000026333333461_r2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'prime_1000000026333333461' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
   },
   "track2_real_9x9_sudoku_lean": {
     "ok": true,

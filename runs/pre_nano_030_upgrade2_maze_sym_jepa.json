@@ -1,0 +1,107 @@
+{
+  "timestamp_utc": "2027-01-02T19:16:04.252527+00:00",
+  "upgrade2a_dirac_maze_3seed_dial": {
+    "42": {
+      "top_sup": "head_1",
+      "top_sup_delta_pp": -20.0,
+      "head_deltas": {
+        "head_0": -0.26,
+        "head_1": -0.2,
+        "head_2": -0.53,
+        "head_3": -0.58,
+        "head_4": -0.49,
+        "head_5": -0.45,
+        "head_6": -0.37,
+        "head_7": -0.22
+      },
+      "dial_id": 1.0,
+      "dial_held400": 0.8475,
+      "dial_hard500_k128": 0.002,
+      "dial_hard500_k192": 0.002,
+      "dial_twins_hard_auroc": 0.5384
+    },
+    "123": {
+      "top_sup": "head_7",
+      "top_sup_delta_pp": -1.0,
+      "head_deltas": {
+        "head_0": -0.18,
+        "head_1": -0.06,
+        "head_2": -0.12,
+        "head_3": -0.56,
+        "head_4": -0.5,
+        "head_5": -0.56,
+        "head_6": -0.49,
+        "head_7": -0.01
+      },
+      "dial_id": 1.0,
+      "dial_held400": 0.6675,
+      "dial_hard500_k128": 0.0,
+      "dial_hard500_k192": 0.0,
+      "dial_twins_hard_auroc": 0.5272
+    },
+    "777": {
+      "top_sup": "head_4",
+      "top_sup_delta_pp": 9.0,
+      "head_deltas": {
+        "head_0": 0.02,
+        "head_1": -0.35,
+        "head_2": -0.03,
+        "head_3": -0.48,
+        "head_4": 0.09,
+        "head_5": 0.03,
+        "head_6": -0.34,
+        "head_7": -0.28
+      },
+      "dial_id": 0.99,
+      "dial_held400": 0.685,
+      "dial_hard500_k128": 0.122,
+      "dial_hard500_k192": 0.122,
+      "dial_twins_hard_auroc": 0.5433
+    }
+  },
+  "upgrade2b_sym_mv_ce": {
+    "name": "sym_mv_ce",
+    "train_sec": 301.6,
+    "final_loss": 4e-05,
+    "id_k64": 1.0,
+    "held400": {
+      "64": 0.4025,
+      "96": 0.4025,
+      "128": 0.4025
+    },
+    "hard500": {
+      "96": 0.0,
+      "128": 0.0,
+      "192": 0.0
+    },
+    "twins_129w_med": {
+      "n_pairs": 500,
+      "auroc": 0.6652,
+      "pair_win": 0.692,
+      "dirac_e_norm_auroc": 0.6498
+    }
+  },
+  "upgrade2b_sym_mv_jepa": {
+    "name": "sym_mv_jepa",
+    "train_sec": 429.3,
+    "final_loss": 0.00307,
+    "id_k64": 1.0,
+    "held400": {
+      "64": 0.525,
+      "96": 0.5075,
+      "128": 0.4925
+    },
+    "hard500": {
+      "96": 0.0,
+      "128": 0.0,
+      "192": 0.0
+    },
+    "twins_129w_med": {
+      "n_pairs": 500,
+      "auroc": 0.8429,
+      "pair_win": 0.856,
+      "dirac_e_norm_auroc": 0.8643
+    }
+  },
+  "total_sec": 1276.9
+}

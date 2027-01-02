@@ -1,0 +1,51 @@
+{
+  "row_major_mrv": {
+    "all218_mean": 272.9,
+    "all218_median": 141.5,
+    "all218_total_nodes": 59496,
+    "all218_max": 2858,
+    "singles19_mean": 536.1,
+    "singles19_median": 281.0,
+    "hall7_mean": 339.9,
+    "inter6_mean": 248.8
+  },
+  "random_mrv_5seed": {
+    "all218_mean": 190.4,
+    "all218_median": 122.8,
+    "all218_total_nodes": 41512.2,
+    "all218_max": 1816.0,
+    "singles19_mean": 283.2,
+    "singles19_median": 211.2,
+    "hall7_mean": 322.8,
+    "inter6_mean": 251.2
+  },
+  "neural_entropy_mrv": {
+    "all218_mean": 206.9,
+    "all218_median": 114.5,
+    "all218_total_nodes": 45107,
+    "all218_max": 2033,
+    "singles19_mean": 475.3,
+    "singles19_median": 388.0,
+    "hall7_mean": 432.3,
+    "inter6_mean": 340.5
+  },
+  "active_h1_guided_mrv": {
+    "all218_mean": 215.0,
+    "all218_median": 125.0,
+    "all218_total_nodes": 46864,
+    "all218_max": 1533,
+    "singles19_mean": 348.5,
+    "singles19_median": 281.0,
+    "hall7_mean": 354.6,
+    "inter6_mean": 295.5,
+    "lean_verified": "218/218",
+    "lean_total_sec": 205.68,
+    "lean_avg_ms": 943.5
+  },
+  "solvable_fp": 0,
+  "speedup_vs_row_all218_nodes": 1.27,
+  "speedup_vs_rand_all218_nodes": 0.89,
+  "speedup_vs_row_singles19_nodes": 1.54,
+  "speedup_vs_row_hall7_nodes": 0.96,
+  "wall_sec": 217.0
+}

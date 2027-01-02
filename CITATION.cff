@@ -17,10 +17,10 @@ preferred-citation:
     - family-names: Bethencourt
       given-names: Ryan
       orcid: "https://orcid.org/0009-0002-7295-0796"
-  title: "Math-PARALLAX: Dual-Sided Recursive Prover-Refuter Loops and Verifier-Gated Test-Time Training Eliminate Mathematical Hallucination in Small LLMs"
+  title: "Math-PARALLAX: Zero-Error Certified Mathematical Verdicts with Abstention via Dual-Sided Prover-Refuter Loops and Verifier-Gated Test-Time Training"
   year: 2027
   doi: "10.5281/zenodo.25897813"
-  url: "https://zenodo.org/records/25897813"
+  url: "https://hexagonmath.org/abs/2701.01666"
 references:
   - type: article
     authors:

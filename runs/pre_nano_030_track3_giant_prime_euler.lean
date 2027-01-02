@@ -555,3 +555,17 @@ theorem prime_1000000007 : IsPrime 1000000007 :=
 
 theorem euler_refute_p1000000007_r5 : ¬ (∃ n : Nat, (n * n) % 1000000007 = 5) :=
   euler_non_residue_refute prime_1000000007 (by decide) (by decide) (by decide) (by decide)
+
+-- 3-Step Pocklington Primality Certificate + Euler Refutation for 19-DIGIT (> 10^18) prime!
+-- Chain: 148,721 -> 500,000,003 (a=2) -> 3,000,000,019 (a=2) -> 1,000,000,026,333,333,461 (a=2)
+theorem prime_3000000019 : IsPrime 3000000019 :=
+  isPrime_of_pocklington_prime (a := 2) (q := 500000003)
+    (by decide) prime_500000003 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+
+theorem prime_1000000026333333461 : IsPrime 1000000026333333461 :=
+  isPrime_of_pocklington_prime (a := 2) (q := 3000000019)
+    (by decide) prime_3000000019 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+
+theorem euler_refute_p1000000026333333461_r2 :
+    ¬ (∃ n : Nat, (n * n) % 1000000026333333461 = 2) :=
+  euler_non_residue_refute prime_1000000026333333461 (by decide) (by decide) (by decide) (by decide)

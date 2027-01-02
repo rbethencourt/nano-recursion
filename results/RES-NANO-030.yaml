@@ -69,9 +69,20 @@ metrics:
   track2_sudoku_lean_inter6: "6/6"
   track2_sudoku_lean_false_refutations: 0
   track2_sudoku_lean_avg_ms: 1068.9
-  track3_euler_pocklington_primes: "11/11"
-  track3_euler_max_prime: 1000000007
-  track3_euler_total_ms: 765.7
+  track3_euler_pocklington_primes: "12/12"
+  track3_euler_max_prime: 1000000026333333461
+  track3_euler_max_prime_digits: 19
+  track3_euler_total_ms: 803.0
+  upgrade1_active_h1_mean_nodes: 215.0
+  upgrade1_active_h1_max_nodes: 1533
+  upgrade1_active_h1_lean_avg_ms: 943.5
+  upgrade1_sheaf_collapse_median_nodes: 97.5
+  upgrade1_random_mrv_5seed_mean_nodes: 190.4
+  upgrade2a_dirac_maze_dial_3seed_held400_mean: 0.7337
+  upgrade2b_sym_maze_ce_held400: 0.402
+  upgrade2b_sym_maze_jepa_held400: 0.492
+  upgrade2b_sym_maze_ce_twins_med_auroc: 0.6652
+  upgrade2b_sym_maze_jepa_twins_med_auroc: 0.8429
   track1_2.4k_mv_ce_picard: 0.318
   track1_2.4k_mv_jepa_picard: 0.38
   track1_24k_mv_ce_picard: 0.308

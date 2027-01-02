@@ -4,6 +4,7 @@
 
 [![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25881492.svg)](https://doi.org/10.5281/zenodo.25881492)
 [![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25897813.svg)](https://doi.org/10.5281/zenodo.25897813)
+[![Paper 2 Hexagon](https://img.shields.io/badge/Hexagon-2701.01666v1-7c3aed)](https://hexagonmath.org/abs/2701.01666)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--7295--0796-a6ce39)](https://orcid.org/0009-0002-7295-0796)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Open Recursion Protocol](https://img.shields.io/badge/Protocol-DeepNeuron%2Fopen--recursion-10b981)](https://github.com/DeepNeuron/open-recursion)
@@ -24,18 +25,19 @@
 > }
 > ```
 
-> **Published Preprint (Paper 2 — Math-PARALLAX):** Ryan Bethencourt (2027), *"Math-PARALLAX: Dual-Sided Recursive Prover-Refuter Loops and Verifier-Gated Test-Time Training Eliminate Mathematical Hallucination in Small LLMs."*
-> - **Zenodo (Permanent DOI):** https://doi.org/10.5281/zenodo.25897813 ([PDF](paper2/main.pdf) | [Hexagon TeX Bundle](paper2/hexagon_submission.zip))
-> - **Hexagon Identifier:** `hexagon:2701.01666` (submitted for moderation)
+> **Published Preprint (Paper 2 — Math-PARALLAX):** Ryan Bethencourt (2027), *"Math-PARALLAX: Zero-Error Certified Mathematical Verdicts with Abstention via Dual-Sided Prover-Refuter Loops and Verifier-Gated Test-Time Training."*
+> - **Hexagon (Published):** [`hexagon:2701.01666v1`](https://hexagonmath.org/abs/2701.01666)
+> - **Zenodo (Permanent DOI):** https://doi.org/10.5281/zenodo.25897813 ([PDF](paper2/main.pdf) | [Hexagon TeX Bundle](paper2/Math-PARALLAX_v2_Hexagon.zip))
 > - **Cite via BibTeX:**
 > ```bibtex
 > @misc{bethencourt2027mathparallax,
 >   author    = {Bethencourt, Ryan},
->   title     = {Math-PARALLAX: Dual-Sided Recursive Prover-Refuter Loops and Verifier-Gated Test-Time Training Eliminate Mathematical Hallucination in Small LLMs},
+>   title     = {Math-PARALLAX: Zero-Error Certified Mathematical Verdicts with Abstention via Dual-Sided Prover-Refuter Loops and Verifier-Gated Test-Time Training},
 >   year      = {2027},
->   publisher = {Zenodo},
+>   publisher = {Hexagon / Zenodo},
+>   note      = {hexagon:2701.01666v1},
 >   doi       = {10.5281/zenodo.25897813},
->   url       = {https://doi.org/10.5281/zenodo.25897813}
+>   url       = {https://hexagonmath.org/abs/2701.01666}
 > }
 > ```
 
