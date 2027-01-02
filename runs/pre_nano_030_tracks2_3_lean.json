@@ -1,0 +1,47 @@
+{
+  "prereg": "PRE-NANO-030-Tracks2-3",
+  "track3_giant_prime_euler": {
+    "ok": true,
+    "n_primes": 11,
+    "max_prime_verified": 1000000007,
+    "primes_verified": [
+      113,
+      127,
+      131,
+      163,
+      173,
+      509,
+      1009,
+      4099,
+      10007,
+      65537,
+      1000000007
+    ],
+    "pocklington_chain_10e9_plus_7": "148721 -> 500000003 (a=2) -> 1000000007 (a=5)",
+    "total_lean_ms": 765.7,
+    "avg_ms_per_prime": 69.6,
+    "soundness_errors": 0,
+    "zero_warnings": true,
+    "axioms": [
+      "'euler_refute_p1000000007_r5' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'prime_1000000007' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "lean_artifact": "runs/pre_nano_030_track3_giant_prime_euler.lean"
+  },
+  "track2_real_9x9_sudoku_lean": {
+    "ok": true,
+    "max_nodes_cap": 4096,
+    "lean_verified_all_218": "218/218",
+    "lean_verified_all_218_pct": 1.0,
+    "lean_verified_singles_19": "19/19",
+    "lean_verified_hall_7": "7/7",
+    "lean_verified_inter_6": "6/6",
+    "false_refutations_solvable": 0,
+    "median_cert_nodes": 141,
+    "max_cert_nodes": 2858,
+    "total_lean_ms": 233021.1,
+    "avg_ms_per_board": 1068.9,
+    "soundness_errors": 0
+  },
+  "total_wall_sec": 238.0
+}

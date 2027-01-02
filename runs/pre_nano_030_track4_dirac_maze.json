@@ -1,0 +1,234 @@
+{
+  "timestamp_utc": "2027-01-02T17:33:30.573884+00:00",
+  "prereg": "PRE-NANO-030-Track4",
+  "total_sec": 1071.1,
+  "per_seed": {
+    "42": {
+      "seed": 42,
+      "params": 2679362,
+      "steps": 1200,
+      "train_sec": 293.92,
+      "final_loss": 1e-05,
+      "ckpt": "/Users/ryanbethencourt/open-recursion-lab/nano-recursion/runs/pre_nano_030_dirac_maze_seed42.safetensors",
+      "id_picard": {
+        "32": 1.0,
+        "64": 1.0
+      },
+      "ood_med_picard": {
+        "32": 0.57,
+        "64": 0.608,
+        "96": 0.644,
+        "128": 0.658
+      },
+      "ood_med_held400_picard": {
+        "32": 0.585,
+        "64": 0.6225,
+        "96": 0.66,
+        "128": 0.6725
+      },
+      "ood_hard_picard": {
+        "64": 0.0,
+        "96": 0.0,
+        "128": 0.0,
+        "192": 0.0
+      },
+      "ood_hard_taps": {
+        "64": 0.0,
+        "96": 0.0,
+        "128": 0.0,
+        "192": 0.0
+      },
+      "twins_129w_med": {
+        "n_pairs": 500,
+        "auroc": 0.9084,
+        "pair_win": 0.922,
+        "dirac_e_norm_auroc": 0.8836
+      },
+      "twins_129w_hard": {
+        "n_pairs": 500,
+        "auroc": 0.5218,
+        "pair_win": 0.482,
+        "dirac_e_norm_auroc": 0.5512
+      }
+    },
+    "123": {
+      "seed": 123,
+      "params": 2679362,
+      "steps": 1200,
+      "train_sec": 287.44,
+      "final_loss": 1e-05,
+      "ckpt": "/Users/ryanbethencourt/open-recursion-lab/nano-recursion/runs/pre_nano_030_dirac_maze_seed123.safetensors",
+      "id_picard": {
+        "32": 1.0,
+        "64": 1.0
+      },
+      "ood_med_picard": {
+        "32": 0.524,
+        "64": 0.59,
+        "96": 0.602,
+        "128": 0.614
+      },
+      "ood_med_held400_picard": {
+        "32": 0.5375,
+        "64": 0.6025,
+        "96": 0.6125,
+        "128": 0.6225
+      },
+      "ood_hard_picard": {
+        "64": 0.0,
+        "96": 0.0,
+        "128": 0.0,
+        "192": 0.0
+      },
+      "ood_hard_taps": {
+        "64": 0.0,
+        "96": 0.0,
+        "128": 0.0,
+        "192": 0.0
+      },
+      "twins_129w_med": {
+        "n_pairs": 500,
+        "auroc": 0.8207,
+        "pair_win": 0.816,
+        "dirac_e_norm_auroc": 0.7383
+      },
+      "twins_129w_hard": {
+        "n_pairs": 500,
+        "auroc": 0.5272,
+        "pair_win": 0.484,
+        "dirac_e_norm_auroc": 0.5776
+      }
+    },
+    "777": {
+      "seed": 777,
+      "params": 2679362,
+      "steps": 1200,
+      "train_sec": 294.74,
+      "final_loss": 1e-05,
+      "ckpt": "/Users/ryanbethencourt/open-recursion-lab/nano-recursion/runs/pre_nano_030_dirac_maze_seed777.safetensors",
+      "id_picard": {
+        "32": 1.0,
+        "64": 1.0
+      },
+      "ood_med_picard": {
+        "32": 0.514,
+        "64": 0.55,
+        "96": 0.542,
+        "128": 0.552
+      },
+      "ood_med_held400_picard": {
+        "32": 0.5275,
+        "64": 0.56,
+        "96": 0.5575,
+        "128": 0.565
+      },
+      "ood_hard_picard": {
+        "64": 0.0,
+        "96": 0.0,
+        "128": 0.0,
+        "192": 0.0
+      },
+      "ood_hard_taps": {
+        "64": 0.0,
+        "96": 0.0,
+        "128": 0.0,
+        "192": 0.0
+      },
+      "twins_129w_med": {
+        "n_pairs": 500,
+        "auroc": 0.8376,
+        "pair_win": 0.858,
+        "dirac_e_norm_auroc": 0.8524
+      },
+      "twins_129w_hard": {
+        "n_pairs": 500,
+        "auroc": 0.535,
+        "pair_win": 0.596,
+        "dirac_e_norm_auroc": 0.6111
+      }
+    }
+  },
+  "summary_3seed": {
+    "id_k64": {
+      "mean": 1.0,
+      "std": 0.0,
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "ood_med_k128": {
+      "mean": 0.608,
+      "std": 0.0533,
+      "values": [
+        0.658,
+        0.614,
+        0.552
+      ]
+    },
+    "ood_med_held400_k128": {
+      "mean": 0.62,
+      "std": 0.0538,
+      "values": [
+        0.6725,
+        0.6225,
+        0.565
+      ]
+    },
+    "ood_hard_picard_k128": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ood_hard_picard_k192": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ood_hard_taps_k128": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ood_hard_taps_k192": {
+      "mean": 0.0,
+      "std": 0.0,
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "twins_129w_med_auroc": {
+      "mean": 0.8556,
+      "std": 0.0465,
+      "values": [
+        0.9084,
+        0.8207,
+        0.8376
+      ]
+    },
+    "twins_129w_hard_auroc": {
+      "mean": 0.528,
+      "std": 0.0066,
+      "values": [
+        0.5218,
+        0.5272,
+        0.535
+      ]
+    }
+  }
+}

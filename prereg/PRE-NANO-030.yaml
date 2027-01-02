@@ -1,0 +1,52 @@
+id: PRE-NANO-030
+hypothesis: H-NANO-013
+title: "JEPA-Dirac-Loop (Paper 3 Flagship): Sparse Discrete Dirac-Hodge Co-Evolution, Multi-View Recursive JEPA Sample Efficiency, Active Signed-Sheaf H^1, and Standalone Lean v4.37.1 Impossibility Certification"
+date: "2027-01-02"
+author: ryanbethencourt
+ai_assistance: antigravity-gemini
+red_team_fixes_baked_in:
+  - "Fix 1 (Non-trivial H^1): Compute Active Signed-Sheaf / Betti-1 obstruction strictly on the dynamic unsolved conflict sub-complex G_act(p), never on the static 810-edge complete peer graph."
+  - "Fix 2 (Occam's Razor): Strictly 3 coupled pillars (Sparse Dirac-Loop + InfiLoop/TAPS + optional Multi-View JEPA; Active H^1 Knot; Localized Lean v4.37.1 Refutation)."
+  - "Fix 3 (O(|E|) Compute): Sparse Dirac incidence scatter/gather with tiny d_e=32 edge states (zero O(|E|^2) edge attention)."
+  - "Fix 4 (9x9 Lean Scaling): Boolean {0,1} Polynomial-Calculus / Resolution-Nullstellensatz localized on minimal unsatisfiable cores + Euler's Criterion binary powMod for arbitrary giant primes up to 10^9+7."
+  - "Fix 5 (Rule-Free Stage 1): Auto-construct Sudoku Dirac incidence B strictly from zero-rule Stage-1 learned J_pos (100% F1)."
+  - "Fix 6 (JEPA Controls): Low-overlap uniquely solvable clue views + VICReg var/cov reg + matched total forward-pass FLOPs comparison + 10x low-data regime (2,400 vs 24,000 puzzles)."
+tracks:
+  - id: Track1_JEPA_Dirac_Sudoku
+    description: >-
+      Controlled 4-arm ablation on Hard 9x9 Sudoku (OOD-Hard 500 + Blind v1.2
+      436 boards): (1) 24K CE-only Dirac-Loop, (2) 24K JEPA-Dirac-Loop (matched
+      forward passes), (3) 2.4K (10x low-data) CE-only Dirac-Loop, (4) 2.4K
+      (10x low-data) JEPA-Dirac-Loop. Evaluates D0 Picard vs TAPS + Active
+      Signed-Sheaf H^1 PARALLAX + Arm A/B verified search.
+    gates:
+      - "gate1_d0_record: Single-pass D0 OOD-Hard exceeds Paper 1's 58.6% TAPS record (target >=63%)."
+      - "gate2_jepa_10x_efficiency: At 10x less data (2.4K puzzles), JEPA-Dirac-Loop beats matched-FLOPs CE-only Dirac-Loop by >=+3.0 pp on OOD-Hard."
+      - "gate3_active_h1_parallax: Active Signed-Sheaf H^1 beats scalar E_hard on Blind v1.2 Singles-19 AUROC with zero search."
+  - id: Track2_Real_9x9_Sudoku_Lean_Refutation
+    description: >-
+      Extract localized minimal unsatisfiable cores (MUS) from the real 218
+      impossible Blind v1.2 9x9 Sudoku twins (including Singles-19, Hall-7,
+      Inter-6) using ONLY data-discovered J_pos constraints, and emit standalone
+      zero-import Lean v4.37.1 refutation proofs proving no valid completion exists.
+    gates:
+      - "gate4_real_9x9_lean: Mechanically refute >=150/218 real Blind v1.2 impossible 9x9 Sudoku twins (including >=10/19 Singles-19 and >=5/7 Hall-7) in standalone Lean v4.37.1 with 0/218 false refutations on solvable twins."
+  - id: Track3_Giant_Prime_Euler_Lean
+    description: >-
+      Prove Euler's Criterion / Fermat Little Theorem modular non-residue
+      refutation in standalone zero-import Lean v4.37.1 via binary powMod,
+      scaling from Paper 2's p=113..163 primes all the way to p=10,007 and
+      p=1,000,000,007 (<1s/proof, 0 soundness errors).
+    gates:
+      - "gate5_giant_prime_euler: 100% Lean v4.37.1 verification across all primes from p=113 up to p=1,000,000,007 in <1s/proof."
+  - id: Track4_3Seed_Dirac_Maze
+    description: >-
+      3-seed (42, 123, 777) Sparse Dirac-Loop (C^0 cell potentials <-> C^1
+      420 grid corridor-edge flows + InfiLoop + TAPS) on 15x15 Mazes trained
+      strictly on L<=16, testing zero-surgery OOD-Med (L=18..28), OOD-Hard
+      (L=30..50), and matched 129-wall twins.
+    gates:
+      - "gate6_3seed_maze_cure: 3-seed zero-surgery Dirac-Loop beats Paper 1's 49.8% base OOD-Med and lifts 3-seed OOD-Hard L=30..50 decisively past 4.87%."
+honest_reporting: >-
+  Preserve all 4 tracks, exact FLOPs/wall-clock, per-seed variance, and every
+  missed gate transparently in RES-NANO-030.yaml.

@@ -1,0 +1,459 @@
+{
+  "timestamp_utc": "2027-01-02T18:16:18.535405+00:00",
+  "prereg": "PRE-NANO-030-Track1c",
+  "elapsed_sec": 1417.9,
+  "runs": {
+    "2.4k_unique_mv_ce_s42": {
+      "arm_name": "2.4k_unique_mv_ce_s42",
+      "n_train": 2400,
+      "use_jepa": false,
+      "seed": 42,
+      "params": 3022714,
+      "steps": 1800,
+      "train_sec": 204.17,
+      "final_loss": 0.00073,
+      "ckpt": "/Users/ryanbethencourt/open-recursion-lab/nano-recursion/runs/pre_nano_030_1c_2.4k_unique_mv_ce_s42.safetensors",
+      "id_k64": 0.958,
+      "ood_hard_picard": {
+        "16": {
+          "exact_board_acc": 0.19,
+          "blank_cell_acc": 0.7521
+        },
+        "32": {
+          "exact_board_acc": 0.356,
+          "blank_cell_acc": 0.7752
+        },
+        "48": {
+          "exact_board_acc": 0.382,
+          "blank_cell_acc": 0.7776
+        },
+        "64": {
+          "exact_board_acc": 0.402,
+          "blank_cell_acc": 0.7805
+        },
+        "96": {
+          "exact_board_acc": 0.404,
+          "blank_cell_acc": 0.7843
+        },
+        "128": {
+          "exact_board_acc": 0.416,
+          "blank_cell_acc": 0.7862
+        }
+      },
+      "ood_hard_taps": {
+        "16": {
+          "exact_board_acc": 0.22,
+          "blank_cell_acc": 0.7526
+        },
+        "32": {
+          "exact_board_acc": 0.376,
+          "blank_cell_acc": 0.7769
+        },
+        "48": {
+          "exact_board_acc": 0.414,
+          "blank_cell_acc": 0.7859
+        },
+        "64": {
+          "exact_board_acc": 0.422,
+          "blank_cell_acc": 0.7892
+        },
+        "96": {
+          "exact_board_acc": 0.42,
+          "blank_cell_acc": 0.7883
+        },
+        "128": {
+          "exact_board_acc": 0.428,
+          "blank_cell_acc": 0.7882
+        }
+      },
+      "best_ood_hard_picard": 0.416,
+      "best_ood_hard_taps": 0.428,
+      "blind_v1_2_k96": {
+        "E_hard_only": {
+          "solved": 116,
+          "all_218_win": 0.7775,
+          "all_218_auroc": 0.7713,
+          "singles_19_win": 0.6316,
+          "singles_19_auroc": 0.6898,
+          "hall_7_wins": "4/7",
+          "inter_6_wins": "3/6"
+        },
+        "active_betti1": {
+          "solved": 116,
+          "all_218_win": 0.7408,
+          "all_218_auroc": 0.7416,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.6357,
+          "hall_7_wins": "4/7",
+          "inter_6_wins": "3/6"
+        },
+        "active_H1_harm": {
+          "solved": 116,
+          "all_218_win": 0.7661,
+          "all_218_auroc": 0.7565,
+          "singles_19_win": 0.7368,
+          "singles_19_auroc": 0.6482,
+          "hall_7_wins": "5/7",
+          "inter_6_wins": "4/6"
+        },
+        "sheaf_active_H1_combo": {
+          "solved": 116,
+          "all_218_win": 0.7706,
+          "all_218_auroc": 0.778,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.6787,
+          "hall_7_wins": "5/7",
+          "inter_6_wins": "4/6"
+        },
+        "E_hard_plus_active_H1": {
+          "solved": 116,
+          "all_218_win": 0.7798,
+          "all_218_auroc": 0.7747,
+          "singles_19_win": 0.6316,
+          "singles_19_auroc": 0.6925,
+          "hall_7_wins": "4/7",
+          "inter_6_wins": "3/6"
+        }
+      }
+    },
+    "2.4k_unique_mv_jepa_s42": {
+      "arm_name": "2.4k_unique_mv_jepa_s42",
+      "n_train": 2400,
+      "use_jepa": true,
+      "seed": 42,
+      "params": 3022714,
+      "steps": 1800,
+      "train_sec": 310.08,
+      "final_loss": 0.03082,
+      "ckpt": "/Users/ryanbethencourt/open-recursion-lab/nano-recursion/runs/pre_nano_030_1c_2.4k_unique_mv_jepa_s42.safetensors",
+      "id_k64": 0.958,
+      "ood_hard_picard": {
+        "16": {
+          "exact_board_acc": 0.212,
+          "blank_cell_acc": 0.7524
+        },
+        "32": {
+          "exact_board_acc": 0.376,
+          "blank_cell_acc": 0.7777
+        },
+        "48": {
+          "exact_board_acc": 0.408,
+          "blank_cell_acc": 0.7824
+        },
+        "64": {
+          "exact_board_acc": 0.426,
+          "blank_cell_acc": 0.7846
+        },
+        "96": {
+          "exact_board_acc": 0.434,
+          "blank_cell_acc": 0.7855
+        },
+        "128": {
+          "exact_board_acc": 0.438,
+          "blank_cell_acc": 0.7858
+        }
+      },
+      "ood_hard_taps": {
+        "16": {
+          "exact_board_acc": 0.218,
+          "blank_cell_acc": 0.7514
+        },
+        "32": {
+          "exact_board_acc": 0.402,
+          "blank_cell_acc": 0.7777
+        },
+        "48": {
+          "exact_board_acc": 0.446,
+          "blank_cell_acc": 0.7843
+        },
+        "64": {
+          "exact_board_acc": 0.462,
+          "blank_cell_acc": 0.7853
+        },
+        "96": {
+          "exact_board_acc": 0.466,
+          "blank_cell_acc": 0.7871
+        },
+        "128": {
+          "exact_board_acc": 0.462,
+          "blank_cell_acc": 0.7861
+        }
+      },
+      "best_ood_hard_picard": 0.438,
+      "best_ood_hard_taps": 0.466,
+      "blind_v1_2_k96": {
+        "E_hard_only": {
+          "solved": 113,
+          "all_218_win": 0.8142,
+          "all_218_auroc": 0.7785,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.6648,
+          "hall_7_wins": "4/7",
+          "inter_6_wins": "3/6"
+        },
+        "active_betti1": {
+          "solved": 113,
+          "all_218_win": 0.7638,
+          "all_218_auroc": 0.7464,
+          "singles_19_win": 0.4737,
+          "singles_19_auroc": 0.59,
+          "hall_7_wins": "4/7",
+          "inter_6_wins": "3/6"
+        },
+        "active_H1_harm": {
+          "solved": 113,
+          "all_218_win": 0.789,
+          "all_218_auroc": 0.7465,
+          "singles_19_win": 0.5263,
+          "singles_19_auroc": 0.6039,
+          "hall_7_wins": "4/7",
+          "inter_6_wins": "3/6"
+        },
+        "sheaf_active_H1_combo": {
+          "solved": 113,
+          "all_218_win": 0.7752,
+          "all_218_auroc": 0.7649,
+          "singles_19_win": 0.5789,
+          "singles_19_auroc": 0.6039,
+          "hall_7_wins": "5/7",
+          "inter_6_wins": "4/6"
+        },
+        "E_hard_plus_active_H1": {
+          "solved": 113,
+          "all_218_win": 0.8165,
+          "all_218_auroc": 0.7806,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.6648,
+          "hall_7_wins": "4/7",
+          "inter_6_wins": "3/6"
+        }
+      }
+    },
+    "24k_unique_mv_jepa_s123": {
+      "arm_name": "24k_unique_mv_jepa_s123",
+      "n_train": 24000,
+      "use_jepa": true,
+      "seed": 123,
+      "params": 3022714,
+      "steps": 2400,
+      "train_sec": 419.98,
+      "final_loss": 0.09562,
+      "ckpt": "/Users/ryanbethencourt/open-recursion-lab/nano-recursion/runs/pre_nano_030_1c_24k_unique_mv_jepa_s123.safetensors",
+      "id_k64": 0.976,
+      "ood_hard_picard": {
+        "16": {
+          "exact_board_acc": 0.266,
+          "blank_cell_acc": 0.7976
+        },
+        "32": {
+          "exact_board_acc": 0.506,
+          "blank_cell_acc": 0.8259
+        },
+        "48": {
+          "exact_board_acc": 0.534,
+          "blank_cell_acc": 0.829
+        },
+        "64": {
+          "exact_board_acc": 0.552,
+          "blank_cell_acc": 0.8312
+        },
+        "96": {
+          "exact_board_acc": 0.562,
+          "blank_cell_acc": 0.8331
+        },
+        "128": {
+          "exact_board_acc": 0.564,
+          "blank_cell_acc": 0.8357
+        }
+      },
+      "ood_hard_taps": {
+        "16": {
+          "exact_board_acc": 0.274,
+          "blank_cell_acc": 0.7995
+        },
+        "32": {
+          "exact_board_acc": 0.536,
+          "blank_cell_acc": 0.8308
+        },
+        "48": {
+          "exact_board_acc": 0.568,
+          "blank_cell_acc": 0.8354
+        },
+        "64": {
+          "exact_board_acc": 0.578,
+          "blank_cell_acc": 0.8395
+        },
+        "96": {
+          "exact_board_acc": 0.588,
+          "blank_cell_acc": 0.8416
+        },
+        "128": {
+          "exact_board_acc": 0.592,
+          "blank_cell_acc": 0.841
+        }
+      },
+      "best_ood_hard_picard": 0.564,
+      "best_ood_hard_taps": 0.592,
+      "blind_v1_2_k96": {
+        "E_hard_only": {
+          "solved": 138,
+          "all_218_win": 0.8326,
+          "all_218_auroc": 0.8137,
+          "singles_19_win": 0.5263,
+          "singles_19_auroc": 0.5208,
+          "hall_7_wins": "5/7",
+          "inter_6_wins": "4/6"
+        },
+        "active_betti1": {
+          "solved": 138,
+          "all_218_win": 0.828,
+          "all_218_auroc": 0.7927,
+          "singles_19_win": 0.5789,
+          "singles_19_auroc": 0.5291,
+          "hall_7_wins": "5/7",
+          "inter_6_wins": "4/6"
+        },
+        "active_H1_harm": {
+          "solved": 138,
+          "all_218_win": 0.8349,
+          "all_218_auroc": 0.8077,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.6288,
+          "hall_7_wins": "6/7",
+          "inter_6_wins": "5/6"
+        },
+        "sheaf_active_H1_combo": {
+          "solved": 138,
+          "all_218_win": 0.8257,
+          "all_218_auroc": 0.8009,
+          "singles_19_win": 0.4737,
+          "singles_19_auroc": 0.5291,
+          "hall_7_wins": "5/7",
+          "inter_6_wins": "4/6"
+        },
+        "E_hard_plus_active_H1": {
+          "solved": 138,
+          "all_218_win": 0.8303,
+          "all_218_auroc": 0.8133,
+          "singles_19_win": 0.5263,
+          "singles_19_auroc": 0.518,
+          "hall_7_wins": "5/7",
+          "inter_6_wins": "4/6"
+        }
+      }
+    },
+    "24k_unique_mv_jepa_s777": {
+      "arm_name": "24k_unique_mv_jepa_s777",
+      "n_train": 24000,
+      "use_jepa": true,
+      "seed": 777,
+      "params": 3022714,
+      "steps": 2400,
+      "train_sec": 419.2,
+      "final_loss": 0.08466,
+      "ckpt": "/Users/ryanbethencourt/open-recursion-lab/nano-recursion/runs/pre_nano_030_1c_24k_unique_mv_jepa_s777.safetensors",
+      "id_k64": 0.986,
+      "ood_hard_picard": {
+        "16": {
+          "exact_board_acc": 0.276,
+          "blank_cell_acc": 0.8009
+        },
+        "32": {
+          "exact_board_acc": 0.51,
+          "blank_cell_acc": 0.8269
+        },
+        "48": {
+          "exact_board_acc": 0.534,
+          "blank_cell_acc": 0.8299
+        },
+        "64": {
+          "exact_board_acc": 0.548,
+          "blank_cell_acc": 0.8333
+        },
+        "96": {
+          "exact_board_acc": 0.544,
+          "blank_cell_acc": 0.8332
+        },
+        "128": {
+          "exact_board_acc": 0.536,
+          "blank_cell_acc": 0.8329
+        }
+      },
+      "ood_hard_taps": {
+        "16": {
+          "exact_board_acc": 0.308,
+          "blank_cell_acc": 0.804
+        },
+        "32": {
+          "exact_board_acc": 0.54,
+          "blank_cell_acc": 0.8305
+        },
+        "48": {
+          "exact_board_acc": 0.558,
+          "blank_cell_acc": 0.8338
+        },
+        "64": {
+          "exact_board_acc": 0.572,
+          "blank_cell_acc": 0.8368
+        },
+        "96": {
+          "exact_board_acc": 0.584,
+          "blank_cell_acc": 0.84
+        },
+        "128": {
+          "exact_board_acc": 0.578,
+          "blank_cell_acc": 0.8394
+        }
+      },
+      "best_ood_hard_picard": 0.548,
+      "best_ood_hard_taps": 0.584,
+      "blind_v1_2_k96": {
+        "E_hard_only": {
+          "solved": 142,
+          "all_218_win": 0.8303,
+          "all_218_auroc": 0.8383,
+          "singles_19_win": 0.6316,
+          "singles_19_auroc": 0.7396,
+          "hall_7_wins": "6/7",
+          "inter_6_wins": "6/6"
+        },
+        "active_betti1": {
+          "solved": 142,
+          "all_218_win": 0.8073,
+          "all_218_auroc": 0.7805,
+          "singles_19_win": 0.7368,
+          "singles_19_auroc": 0.6773,
+          "hall_7_wins": "7/7",
+          "inter_6_wins": "6/6"
+        },
+        "active_H1_harm": {
+          "solved": 142,
+          "all_218_win": 0.789,
+          "all_218_auroc": 0.781,
+          "singles_19_win": 0.7895,
+          "singles_19_auroc": 0.6814,
+          "hall_7_wins": "7/7",
+          "inter_6_wins": "6/6"
+        },
+        "sheaf_active_H1_combo": {
+          "solved": 142,
+          "all_218_win": 0.8349,
+          "all_218_auroc": 0.8213,
+          "singles_19_win": 0.7368,
+          "singles_19_auroc": 0.6898,
+          "hall_7_wins": "7/7",
+          "inter_6_wins": "6/6"
+        },
+        "E_hard_plus_active_H1": {
+          "solved": 142,
+          "all_218_win": 0.8257,
+          "all_218_auroc": 0.8387,
+          "singles_19_win": 0.6316,
+          "singles_19_auroc": 0.7479,
+          "hall_7_wins": "6/7",
+          "inter_6_wins": "6/6"
+        }
+      }
+    }
+  }
+}

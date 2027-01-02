@@ -1,0 +1,286 @@
+{
+  "24k_unique_mv_ce": {
+    "ood_hard_picard_deep": {
+      "64": {
+        "exact_board_acc": 0.518,
+        "blank_cell_acc": 0.8386
+      },
+      "96": {
+        "exact_board_acc": 0.52,
+        "blank_cell_acc": 0.8386
+      },
+      "128": {
+        "exact_board_acc": 0.526,
+        "blank_cell_acc": 0.8412
+      },
+      "192": {
+        "exact_board_acc": 0.52,
+        "blank_cell_acc": 0.8399
+      },
+      "256": {
+        "exact_board_acc": 0.522,
+        "blank_cell_acc": 0.8406
+      }
+    },
+    "ood_hard_taps_deep": {
+      "64": {
+        "exact_board_acc": 0.592,
+        "blank_cell_acc": 0.8514
+      },
+      "96": {
+        "exact_board_acc": 0.602,
+        "blank_cell_acc": 0.8526
+      },
+      "128": {
+        "exact_board_acc": 0.6,
+        "blank_cell_acc": 0.8538
+      },
+      "192": {
+        "exact_board_acc": 0.598,
+        "blank_cell_acc": 0.853
+      },
+      "256": {
+        "exact_board_acc": 0.608,
+        "blank_cell_acc": 0.8541
+      }
+    },
+    "blind_k128": {
+      "picard_k128": {
+        "E_hard_only": {
+          "solved": 131,
+          "all_218_win": 0.8486,
+          "all_218_auroc": 0.8067,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.6981,
+          "hall_7": "4/7",
+          "inter_6": "4/6"
+        },
+        "active_betti1": {
+          "solved": 131,
+          "all_218_win": 0.8257,
+          "all_218_auroc": 0.7673,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.7604,
+          "hall_7": "5/7",
+          "inter_6": "5/6"
+        },
+        "active_H1_harm": {
+          "solved": 131,
+          "all_218_win": 0.8303,
+          "all_218_auroc": 0.7727,
+          "singles_19_win": 0.7895,
+          "singles_19_auroc": 0.7922,
+          "hall_7": "6/7",
+          "inter_6": "6/6"
+        },
+        "sheaf_active_H1_combo": {
+          "solved": 131,
+          "all_218_win": 0.867,
+          "all_218_auroc": 0.8273,
+          "singles_19_win": 0.7895,
+          "singles_19_auroc": 0.7701,
+          "hall_7": "6/7",
+          "inter_6": "6/6"
+        },
+        "E_hard_plus_active_H1": {
+          "solved": 131,
+          "all_218_win": 0.8486,
+          "all_218_auroc": 0.8087,
+          "singles_19_win": 0.6842,
+          "singles_19_auroc": 0.7064,
+          "hall_7": "4/7",
+          "inter_6": "4/6"
+        }
+      },
+      "taps_k128": {
+        "E_hard_only": {
+          "solved": 151,
+          "all_218_win": 0.867,
+          "all_218_auroc": 0.865,
+          "singles_19_win": 0.7368,
+          "singles_19_auroc": 0.795,
+          "hall_7": "3/7",
+          "inter_6": "3/6"
+        },
+        "active_betti1": {
+          "solved": 151,
+          "all_218_win": 0.8922,
+          "all_218_auroc": 0.8345,
+          "singles_19_win": 0.8947,
+          "singles_19_auroc": 0.8947,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        },
+        "active_H1_harm": {
+          "solved": 151,
+          "all_218_win": 0.8807,
+          "all_218_auroc": 0.8366,
+          "singles_19_win": 0.9474,
+          "singles_19_auroc": 0.8975,
+          "hall_7": "7/7",
+          "inter_6": "6/6"
+        },
+        "sheaf_active_H1_combo": {
+          "solved": 151,
+          "all_218_win": 0.8807,
+          "all_218_auroc": 0.8681,
+          "singles_19_win": 0.7895,
+          "singles_19_auroc": 0.8781,
+          "hall_7": "5/7",
+          "inter_6": "5/6"
+        },
+        "E_hard_plus_active_H1": {
+          "solved": 151,
+          "all_218_win": 0.867,
+          "all_218_auroc": 0.8661,
+          "singles_19_win": 0.7368,
+          "singles_19_auroc": 0.7978,
+          "hall_7": "3/7",
+          "inter_6": "3/6"
+        }
+      }
+    }
+  },
+  "24k_unique_mv_jepa": {
+    "ood_hard_picard_deep": {
+      "64": {
+        "exact_board_acc": 0.582,
+        "blank_cell_acc": 0.849
+      },
+      "96": {
+        "exact_board_acc": 0.602,
+        "blank_cell_acc": 0.8502
+      },
+      "128": {
+        "exact_board_acc": 0.602,
+        "blank_cell_acc": 0.8523
+      },
+      "192": {
+        "exact_board_acc": 0.608,
+        "blank_cell_acc": 0.8543
+      },
+      "256": {
+        "exact_board_acc": 0.612,
+        "blank_cell_acc": 0.8556
+      }
+    },
+    "ood_hard_taps_deep": {
+      "64": {
+        "exact_board_acc": 0.582,
+        "blank_cell_acc": 0.8462
+      },
+      "96": {
+        "exact_board_acc": 0.598,
+        "blank_cell_acc": 0.8474
+      },
+      "128": {
+        "exact_board_acc": 0.598,
+        "blank_cell_acc": 0.8477
+      },
+      "192": {
+        "exact_board_acc": 0.604,
+        "blank_cell_acc": 0.8502
+      },
+      "256": {
+        "exact_board_acc": 0.608,
+        "blank_cell_acc": 0.8503
+      }
+    },
+    "blind_k128": {
+      "picard_k128": {
+        "E_hard_only": {
+          "solved": 149,
+          "all_218_win": 0.8486,
+          "all_218_auroc": 0.828,
+          "singles_19_win": 0.7895,
+          "singles_19_auroc": 0.7839,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        },
+        "active_betti1": {
+          "solved": 149,
+          "all_218_win": 0.8555,
+          "all_218_auroc": 0.8158,
+          "singles_19_win": 0.7895,
+          "singles_19_auroc": 0.8283,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        },
+        "active_H1_harm": {
+          "solved": 149,
+          "all_218_win": 0.844,
+          "all_218_auroc": 0.8242,
+          "singles_19_win": 0.8421,
+          "singles_19_auroc": 0.8255,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        },
+        "sheaf_active_H1_combo": {
+          "solved": 149,
+          "all_218_win": 0.8761,
+          "all_218_auroc": 0.84,
+          "singles_19_win": 0.8421,
+          "singles_19_auroc": 0.8255,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        },
+        "E_hard_plus_active_H1": {
+          "solved": 149,
+          "all_218_win": 0.8532,
+          "all_218_auroc": 0.8321,
+          "singles_19_win": 0.7895,
+          "singles_19_auroc": 0.7895,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        }
+      },
+      "taps_k128": {
+        "E_hard_only": {
+          "solved": 154,
+          "all_218_win": 0.867,
+          "all_218_auroc": 0.8506,
+          "singles_19_win": 0.7368,
+          "singles_19_auroc": 0.8061,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        },
+        "active_betti1": {
+          "solved": 154,
+          "all_218_win": 0.8624,
+          "all_218_auroc": 0.8358,
+          "singles_19_win": 0.8158,
+          "singles_19_auroc": 0.8435,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        },
+        "active_H1_harm": {
+          "solved": 154,
+          "all_218_win": 0.8853,
+          "all_218_auroc": 0.8467,
+          "singles_19_win": 0.8421,
+          "singles_19_auroc": 0.8255,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        },
+        "sheaf_active_H1_combo": {
+          "solved": 154,
+          "all_218_win": 0.8807,
+          "all_218_auroc": 0.8503,
+          "singles_19_win": 0.7368,
+          "singles_19_auroc": 0.8061,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        },
+        "E_hard_plus_active_H1": {
+          "solved": 154,
+          "all_218_win": 0.8716,
+          "all_218_auroc": 0.8537,
+          "singles_19_win": 0.7368,
+          "singles_19_auroc": 0.8061,
+          "hall_7": "6/7",
+          "inter_6": "5/6"
+        }
+      }
+    }
+  }
+}
