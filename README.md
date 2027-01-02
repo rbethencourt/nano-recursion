@@ -1,15 +1,41 @@
-# Nano-Recursion v3.0
+# Nano-Recursion v3.0 & Math-PARALLAX
 
-### Closed-Loop Energy Discovery (`100.00%` F1, Zero Hardcoded Rules) + Learned-Energy Verified Search (`2.66M` -> `0.975–0.979` All-218 & `0.992–1.000` Singles-19 Blind PARALLAX AUROC) | Merged Upstream PRs `#270`, `#399`, `#400`, `#401`
+### Published Paper 1 ([DOI: 10.5281/zenodo.25881492](https://doi.org/10.5281/zenodo.25881492)) | Closed-Loop Energy Discovery (`100.00%` F1) + Titans-Loop Memory-Horizon Dial + Math-PARALLAX Dual-Sided Lean 4 Prover-Refuter & Verifier-Gated LoRA TTT
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25881492.svg)](https://doi.org/10.5281/zenodo.25881492)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--7295--0796-a6ce39)](https://orcid.org/0009-0002-7295-0796)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Open Recursion Protocol](https://img.shields.io/badge/Protocol-DeepNeuron%2Fopen--recursion-10b981)](https://github.com/DeepNeuron/open-recursion)
-[![Merged Upstream PRs](https://img.shields.io/badge/Merged_PRs-%23270_%7C_%23399_%7C_%23400_%7C_%23401-38bdf8)](https://github.com/DeepNeuron/open-recursion/pulls?q=is%3Apr+author%3Arbethencourt+is%3Amerged)
+[![Merged Upstream PRs](https://img.shields.io/badge/Merged_PRs-%23270_%7C_%23399_%7C_%23400_%7C_%23401_%7C_Open_%23498-38bdf8)](https://github.com/DeepNeuron/open-recursion/pulls?q=is%3Apr+author%3Arbethencourt)
 [![MLX + PyTorch](https://img.shields.io/badge/Runtime-Apple_Silicon_MLX_%2B_PyTorch-6366f1)](#quickstart-reproduce-in-under-4-minutes)
+
+> **Published Preprint (Paper 1):** Ryan Bethencourt (2027), *"Horizon Interference and Intrinsic Energy Verification in Small Looped Transformers: A Preregistered Cross-Domain Study."*
+> - **Zenodo (Permanent DOI):** https://doi.org/10.5281/zenodo.25881492 ([PDF](paper/main.pdf) | [Hexagon TeX Bundle](paper/hexagon_submission.zip))
+> - **Cite via BibTeX:**
+> ```bibtex
+> @misc{bethencourt2027horizon,
+>   author    = {Bethencourt, Ryan},
+>   title     = {Horizon Interference and Intrinsic Energy Verification in Small Looped Transformers: A Preregistered Cross-Domain Study},
+>   year      = {2027},
+>   publisher = {Zenodo},
+>   doi       = {10.5281/zenodo.25881492},
+>   url       = {https://doi.org/10.5281/zenodo.25881492}
+> }
+> ```
 
 ---
 
-## Latest Milestone (v3): Zero-Rule Energy Discovery + Learned-Energy Verified Search (`H-NANO-007`, `PRE-NANO-021..021d`)
+## Latest Milestone (Paper 2 Pilot): Math-PARALLAX + Verifier-Gated In-Place LoRA TTT (`H-NANO-009/010`, `PRE-NANO-026..027b`)
+
+<p align="center">
+  <img src="math_parallax/math_parallax_v0_2b_vgttt_chart.png" alt="Math-PARALLAX v0.2b: 19.2s Zero-Label Verifier-Gated LoRA TTT doubles full-twin resolution on 48 held-out Lean v4.37.1 propositions at 0.0% soundness errors" width="900"/>
+</p>
+
+* **5/5 Preregistered Gates Passed ([`RES-NANO-027b.yaml`](results/RES-NANO-027b.yaml)):** On 48 shuffled held-out standalone zero-import Lean v4.37.1 minimal-edit theorem twins (100% stalling `omega`, `grind`, `decide`, and `|x| <= 50` brute force), **19.2 seconds** of zero-label Verifier-Gated In-Place LoRA TTT on `Qwen3-4B-Instruct-2507-4bit` paired with our Dual-Sided Recursive Prover-Refuter loop reached **`52.1%` (`25/48`) certified accuracy**, **`10/24` full twins mechanically resolved (`2.0x` frozen 5-shot)**, **`2.50x` equal-budget One-Sided Prover (`20.8%`)**, **lowest compute (`2.79` avg Lean calls)**, and **`0.0%` (`0/48`) soundness errors**.
+
+---
+
+## Paper 1 Headline (v3 + Titans-Loop): Zero-Rule Energy Discovery, Learned-Energy Verified Search, and Horizon Interference (`H-NANO-007/008`, `PRE-NANO-021..025`)
 
 <p align="center">
   <img src="assets/v3_closed_loop_energy_sota.png" alt="Nano-Recursion v3 3-panel chart: 100.00% F1 Zero-Rule Discovered Constraint Graph, Monotonic Depth Scaling curing PR #399 D2->D3 collapse, and Blind v1.2 PARALLAX SOTA Ladder" width="900"/>

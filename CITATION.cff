@@ -1,11 +1,23 @@
 cff-version: 1.2.0
-title: "Nano-Recursion: Preregistered Small-Model Neural Recursion Lab"
+title: "Horizon Interference and Intrinsic Energy Verification in Small Looped Transformers: A Preregistered Cross-Domain Study (Nano-Recursion)"
 type: software
 authors:
   - family-names: Bethencourt
     given-names: Ryan
+    orcid: "https://orcid.org/0009-0002-7295-0796"
     website: "https://greyarealabs.co/ryan-bethencourt/"
-url: "https://greyarealabs.co/2026/12/29/open-recursion-nano-recursion-looped-transformers/"
+doi: "10.5281/zenodo.25881492"
+url: "https://doi.org/10.5281/zenodo.25881492"
 repository-code: "https://github.com/rbethencourt/nano-recursion"
 license: Apache-2.0
-date-released: 2026-12-29
+date-released: 2027-01-01
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Bethencourt
+      given-names: Ryan
+      orcid: "https://orcid.org/0009-0002-7295-0796"
+  title: "Horizon Interference and Intrinsic Energy Verification in Small Looped Transformers: A Preregistered Cross-Domain Study"
+  year: 2027
+  doi: "10.5281/zenodo.25881492"
+  url: "https://zenodo.org/records/25881492"
